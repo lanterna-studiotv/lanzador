@@ -1,0 +1,50 @@
+name: Trabajo en Kaggle
+# Solo se dispara a mano (workflow_dispatch): nadie sin permiso de escritura puede ejecutarlo.
+# Los registros se mantienen mínimos: no imprimen contenido del trabajo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Configuración del trabajo (dentro del repositorio privado)"
+        required: true
+      rama:
+        description: "Rama de resultados en el repositorio privado"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-${{ inputs.config }}
+  cancel-in-progress: false
+
+jobs:
+  trabajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Traer el repositorio privado
+        uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cliente de Kaggle
+        run: python -m pip install -q "kaggle>=1.8" six
+      - name: Lanzar en Kaggle y esperar
+        working-directory: privado
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          ANIM_CONFIG: ${{ inputs.config }}
+        run: python laboratorio/animar/lanzar.py
+      - name: Entregar en el repositorio privado
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh "${{ inputs.rama }}" salida/animacion "Resultados de Kaggle" > /dev/null && echo "Entregado"

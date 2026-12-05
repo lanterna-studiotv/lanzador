@@ -1,0 +1,35 @@
+name: Estado en Kaggle
+# Consulta rápida del estado de trabajos de Kaggle (cola, corriendo, terminado) sin esperar.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slugs separados por espacios"
+        required: true
+permissions:
+  contents: read
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "kaggle>=1.8" six
+      - env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          python - <<'PY'
+          import os
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api = KaggleApi(); api.authenticate()
+          u = api.get_config_value("username") or "lanternastudio"
+          for s in os.environ["SLUGS"].split():
+              try:
+                  r = api.kernels_status(f"{u}/{s}")
+                  print(s, getattr(r, "status", r), getattr(r, "failure_message", ""))
+              except Exception as e:
+                  print(s, "error:", str(e)[:200])
+          PY

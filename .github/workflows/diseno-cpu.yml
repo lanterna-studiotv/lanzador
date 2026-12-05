@@ -1,0 +1,63 @@
+name: Diseño en CPU
+# Plan B cuando Kaggle no da GPU: FLUX.2 klein en las CPU de GitHub (gratis en este repo público).
+# Una imagen por máquina; lee el código y los lotes del repo privado y entrega en 'diseno-resultados'.
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Lote en laboratorio/diseno (sin .json)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      indices: ${{ steps.p.outputs.indices }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - id: p
+        run: echo "indices=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('privado/laboratorio/diseno/${{ inputs.lote }}.json'))['variantes'])))))")" >> $GITHUB_OUTPUT
+  imagen:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJson(needs.plan.outputs.indices) }}
+    env:
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Liberar disco
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Instalar
+        run: |
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "git+https://github.com/huggingface/diffusers" transformers accelerate sentencepiece protobuf pillow
+      - name: Generar
+        timeout-minutes: 85
+        working-directory: privado
+        run: |
+          timeout 80m python laboratorio/diseno.py --lote ${{ inputs.lote }} --indice ${{ matrix.i }} && exit 0
+          echo "Falló; reintento una vez"; sleep 5
+          timeout 80m python laboratorio/diseno.py --lote ${{ inputs.lote }} --indice ${{ matrix.i }}
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh diseno-resultados salida/diseno "Diseño CPU ${{ inputs.lote }} ${{ matrix.i }}" > /dev/null && echo Entregado

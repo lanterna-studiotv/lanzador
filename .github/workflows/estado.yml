@@ -26,7 +26,10 @@ jobs:
           from kaggle.api.kaggle_api_extended import KaggleApi
           api = KaggleApi(); api.authenticate()
           u = api.get_config_value("username") or "lanternastudio"
-          for s in os.environ["SLUGS"].split():
+          slugs = os.environ["SLUGS"].split()
+          if slugs == ["todos"]:
+              slugs = [k.ref.split("/")[-1] for k in api.kernels_list(mine=True, page_size=100)]
+          for s in slugs:
               try:
                   r = api.kernels_status(f"{u}/{s}")
                   print(s, getattr(r, "status", r), getattr(r, "failure_message", ""))

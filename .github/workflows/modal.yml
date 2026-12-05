@@ -1,0 +1,57 @@
+name: Trabajo en Modal
+# Plan B de GPU cuando Kaggle está saturado: el mismo animador en Modal (GPU L4).
+# Idempotente: trae lo ya entregado y solo anima las tomas que faltan.
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Configuración en laboratorio/animar"
+        required: true
+      rama:
+        description: "Rama de resultados"
+        required: true
+        default: animacion-resultados
+      partes:
+        description: "GPU en paralelo"
+        required: true
+        default: "2"
+permissions:
+  contents: read
+concurrency:
+  group: modal-${{ inputs.config }}
+jobs:
+  trabajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q modal
+      - name: Traer lo ya entregado
+        working-directory: privado
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('laboratorio/animar/${{ inputs.config }}'))['slug'])")
+          mkdir -p salida/animacion
+          if git fetch -q --depth 1 origin ${{ inputs.rama }} 2>/dev/null; then
+            git archive FETCH_HEAD "$SLUG" 2>/dev/null | tar -x -C salida/animacion || true
+          fi
+          ls salida/animacion/$SLUG 2>/dev/null | head || true
+      - name: Animar en Modal
+        working-directory: privado
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal run laboratorio/animar/modal_wan.py --config ${{ inputs.config }} --partes ${{ inputs.partes }}
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh "${{ inputs.rama }}" salida/animacion "Resultados de Modal" > /dev/null && echo Entregado

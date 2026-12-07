@@ -1,0 +1,49 @@
+name: Voz en CPU
+# Narración con la voz fija del estudio (Qwen3-TTS) en las CPU gratis de este repo público.
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Ruta del guion en el repo privado"
+        required: true
+      voz:
+        description: "Voz del estudio"
+        required: true
+        default: es_cine
+      salida:
+        description: "Nombre del wav"
+        required: true
+permissions:
+  contents: read
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
+      - name: Narrar
+        working-directory: privado
+        env:
+          ESTUDIO_WHISPER: small
+        run: |
+          mkdir -p salida/voces
+          python -m estudio.voz narrar --voz ${{ inputs.voz }} --archivo "${{ inputs.guion }}" --salida "salida/voces/${{ inputs.salida }}"
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh voces-resultados salida/voces "Voz CPU" > /dev/null && echo Entregado

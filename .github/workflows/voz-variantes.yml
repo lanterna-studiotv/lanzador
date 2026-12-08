@@ -1,0 +1,53 @@
+name: Voz variantes
+# Variantes de naturalidad de la voz (una máquina por variante). Se dispara con pedidos/voz_variantes.json:
+# {"texto": "laboratorio/voz/x.txt", "variantes": ["C_parrafo", ...]}
+on:
+  push:
+    paths: ["pedidos/voz_variantes.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      variantes: ${{ steps.p.outputs.variantes }}
+      texto: ${{ steps.p.outputs.texto }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "variantes=$(python3 -c "import json;print(json.dumps(json.load(open('pedidos/voz_variantes.json'))['variantes']))")" >> $GITHUB_OUTPUT
+          echo "texto=$(python3 -c "import json;print(json.load(open('pedidos/voz_variantes.json'))['texto'])")" >> $GITHUB_OUTPUT
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ${{ fromJson(needs.plan.outputs.variantes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile librosa pyyaml rapidfuzz
+      - name: Generar
+        working-directory: privado
+        run: python laboratorio/voz_variantes.py "${{ needs.plan.outputs.texto }}" ${{ matrix.v }} salida/variantes
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh voces-resultados salida/variantes "Variante ${{ matrix.v }}" > /dev/null && echo Entregado

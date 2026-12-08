@@ -1,7 +1,10 @@
 name: Diseño en CPU
 # Plan B cuando Kaggle no da GPU: FLUX.2 klein en las CPU de GitHub (gratis en este repo público).
 # Una imagen por máquina; lee el código y los lotes del repo privado y entrega en 'diseno-resultados'.
+# También se dispara al subir pedidos/diseno.json: {"lote": "..."}
 on:
+  push:
+    paths: ["pedidos/diseno.json"]
   workflow_dispatch:
     inputs:
       lote:
@@ -14,14 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       indices: ${{ steps.p.outputs.indices }}
+      lote: ${{ steps.l.outputs.lote }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lanzador
+      - id: l
+        env:
+          LOTE_MANUAL: ${{ inputs.lote }}
+        run: echo "lote=${LOTE_MANUAL:-$(python3 -c "import json;print(json.load(open('lanzador/pedidos/diseno.json'))['lote'])")}" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         with:
           repository: tommycass/content-platform
           token: ${{ secrets.PRIVADO_TOKEN }}
           path: privado
       - id: p
-        run: echo "indices=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('privado/laboratorio/diseno/${{ inputs.lote }}.json'))['variantes'])))))")" >> $GITHUB_OUTPUT
+        run: echo "indices=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('privado/laboratorio/diseno/${{ steps.l.outputs.lote }}.json'))['variantes'])))))")" >> $GITHUB_OUTPUT
   imagen:
     needs: plan
     runs-on: ubuntu-latest
@@ -51,13 +62,13 @@ jobs:
         timeout-minutes: 85
         working-directory: privado
         run: |
-          timeout 80m python laboratorio/diseno.py --lote ${{ inputs.lote }} --indice ${{ matrix.i }} && exit 0
+          timeout 80m python laboratorio/diseno.py --lote ${{ needs.plan.outputs.lote }} --indice ${{ matrix.i }} && exit 0
           echo "Falló; reintento una vez"; sleep 5
-          timeout 80m python laboratorio/diseno.py --lote ${{ inputs.lote }} --indice ${{ matrix.i }}
+          timeout 80m python laboratorio/diseno.py --lote ${{ needs.plan.outputs.lote }} --indice ${{ matrix.i }}
       - name: Entregar
         if: always()
         working-directory: privado
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
-        run: bash laboratorio/entregar.sh diseno-resultados salida/diseno "Diseño CPU ${{ inputs.lote }} ${{ matrix.i }}" > /dev/null && echo Entregado
+        run: bash laboratorio/entregar.sh diseno-resultados salida/diseno "Diseño CPU ${{ needs.plan.outputs.lote }} ${{ matrix.i }}" > /dev/null && echo Entregado

@@ -1,0 +1,57 @@
+name: Voz en lote
+# Narra un episodio partido en piezas, una máquina por pieza, en paralelo (CPU gratis).
+# Se dispara al subir pedidos/voz.json: {"voz": "...", "partes": [{"guion": ..., "salida": ...}]}
+on:
+  push:
+    paths: ["pedidos/voz.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+      voz: ${{ steps.p.outputs.voz }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "partes=$(python3 -c "import json;print(json.dumps(json.load(open('pedidos/voz.json'))['partes']))")" >> $GITHUB_OUTPUT
+          echo "voz=$(python3 -c "import json;print(json.load(open('pedidos/voz.json'))['voz'])")" >> $GITHUB_OUTPUT
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
+      - name: Narrar
+        working-directory: privado
+        env:
+          ESTUDIO_WHISPER: small
+        run: |
+          mkdir -p salida/voces
+          python -m estudio.voz narrar --voz ${{ needs.plan.outputs.voz }} --archivo "${{ matrix.parte.guion }}" --salida "salida/voces/${{ matrix.parte.salida }}"
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh voces-resultados salida/voces "Voz ${{ matrix.parte.salida }}" > /dev/null && echo Entregado

@@ -1,0 +1,46 @@
+name: Profundidad
+# Mapas de profundidad para el parallax 2.5D. Se dispara al subir pedidos/profundidad.json:
+# {"rama": "hachiko-fondos"}  → procesa las PNG de esa rama y entrega en profundidad-resultados/<rama>/
+on:
+  push:
+    paths: ["pedidos/profundidad.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lanzador
+      - id: l
+        run: echo "rama=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/profundidad.json'))['rama'])")" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: ${{ steps.l.outputs.rama }}
+          path: fondos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q transformers pillow numpy
+      - name: Profundidad
+        run: python privado/laboratorio/profundidad.py fondos privado/salida/prof/${{ steps.l.outputs.rama }}
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh profundidad-resultados salida/prof "Profundidad ${{ steps.l.outputs.rama }}" > /dev/null && echo Entregado

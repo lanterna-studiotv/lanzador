@@ -1,0 +1,51 @@
+name: Voz direccion
+# Afinado de la voz: N tomas por bloque, elige por UTMOS + Whisper, depura la referencia y repite.
+# Se dispara con pedidos/voz_direccion.json: {"texto": "...", "tomas": 4}
+on:
+  push:
+    paths: ["pedidos/voz_direccion.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  afinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lanzador
+      - id: p
+        run: |
+          echo "texto=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_direccion.json'))['texto'])")" >> $GITHUB_OUTPUT
+          echo "ref=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_direccion.json')).get('ref','es_calma_g'))")" >> $GITHUB_OUTPUT
+          echo "maxc=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_direccion.json')).get('maxc',260))")" >> $GITHUB_OUTPUT
+          echo "rondas=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_direccion.json')).get('rondas',2))")" >> $GITHUB_OUTPUT
+          echo "tomas=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_direccion.json')).get('tomas',4))")" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
+      - name: Afinar
+        working-directory: privado
+        env:
+          REF: ${{ steps.p.outputs.ref }}
+          MAXC: ${{ steps.p.outputs.maxc }}
+          RONDAS: ${{ steps.p.outputs.rondas }}
+        run: python laboratorio/voz_direccion.py "${{ steps.p.outputs.texto }}" salida/direccion
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh voces-resultados salida/direccion "Voz dirigida" > /dev/null && echo Entregado

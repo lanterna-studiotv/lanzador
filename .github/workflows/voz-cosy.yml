@@ -24,19 +24,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Instalar
+      - name: Clonar CosyVoice
         working-directory: privado
         run: |
+          mkdir -p salida/cosy
           sudo apt-get install -y -qq sox ffmpeg > /dev/null
           git clone -q --recursive --depth 1 https://github.com/FunAudioLLM/CosyVoice.git
-          python -m pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Torch CPU
+        run: python -m pip install torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -3
+      - name: Requisitos CosyVoice
+        working-directory: privado
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install -q "numpy==1.26.4" cython setuptools wheel
           grep -viE "^(--|torch|torchaudio|deepspeed|onnxruntime|tensorrt|gradio|fastapi|uvicorn|grpcio|tensorboard|vllm)" CosyVoice/requirements.txt | sed 's/;.*//' > /tmp/req.txt
-          cat /tmp/req.txt
-          python -m pip install -q -r /tmp/req.txt onnxruntime "numpy<2" soundfile faster-whisper rapidfuzz librosa pyyaml resemblyzer huggingface_hub
-          python -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir='pretrained_models/Fun-CosyVoice3-0.5B')"
+          python -m pip install --no-build-isolation -r /tmp/req.txt onnxruntime==1.18.0 2>&1 | tee salida/cosy/instalacion.txt | grep -iE "error|successfully" | tail -20
+      - name: Extras de medicion
+        working-directory: privado
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install "numpy==1.26.4" faster-whisper rapidfuzz pyyaml speechbrain huggingface_hub 2>&1 | tee -a salida/cosy/instalacion.txt | grep -iE "error|successfully" | tail -20
+      - name: Modelo
+        working-directory: privado
+        run: python -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir='pretrained_models/Fun-CosyVoice3-0.5B')"
       - name: Generar
         working-directory: privado
-        run: python laboratorio/voz_cosy.py "${{ steps.p.outputs.texto }}" salida/cosy/r1
+        shell: bash
+        run: set -o pipefail; python laboratorio/voz_cosy.py "${{ steps.p.outputs.texto }}" salida/cosy/r1 2>&1 | tee salida/cosy/generar.txt | tail -60
       - name: Entregar
         if: always()
         working-directory: privado

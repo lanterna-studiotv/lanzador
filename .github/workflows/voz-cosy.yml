@@ -1,0 +1,46 @@
+name: Voz cosy
+# Prueba CosyVoice3 (misma voz, tono por instrucción). Se dispara con pedidos/voz_cosy.json: {"texto": "..."}
+on:
+  push:
+    paths: ["pedidos/voz_cosy.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cosy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lanzador
+      - id: p
+        run: echo "texto=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_cosy.json'))['texto'])")" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Instalar
+        working-directory: privado
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          git clone -q --recursive --depth 1 https://github.com/FunAudioLLM/CosyVoice.git
+          python -m pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE "^(--|torch|torchaudio|deepspeed|onnxruntime|tensorrt|gradio|fastapi|uvicorn|grpcio|tensorboard|vllm)" CosyVoice/requirements.txt | sed 's/;.*//' > /tmp/req.txt
+          cat /tmp/req.txt
+          python -m pip install -q -r /tmp/req.txt onnxruntime "numpy<2" soundfile faster-whisper rapidfuzz librosa pyyaml resemblyzer huggingface_hub
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir='pretrained_models/Fun-CosyVoice3-0.5B')"
+      - name: Generar
+        working-directory: privado
+        run: python laboratorio/voz_cosy.py "${{ steps.p.outputs.texto }}" salida/cosy/r1
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh voces-cosy-resultados salida/cosy "Voz CosyVoice3" > /dev/null && echo Entregado

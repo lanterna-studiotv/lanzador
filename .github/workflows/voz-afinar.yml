@@ -18,6 +18,9 @@ jobs:
       - id: p
         run: |
           echo "texto=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_afinar.json'))['texto'])")" >> $GITHUB_OUTPUT
+          echo "ref=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_afinar.json')).get('ref','es_calma_g'))")" >> $GITHUB_OUTPUT
+          echo "maxc=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_afinar.json')).get('maxc',260))")" >> $GITHUB_OUTPUT
+          echo "rondas=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_afinar.json')).get('rondas',2))")" >> $GITHUB_OUTPUT
           echo "tomas=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/voz_afinar.json')).get('tomas',4))")" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         with:
@@ -34,6 +37,10 @@ jobs:
           python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
       - name: Afinar
         working-directory: privado
+        env:
+          REF: ${{ steps.p.outputs.ref }}
+          MAXC: ${{ steps.p.outputs.maxc }}
+          RONDAS: ${{ steps.p.outputs.rondas }}
         run: python laboratorio/voz_afinar.py "${{ steps.p.outputs.texto }}" salida/afinado ${{ steps.p.outputs.tomas }}
       - name: Entregar
         if: always()

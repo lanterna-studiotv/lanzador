@@ -13,12 +13,14 @@ jobs:
     outputs:
       variantes: ${{ steps.p.outputs.variantes }}
       texto: ${{ steps.p.outputs.texto }}
+      sufijo: ${{ steps.p.outputs.sufijo }}
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           echo "variantes=$(python3 -c "import json;print(json.dumps(json.load(open('pedidos/voz_variantes.json'))['variantes']))")" >> $GITHUB_OUTPUT
           echo "texto=$(python3 -c "import json;print(json.load(open('pedidos/voz_variantes.json'))['texto'])")" >> $GITHUB_OUTPUT
+          echo "sufijo=$(python3 -c "import json;print(json.load(open('pedidos/voz_variantes.json')).get('sufijo',''))")" >> $GITHUB_OUTPUT
   voz:
     needs: plan
     runs-on: ubuntu-latest
@@ -43,6 +45,8 @@ jobs:
           python -m pip install -q qwen-tts soundfile librosa pyyaml rapidfuzz
       - name: Generar
         working-directory: privado
+        env:
+          SUFIJO: ${{ needs.plan.outputs.sufijo }}
         run: python laboratorio/voz_variantes.py "${{ needs.plan.outputs.texto }}" ${{ matrix.v }} salida/variantes
       - name: Entregar
         if: always()

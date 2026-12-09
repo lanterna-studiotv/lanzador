@@ -45,7 +45,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python -m pip install "numpy==1.26.4" faster-whisper rapidfuzz pyyaml speechbrain huggingface_hub 2>&1 | tee -a salida/cosy/instalacion.txt | grep -iE "error|successfully" | tail -20
+          printf "torch==2.3.1\ntorchaudio==2.3.1\nnumpy==1.26.4\n" > /tmp/fijo.txt
+          python -m pip install -c /tmp/fijo.txt --extra-index-url https://download.pytorch.org/whl/cpu faster-whisper rapidfuzz pyyaml "speechbrain<1.1" huggingface_hub 2>&1 | tee -a salida/cosy/instalacion.txt | grep -iE "error|successfully" | tail -20
+      - name: Verificar versiones
+        run: python -c "import torch,torchaudio,numpy;print(torch.__version__,torchaudio.__version__,numpy.__version__);assert torch.__version__.startswith('2.3.1')"
       - name: Modelo
         working-directory: privado
         run: python -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir='pretrained_models/Fun-CosyVoice3-0.5B')"

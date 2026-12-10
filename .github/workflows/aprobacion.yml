@@ -36,12 +36,12 @@ jobs:
       - name: Enviar o revisar
         working-directory: privado
         run: |
-          echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
           if [ "${{ github.event_name }}" = "push" ]; then
+            echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
             C=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json'))['carpeta'])")
             python -m estudio.aprobacion enviar ../aprob/publicacion/$C 2>&1 | tee -a ../aprob/publicacion/registro.txt
           else
-            python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -3 | tee -a ../aprob/publicacion/registro.txt
+            python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -3
           fi
       - name: Guardar estado
         if: always()

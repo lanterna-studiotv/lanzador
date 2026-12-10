@@ -1,94 +1,14 @@
 {
  "partes": [
   {
-   "guion": "historias/el_dorado/voz/es/parte_00.txt",
+   "guion": "historias/el_dorado/short_es.txt",
    "idioma": "es",
-   "nombre": "es_00"
+   "nombre": "short_es"
   },
   {
-   "guion": "historias/el_dorado/voz/es/parte_01.txt",
-   "idioma": "es",
-   "nombre": "es_01"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_02.txt",
-   "idioma": "es",
-   "nombre": "es_02"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_03.txt",
-   "idioma": "es",
-   "nombre": "es_03"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_04.txt",
-   "idioma": "es",
-   "nombre": "es_04"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_05.txt",
-   "idioma": "es",
-   "nombre": "es_05"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_06.txt",
-   "idioma": "es",
-   "nombre": "es_06"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_07.txt",
-   "idioma": "es",
-   "nombre": "es_07"
-  },
-  {
-   "guion": "historias/el_dorado/voz/es/parte_08.txt",
-   "idioma": "es",
-   "nombre": "es_08"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_00.txt",
+   "guion": "historias/el_dorado/short_en.txt",
    "idioma": "en",
-   "nombre": "en_00"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_01.txt",
-   "idioma": "en",
-   "nombre": "en_01"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_02.txt",
-   "idioma": "en",
-   "nombre": "en_02"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_03.txt",
-   "idioma": "en",
-   "nombre": "en_03"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_04.txt",
-   "idioma": "en",
-   "nombre": "en_04"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_05.txt",
-   "idioma": "en",
-   "nombre": "en_05"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_06.txt",
-   "idioma": "en",
-   "nombre": "en_06"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_07.txt",
-   "idioma": "en",
-   "nombre": "en_07"
-  },
-  {
-   "guion": "historias/el_dorado/voz/en/parte_08.txt",
-   "idioma": "en",
-   "nombre": "en_08"
+   "nombre": "short_en"
   }
  ],
  "rama": "voces-el-dorado"

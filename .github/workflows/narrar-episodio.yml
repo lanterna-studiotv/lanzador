@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Instalar
         run: |
-          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          for i in 1 2 3; do sudo apt-get install -y -qq sox ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
           python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml num2words
       - name: Narrar

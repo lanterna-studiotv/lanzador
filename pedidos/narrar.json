@@ -1,14 +1,24 @@
 {
  "partes": [
   {
-   "guion": "historias/el_dorado/short_es.txt",
+   "guion": "historias/el_dorado/voz/es/parte_03.txt",
    "idioma": "es",
-   "nombre": "short_es"
+   "nombre": "es_03"
   },
   {
-   "guion": "historias/el_dorado/short_en.txt",
+   "guion": "historias/el_dorado/voz/es/parte_04.txt",
+   "idioma": "es",
+   "nombre": "es_04"
+  },
+  {
+   "guion": "historias/el_dorado/voz/es/parte_07.txt",
+   "idioma": "es",
+   "nombre": "es_07"
+  },
+  {
+   "guion": "historias/el_dorado/voz/en/parte_06.txt",
    "idioma": "en",
-   "nombre": "short_en"
+   "nombre": "en_06"
   }
  ],
  "rama": "voces-el-dorado"

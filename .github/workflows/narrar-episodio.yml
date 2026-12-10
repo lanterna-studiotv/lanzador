@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq sox ffmpeg > /dev/null
           python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml num2words
       - name: Narrar
         working-directory: privado
         shell: bash

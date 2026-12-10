@@ -14,10 +14,12 @@ jobs:
       rama: ${{ steps.p.outputs.rama }}
       plan: ${{ steps.p.outputs.plan }}
       cuadros: ${{ steps.p.outputs.cuadros }}
+      salida: ${{ steps.p.outputs.salida }}
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
+          echo "salida=$(python3 -c "import json;print(json.load(open('pedidos/render.json')).get('salida','tramos-resultados'))")" >> $GITHUB_OUTPUT
           for k in tramos rama plan cuadros; do echo "$k=$(python3 -c "import json;v=json.load(open('pedidos/render.json'))['$k'];print(json.dumps(v) if isinstance(v,list) else v)")" >> $GITHUB_OUTPUT; done
   tramo:
     needs: plan
@@ -60,4 +62,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
-        run: bash laboratorio/entregar.sh tramos-resultados salida/tramos "Tramo ${{ matrix.k }}" > /dev/null && echo Entregado
+        run: bash laboratorio/entregar.sh ${{ needs.plan.outputs.salida }} salida/tramos "Tramo ${{ matrix.k }}" > /dev/null && echo Entregado

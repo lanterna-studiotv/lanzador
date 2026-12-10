@@ -43,18 +43,17 @@ jobs:
           ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json')).get('accion','enviar'))")
           [ "${{ github.event_name }}" = "workflow_dispatch" ] && ACC="${{ inputs.accion }}"
           if [ "$ACC" = "escuchar" ]; then
-            # escucha los botones cada 20 s hasta 5 h 20 min, guardando el estado apenas cambia
+            # escucha botones y mensajes cada 20 s durante 5 h 20 min, guardando el estado apenas cambia
             fin=$(( $(date +%s) + 19200 ))
             while [ $(date +%s) -lt $fin ]; do
               git pull -q origin main 2>/dev/null || true                      # el código nuevo entra sin reiniciar
               (cd ../aprob && git pull -q --rebase origin aprobaciones 2>/dev/null) || true   # videos nuevos para mandar
               r=$(python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -1); echo "$(date -u +%H:%M:%S) $r"
               (cd ../aprob && git add publicacion/*/estado.json publicacion/correcciones.json 2>/dev/null; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
-              [ "$r" = "sin_pendientes" ] && break
               sleep 20
             done
-            # si quedó algo abierto, la escucha se vuelve a lanzar sola
-            [ "$r" != "sin_pendientes" ] && gh workflow run aprobacion.yml -R ${{ github.repository }} -f accion=escuchar || true
+            # la escucha no se apaga: al terminar su turno se vuelve a lanzar sola
+            gh workflow run aprobacion.yml -R ${{ github.repository }} -f accion=escuchar || true
           elif [ "${{ github.event_name }}" = "push" ]; then
             echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
             C=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json'))['carpeta'])")

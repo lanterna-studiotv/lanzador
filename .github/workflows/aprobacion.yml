@@ -1,0 +1,53 @@
+name: Aprobacion
+# Envío a Telegram (pedidos/aprobacion.json) y lectura de botones (cada 10 min mientras haya pendientes).
+# Todo vive en la rama 'aprobaciones' del repo privado: publicacion/<carpeta>/ con meta.json, vistas y estado.json.
+on:
+  push:
+    paths: ["pedidos/aprobacion.json"]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: aprobacion, cancel-in-progress: false}
+jobs:
+  aprobacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: lanzador}
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: aprobaciones
+          path: aprob
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -q requests
+      - name: Enviar o revisar
+        working-directory: privado
+        run: |
+          echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
+          if [ "${{ github.event_name }}" = "push" ]; then
+            C=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json'))['carpeta'])")
+            python -m estudio.aprobacion enviar ../aprob/publicacion/$C 2>&1 | tee -a ../aprob/publicacion/registro.txt
+          else
+            python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -3 | tee -a ../aprob/publicacion/registro.txt
+          fi
+      - name: Guardar estado
+        if: always()
+        working-directory: aprob
+        run: |
+          git config user.name claude; git config user.email noreply@anthropic.com
+          git add publicacion/registro.txt publicacion/*/estado.json 2>/dev/null
+          git diff --cached --quiet && exit 0
+          git commit -qm "Aprobación: estado" && git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones)

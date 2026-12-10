@@ -1,0 +1,60 @@
+name: Render episodio
+# pedidos/render.json: {"rama": "render-el-dorado", "plan": "plan_es.json", "tramos": [0,1,...], "cuadros": 1200}
+# La rama trae plan + voz json + imágenes (img/, img/prof/, marca/). Cada máquina renderiza un tramo.
+on:
+  push:
+    paths: ["pedidos/render.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tramos: ${{ steps.p.outputs.tramos }}
+      rama: ${{ steps.p.outputs.rama }}
+      plan: ${{ steps.p.outputs.plan }}
+      cuadros: ${{ steps.p.outputs.cuadros }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          for k in tramos rama plan cuadros; do echo "$k=$(python3 -c "import json;v=json.load(open('pedidos/render.json'))['$k'];print(json.dumps(v) if isinstance(v,list) else v)")" >> $GITHUB_OUTPUT; done
+  tramo:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.tramos) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: ${{ needs.plan.outputs.rama }}
+          path: datos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          python -m pip install -q numpy opencv-python-headless pillow scipy
+      - name: Render
+        working-directory: datos
+        run: |
+          mkdir -p ../privado/salida/tramos
+          K=${{ matrix.k }}; N=${{ needs.plan.outputs.cuadros }}; P=${{ needs.plan.outputs.plan }}
+          python ../privado/estudio/tinta/episodio.py $P ../privado/salida/tramos/${P%.json}_t$(printf %02d $K).mp4 --desde $((K*N)) --hasta $(((K+1)*N)) 2>&1 | tail -5
+      - name: Entregar
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh tramos-resultados salida/tramos "Tramo ${{ matrix.k }}" > /dev/null && echo Entregado

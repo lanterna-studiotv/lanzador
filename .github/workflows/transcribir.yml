@@ -1,0 +1,34 @@
+name: Transcribir
+# pedidos/transcribir.json: {"audio": "laboratorio/referencias/x.opus", "nombre": "x"}
+on:
+  push:
+    paths: ["pedidos/transcribir.json"]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: lanzador}
+      - id: p
+        run: |
+          echo "audio=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/transcribir.json'))['audio'])")" >> $GITHUB_OUTPUT
+          echo "nombre=$(python3 -c "import json;print(json.load(open('lanzador/pedidos/transcribir.json'))['nombre'])")" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null && python -m pip install -q faster-whisper
+      - working-directory: privado
+        run: mkdir -p salida/t && python laboratorio/transcribir.py "${{ steps.p.outputs.audio }}" "salida/t/${{ steps.p.outputs.nombre }}.txt"
+      - if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh transcripciones salida/t "Transcripción" > /dev/null && echo ok

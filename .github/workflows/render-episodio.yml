@@ -48,11 +48,14 @@ jobs:
           python -m pip install -q numpy opencv-python-headless pillow scipy
       - name: Render
         working-directory: datos
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p ../privado/salida/tramos
           K=${{ matrix.k }}; N=${{ needs.plan.outputs.cuadros }}; P=${{ needs.plan.outputs.plan }}
-          python ../privado/estudio/tinta/episodio.py $P ../privado/salida/tramos/${P%.json}_t$(printf %02d $K).mp4 --desde $((K*N)) --hasta $(((K+1)*N)) 2>&1 | tail -5
+          python ../privado/estudio/tinta/episodio.py $P ../privado/salida/tramos/${P%.json}_t$(printf %02d $K).mp4 --desde $((K*N)) --hasta $(((K+1)*N)) 2>&1 | tee ../privado/salida/tramos/${P%.json}_t$(printf %02d $K).log | tail -5
       - name: Entregar
+        if: always()
         working-directory: privado
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}

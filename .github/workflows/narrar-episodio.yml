@@ -1,0 +1,56 @@
+name: Narrar episodio
+# pedidos/narrar.json: {"partes": [{"guion": "...", "idioma": "es", "nombre": "es_00"}], "rama": "voces-el-dorado"}
+# Cada parte en su máquina, con la voz aprobada (es_cuenta2) y la mejor de N tomas por bloque.
+on:
+  push:
+    paths: ["pedidos/narrar.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+      rama: ${{ steps.p.outputs.rama }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "partes=$(python3 -c "import json;print(json.dumps(json.load(open('pedidos/narrar.json'))['partes']))")" >> $GITHUB_OUTPUT
+          echo "rama=$(python3 -c "import json;print(json.load(open('pedidos/narrar.json'))['rama'])")" >> $GITHUB_OUTPUT
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get install -y -qq sox ffmpeg > /dev/null
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml
+      - name: Narrar
+        working-directory: privado
+        shell: bash
+        run: |
+          mkdir -p salida/voz
+          set -o pipefail
+          python laboratorio/narrar_episodio.py "${{ matrix.parte.guion }}" ${{ matrix.parte.idioma }} salida/voz ${{ matrix.parte.nombre }} 2>&1 | grep -v Warning | tee salida/voz/${{ matrix.parte.nombre }}.log | tail -40
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado

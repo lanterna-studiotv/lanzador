@@ -25,7 +25,12 @@ jobs:
         with: {python-version: "3.12"}
       - run: sudo apt-get install -y -qq ffmpeg > /dev/null && python -m pip install -q faster-whisper
       - working-directory: privado
-        run: mkdir -p salida/t && python laboratorio/transcribir.py "${{ steps.p.outputs.audio }}" "salida/t/${{ steps.p.outputs.nombre }}.txt"
+        shell: bash
+        run: |
+          mkdir -p salida/t
+          ls -la "${{ steps.p.outputs.audio }}" 2>&1 | tee salida/t/registro.txt
+          ffmpeg -v error -y -i "${{ steps.p.outputs.audio }}" -ar 16000 -ac 1 /tmp/a.wav 2>&1 | tee -a salida/t/registro.txt
+          set -o pipefail; python laboratorio/transcribir.py /tmp/a.wav "salida/t/${{ steps.p.outputs.nombre }}.txt" 2>&1 | tail -30 | tee -a salida/t/registro.txt
       - if: always()
         working-directory: privado
         env:

@@ -1,1 +1,1 @@
-{"rama": "render-el-dorado", "plan": "plan_en.json", "tramos": [0,1,4,5,10], "cuadros": 1200, "salida": "tramos-v2-en"}
+{"rama": "render-el-dorado", "plan": "plan_es.json", "tramos": [3], "cuadros": 1200, "salida": "tramos-v2-es"}

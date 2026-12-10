@@ -49,7 +49,7 @@ jobs:
               git pull -q origin main 2>/dev/null || true                      # el código nuevo entra sin reiniciar
               (cd ../aprob && git pull -q --rebase origin aprobaciones 2>/dev/null) || true   # videos nuevos para mandar
               r=$(python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -1); echo "$(date -u +%H:%M:%S) $r"
-              (cd ../aprob && git add publicacion/*/estado.json publicacion/correcciones.json 2>/dev/null; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
+              (cd ../aprob && git add publicacion/*/estado.json publicacion/correcciones.json publicacion/imagenes 2>/dev/null; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
               sleep 20
             done
             # la escucha no se apaga: al terminar su turno se vuelve a lanzar sola

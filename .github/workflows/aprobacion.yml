@@ -13,7 +13,7 @@ concurrency: {group: aprobacion, cancel-in-progress: false}
 jobs:
   aprobacion:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 340
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
     steps:
@@ -36,7 +36,17 @@ jobs:
       - name: Enviar o revisar
         working-directory: privado
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json')).get('accion','enviar'))")
+          if [ "${{ github.event_name }}" = "push" ] && [ "$ACC" = "escuchar" ]; then
+            # escucha los botones cada 20 s hasta 5 h 20 min, guardando el estado apenas cambia
+            fin=$(( $(date +%s) + 19200 ))
+            while [ $(date +%s) -lt $fin ]; do
+              r=$(python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -1); echo "$(date -u +%H:%M:%S) $r"
+              (cd ../aprob && git add publicacion/*/estado.json && ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
+              [ "$r" = "sin_pendientes" ] && break
+              sleep 20
+            done
+          elif [ "${{ github.event_name }}" = "push" ]; then
             echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
             C=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json'))['carpeta'])")
             python -m estudio.aprobacion enviar ../aprob/publicacion/$C 2>&1 | tee -a ../aprob/publicacion/registro.txt

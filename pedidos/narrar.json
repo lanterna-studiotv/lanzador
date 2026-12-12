@@ -1,9 +1,14 @@
 {
  "partes": [
   {
-   "guion": "historias/cibola/voz/en/parte_06.txt",
+   "guion": "historias/cibola/short_es.txt",
+   "idioma": "es",
+   "nombre": "short_es"
+  },
+  {
+   "guion": "historias/cibola/short_en.txt",
    "idioma": "en",
-   "nombre": "en_06v2"
+   "nombre": "short_en"
   }
  ],
  "rama": "voces-cibola"

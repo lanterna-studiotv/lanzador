@@ -1,1 +1,1 @@
-{"rama": "render-cibola", "plan": "plan_es.json", "tramos": [4,6,7], "cuadros": 1200, "salida": "tramos-cibola-es"}
+{"rama": "render-cibola", "plan": "plan_en.json", "tramos": [3,4,6,7], "cuadros": 1200, "salida": "tramos-cibola-en"}

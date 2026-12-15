@@ -3,6 +3,8 @@ name: Trabajo en Kaggle
 # Los registros se mantienen mínimos: no imprimen contenido del trabajo.
 
 on:
+  push:
+    paths: ["pedidos/kaggle.json"]
   workflow_dispatch:
     inputs:
       config:
@@ -16,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: kaggle-${{ inputs.config }}
+  group: kaggle-${{ inputs.config || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -24,6 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lanzador
       - name: Traer el repositorio privado
         uses: actions/checkout@v4
         with:
@@ -33,13 +38,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Leer pedido
+        id: pedido
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python -c "import json;d=json.load(open('lanzador/pedidos/kaggle.json'));print('config='+d['config']);print('rama='+d['rama'])" >> "$GITHUB_OUTPUT"
+          else
+            echo "config=${{ inputs.config }}" >> "$GITHUB_OUTPUT"; echo "rama=${{ inputs.rama }}" >> "$GITHUB_OUTPUT"
+          fi
       - name: Instalar cliente de Kaggle
         run: python -m pip install -q "kaggle>=1.8" six
       - name: Lanzar en Kaggle y esperar
         working-directory: privado
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          ANIM_CONFIG: ${{ inputs.config }}
+          ANIM_CONFIG: ${{ steps.pedido.outputs.config }}
         run: python laboratorio/animar/lanzar.py
       - name: Entregar en el repositorio privado
         if: always()
@@ -47,4 +60,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
-        run: bash laboratorio/entregar.sh "${{ inputs.rama }}" salida/animacion "Resultados de Kaggle" > /dev/null && echo "Entregado"
+        run: bash laboratorio/entregar.sh "${{ steps.pedido.outputs.rama }}" salida/animacion "Resultados de Kaggle" > /dev/null && echo "Entregado"

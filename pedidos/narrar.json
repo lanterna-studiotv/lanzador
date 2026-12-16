@@ -1,9 +1,15 @@
 {
  "partes": [
   {
-   "guion": "instinto/ep01_tren/voz/parte_04.txt",
+   "guion": "instinto/ep01_tren/voz/short_intro.txt",
    "idioma": "es",
-   "nombre": "in01_04v2",
+   "nombre": "in01_short_intro",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/short_cierre.txt",
+   "idioma": "es",
+   "nombre": "in01_short_cierre",
    "ref": "es_intriga"
   }
  ],

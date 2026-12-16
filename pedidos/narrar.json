@@ -1,15 +1,51 @@
 {
  "partes": [
   {
-   "guion": "instinto/ep01_tren/voz/short_intro.txt",
+   "guion": "instinto/ep01_tren/voz/parte_01i.txt",
    "idioma": "es",
-   "nombre": "in01_short_intro",
+   "nombre": "in01_01i",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/short_cierre.txt",
+   "guion": "instinto/ep01_tren/voz/parte_02i.txt",
    "idioma": "es",
-   "nombre": "in01_short_cierre",
+   "nombre": "in01_02i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_03i.txt",
+   "idioma": "es",
+   "nombre": "in01_03i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_04i.txt",
+   "idioma": "es",
+   "nombre": "in01_04i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_05i.txt",
+   "idioma": "es",
+   "nombre": "in01_05i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_06i.txt",
+   "idioma": "es",
+   "nombre": "in01_06i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_07i.txt",
+   "idioma": "es",
+   "nombre": "in01_07i",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "instinto/ep01_tren/voz/parte_04.txt",
+   "idioma": "es",
+   "nombre": "in01_04v3",
    "ref": "es_intriga"
   }
  ],

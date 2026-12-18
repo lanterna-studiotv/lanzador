@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p salida/voz
           set -o pipefail
-          REF="${{ matrix.parte.ref || 'es_cuenta2' }}" python laboratorio/narrar_episodio.py "${{ matrix.parte.guion }}" ${{ matrix.parte.idioma }} salida/voz ${{ matrix.parte.nombre }} 2>&1 | grep -v Warning | tee salida/voz/${{ matrix.parte.nombre }}.log | tail -40
+          REF="${{ matrix.parte.ref || 'es_cuenta2' }}" TEMP="${{ matrix.parte.temp || '0.85' }}" RITMO="${{ matrix.parte.ritmo || '1' }}" python laboratorio/narrar_episodio.py "${{ matrix.parte.guion }}" ${{ matrix.parte.idioma }} salida/voz ${{ matrix.parte.nombre }} 2>&1 | grep -v Warning | tee salida/voz/${{ matrix.parte.nombre }}.log | tail -40
       - name: Entregar
         if: always()
         working-directory: privado

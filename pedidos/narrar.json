@@ -1,22 +1,36 @@
 {
  "partes": [
   {
-   "guion": "trivia/ep01/voz_prueba.txt",
+   "guion": "trivia/ep01/voz_prueba2.txt",
    "idioma": "es",
-   "nombre": "prueba_es_quiz_a",
-   "ref": "es_quiz_a"
+   "nombre": "prueba2_es_intriga",
+   "ref": "es_intriga",
+   "temp": "0.9",
+   "ritmo": "0.7"
   },
   {
-   "guion": "trivia/ep01/voz_prueba.txt",
+   "guion": "trivia/ep01/voz_prueba2.txt",
    "idioma": "es",
-   "nombre": "prueba_es_quiz_b",
-   "ref": "es_quiz_b"
+   "nombre": "prueba2_es_quiz_c",
+   "ref": "es_quiz_c",
+   "temp": "0.8",
+   "ritmo": "0.75"
   },
   {
-   "guion": "trivia/ep01/voz_prueba.txt",
+   "guion": "trivia/ep01/voz_prueba2.txt",
    "idioma": "es",
-   "nombre": "prueba_es_intriga",
-   "ref": "es_intriga"
+   "nombre": "prueba2_es_quiz_d",
+   "ref": "es_quiz_d",
+   "temp": "0.8",
+   "ritmo": "0.75"
+  },
+  {
+   "guion": "trivia/ep01/voz_prueba2.txt",
+   "idioma": "es",
+   "nombre": "prueba2_es_quiz_a",
+   "ref": "es_quiz_a",
+   "temp": "0.7",
+   "ritmo": "0.75"
   }
  ],
  "rama": "voces-quizzario-prueba"

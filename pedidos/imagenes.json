@@ -2,39 +2,9 @@
  "lote": "quizzario_ep01",
  "imagenes": [
   {
-   "id": "q10",
-   "titulo": "File:Title page first edition Don Quijote.jpg",
-   "buscar": "Quijote primera edición 1605"
-  },
-  {
    "id": "q16",
-   "titulo": "File:Gray244.png",
-   "buscar": "femur Gray anatomy"
-  },
-  {
-   "id": "q24",
-   "titulo": "File:The Forbidden City - View from Coal Hill.jpg",
-   "buscar": "Forbidden City Beijing aerial"
-  },
-  {
-   "id": "q25",
-   "titulo": "File:Anim1754 - Flickr - NOAA Photo Library.jpg",
-   "buscar": "blue whale NOAA"
-  },
-  {
-   "id": "q01",
-   "titulo": "File:Jupiter by Cassini-Huygens.jpg",
-   "buscar": "Jupiter Cassini true color"
-  },
-  {
-   "id": "q21",
-   "titulo": "File:Pouring liquid mercury bionerd.jpg",
-   "buscar": "liquid mercury pouring"
-  },
-  {
-   "id": "q17",
-   "titulo": "File:Classical Guitar two views.jpg",
-   "buscar": "classical guitar"
+   "titulo": "",
+   "buscar": "femur bone"
   }
  ]
 }

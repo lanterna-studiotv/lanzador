@@ -1,0 +1,155 @@
+{
+ "lote": "quizzario_ep01",
+ "imagenes": [
+  {
+   "id": "q01",
+   "titulo": "File:Jupiter and its shrunken Great Red Spot.jpg",
+   "buscar": "Jupiter Hubble"
+  },
+  {
+   "id": "q02",
+   "titulo": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+   "buscar": "Mona Lisa Leonardo"
+  },
+  {
+   "id": "q03",
+   "titulo": "",
+   "buscar": "Machu Picchu panorama"
+  },
+  {
+   "id": "q04",
+   "titulo": "",
+   "buscar": "Pacific Ocean from space"
+  },
+  {
+   "id": "q05",
+   "titulo": "",
+   "buscar": "gold nugget"
+  },
+  {
+   "id": "q06",
+   "titulo": "File:Aldrin Apollo 11 original.jpg",
+   "buscar": "Apollo 11 Aldrin"
+  },
+  {
+   "id": "q07",
+   "titulo": "",
+   "buscar": "Cheetah running"
+  },
+  {
+   "id": "q08",
+   "titulo": "",
+   "buscar": "Parliament House Canberra"
+  },
+  {
+   "id": "q09",
+   "titulo": "",
+   "buscar": "human skeleton"
+  },
+  {
+   "id": "q10",
+   "titulo": "",
+   "buscar": "Don Quijote 1605 portada"
+  },
+  {
+   "id": "q11",
+   "titulo": "",
+   "buscar": "Amazon River aerial"
+  },
+  {
+   "id": "q12",
+   "titulo": "",
+   "buscar": "Moscow Kremlin"
+  },
+  {
+   "id": "q13",
+   "titulo": "",
+   "buscar": "leaf sunlight macro"
+  },
+  {
+   "id": "q14",
+   "titulo": "",
+   "buscar": "Tour Eiffel"
+  },
+  {
+   "id": "q15",
+   "titulo": "",
+   "buscar": "football stadium match"
+  },
+  {
+   "id": "q16",
+   "titulo": "",
+   "buscar": "femur bone"
+  },
+  {
+   "id": "q17",
+   "titulo": "",
+   "buscar": "classical guitar"
+  },
+  {
+   "id": "q18",
+   "titulo": "",
+   "buscar": "Mount Everest"
+  },
+  {
+   "id": "q19",
+   "titulo": "",
+   "buscar": "Mars OSIRIS"
+  },
+  {
+   "id": "q20",
+   "titulo": "",
+   "buscar": "Giza pyramids"
+  },
+  {
+   "id": "q21",
+   "titulo": "",
+   "buscar": "mercury liquid metal"
+  },
+  {
+   "id": "q22",
+   "titulo": "",
+   "buscar": "Albert Einstein 1921"
+  },
+  {
+   "id": "q23",
+   "titulo": "",
+   "buscar": "Taj Mahal"
+  },
+  {
+   "id": "q24",
+   "titulo": "",
+   "buscar": "Beijing Forbidden City"
+  },
+  {
+   "id": "q25",
+   "titulo": "",
+   "buscar": "blue whale"
+  },
+  {
+   "id": "q26",
+   "titulo": "",
+   "buscar": "tango dancers"
+  },
+  {
+   "id": "q27",
+   "titulo": "",
+   "buscar": "Sahara dunes"
+  },
+  {
+   "id": "q28",
+   "titulo": "",
+   "buscar": "Isaac Newton portrait Kneller"
+  },
+  {
+   "id": "q29",
+   "titulo": "",
+   "buscar": "Christ the Redeemer Rio"
+  },
+  {
+   "id": "q30",
+   "titulo": "",
+   "buscar": "clock face"
+  }
+ ]
+}

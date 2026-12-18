@@ -2,154 +2,69 @@
  "lote": "quizzario_ep01",
  "imagenes": [
   {
-   "id": "q01",
-   "titulo": "File:Jupiter and its shrunken Great Red Spot.jpg",
-   "buscar": "Jupiter Hubble"
-  },
-  {
-   "id": "q02",
-   "titulo": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
-   "buscar": "Mona Lisa Leonardo"
-  },
-  {
    "id": "q03",
-   "titulo": "",
-   "buscar": "Machu Picchu panorama"
-  },
-  {
-   "id": "q04",
-   "titulo": "",
-   "buscar": "Pacific Ocean from space"
+   "titulo": "File:Machu Picchu, Peru.jpg",
+   "buscar": "Machu Picchu"
   },
   {
    "id": "q05",
-   "titulo": "",
+   "titulo": "File:Gold-crystals.jpg",
    "buscar": "gold nugget"
   },
   {
-   "id": "q06",
-   "titulo": "File:Aldrin Apollo 11 original.jpg",
-   "buscar": "Apollo 11 Aldrin"
-  },
-  {
-   "id": "q07",
-   "titulo": "",
-   "buscar": "Cheetah running"
-  },
-  {
-   "id": "q08",
-   "titulo": "",
-   "buscar": "Parliament House Canberra"
-  },
-  {
-   "id": "q09",
-   "titulo": "",
-   "buscar": "human skeleton"
-  },
-  {
    "id": "q10",
-   "titulo": "",
-   "buscar": "Don Quijote 1605 portada"
-  },
-  {
-   "id": "q11",
-   "titulo": "",
-   "buscar": "Amazon River aerial"
-  },
-  {
-   "id": "q12",
-   "titulo": "",
-   "buscar": "Moscow Kremlin"
-  },
-  {
-   "id": "q13",
-   "titulo": "",
-   "buscar": "leaf sunlight macro"
+   "titulo": "File:El ingenioso hidalgo don Quijote de la Mancha.jpg",
+   "buscar": "Quijote 1605 portada"
   },
   {
    "id": "q14",
-   "titulo": "",
-   "buscar": "Tour Eiffel"
-  },
-  {
-   "id": "q15",
-   "titulo": "",
-   "buscar": "football stadium match"
+   "titulo": "File:Tour Eiffel Wikimedia Commons.jpg",
+   "buscar": "Eiffel Tower Paris"
   },
   {
    "id": "q16",
    "titulo": "",
-   "buscar": "femur bone"
+   "buscar": "femur anterior view"
   },
   {
    "id": "q17",
    "titulo": "",
-   "buscar": "classical guitar"
+   "buscar": "classical guitar instrument"
   },
   {
    "id": "q18",
-   "titulo": "",
-   "buscar": "Mount Everest"
+   "titulo": "File:Everest kalapatthar.jpg",
+   "buscar": "Mount Everest north face"
   },
   {
    "id": "q19",
-   "titulo": "",
-   "buscar": "Mars OSIRIS"
+   "titulo": "File:OSIRIS Mars true color.jpg",
+   "buscar": "Mars planet true color"
   },
   {
    "id": "q20",
-   "titulo": "",
+   "titulo": "File:All Gizah Pyramids.jpg",
    "buscar": "Giza pyramids"
-  },
-  {
-   "id": "q21",
-   "titulo": "",
-   "buscar": "mercury liquid metal"
-  },
-  {
-   "id": "q22",
-   "titulo": "",
-   "buscar": "Albert Einstein 1921"
-  },
-  {
-   "id": "q23",
-   "titulo": "",
-   "buscar": "Taj Mahal"
   },
   {
    "id": "q24",
    "titulo": "",
-   "buscar": "Beijing Forbidden City"
+   "buscar": "Forbidden City Beijing"
   },
   {
    "id": "q25",
    "titulo": "",
-   "buscar": "blue whale"
-  },
-  {
-   "id": "q26",
-   "titulo": "",
-   "buscar": "tango dancers"
+   "buscar": "Balaenoptera musculus blue whale"
   },
   {
    "id": "q27",
-   "titulo": "",
-   "buscar": "Sahara dunes"
+   "titulo": "File:Sahara satellite hires.jpg",
+   "buscar": "Sahara Erg Chebbi dunes"
   },
   {
    "id": "q28",
-   "titulo": "",
-   "buscar": "Isaac Newton portrait Kneller"
-  },
-  {
-   "id": "q29",
-   "titulo": "",
-   "buscar": "Christ the Redeemer Rio"
-  },
-  {
-   "id": "q30",
-   "titulo": "",
-   "buscar": "clock face"
+   "titulo": "File:GodfreyKneller-IsaacNewton-1689.jpg",
+   "buscar": "Isaac Newton Kneller"
   }
  ]
 }

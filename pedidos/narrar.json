@@ -3,10 +3,10 @@
   {
    "guion": "trivia/ep01/voz_prueba2.txt",
    "idioma": "es",
-   "nombre": "prueba5_nativa_f",
-   "ref": "es_intriga+es_quiz_f",
-   "temp": "0.9",
-   "ritmo": "0.7"
+   "nombre": "prueba6_nativa_energica",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.75"
   }
  ],
  "rama": "voces-quizzario-prueba"

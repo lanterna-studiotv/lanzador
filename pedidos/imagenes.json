@@ -2,69 +2,39 @@
  "lote": "quizzario_ep01",
  "imagenes": [
   {
-   "id": "q03",
-   "titulo": "File:Machu Picchu, Peru.jpg",
-   "buscar": "Machu Picchu"
-  },
-  {
-   "id": "q05",
-   "titulo": "File:Gold-crystals.jpg",
-   "buscar": "gold nugget"
-  },
-  {
    "id": "q10",
-   "titulo": "File:El ingenioso hidalgo don Quijote de la Mancha.jpg",
-   "buscar": "Quijote 1605 portada"
-  },
-  {
-   "id": "q14",
-   "titulo": "File:Tour Eiffel Wikimedia Commons.jpg",
-   "buscar": "Eiffel Tower Paris"
+   "titulo": "File:Title page first edition Don Quijote.jpg",
+   "buscar": "Quijote primera edición 1605"
   },
   {
    "id": "q16",
-   "titulo": "",
-   "buscar": "femur anterior view"
-  },
-  {
-   "id": "q17",
-   "titulo": "",
-   "buscar": "classical guitar instrument"
-  },
-  {
-   "id": "q18",
-   "titulo": "File:Everest kalapatthar.jpg",
-   "buscar": "Mount Everest north face"
-  },
-  {
-   "id": "q19",
-   "titulo": "File:OSIRIS Mars true color.jpg",
-   "buscar": "Mars planet true color"
-  },
-  {
-   "id": "q20",
-   "titulo": "File:All Gizah Pyramids.jpg",
-   "buscar": "Giza pyramids"
+   "titulo": "File:Gray244.png",
+   "buscar": "femur Gray anatomy"
   },
   {
    "id": "q24",
-   "titulo": "",
-   "buscar": "Forbidden City Beijing"
+   "titulo": "File:The Forbidden City - View from Coal Hill.jpg",
+   "buscar": "Forbidden City Beijing aerial"
   },
   {
    "id": "q25",
-   "titulo": "",
-   "buscar": "Balaenoptera musculus blue whale"
+   "titulo": "File:Anim1754 - Flickr - NOAA Photo Library.jpg",
+   "buscar": "blue whale NOAA"
   },
   {
-   "id": "q27",
-   "titulo": "File:Sahara satellite hires.jpg",
-   "buscar": "Sahara Erg Chebbi dunes"
+   "id": "q01",
+   "titulo": "File:Jupiter by Cassini-Huygens.jpg",
+   "buscar": "Jupiter Cassini true color"
   },
   {
-   "id": "q28",
-   "titulo": "File:GodfreyKneller-IsaacNewton-1689.jpg",
-   "buscar": "Isaac Newton Kneller"
+   "id": "q21",
+   "titulo": "File:Pouring liquid mercury bionerd.jpg",
+   "buscar": "liquid mercury pouring"
+  },
+  {
+   "id": "q17",
+   "titulo": "File:Classical Guitar two views.jpg",
+   "buscar": "classical guitar"
   }
  ]
 }

@@ -1,53 +1,137 @@
 {
  "partes": [
   {
-   "guion": "instinto/ep01_tren/voz/parte_01i.txt",
+   "guion": "trivia/proto01/voz/final.txt",
    "idioma": "es",
-   "nombre": "in01_01i",
+   "nombre": "tv01_final",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_02i.txt",
+   "guion": "trivia/proto01/voz/intro.txt",
    "idioma": "es",
-   "nombre": "in01_02i",
+   "nombre": "tv01_intro",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_03i.txt",
+   "guion": "trivia/proto01/voz/q01_jupiter_p.txt",
    "idioma": "es",
-   "nombre": "in01_03i",
+   "nombre": "tv01_q01_jupiter_p",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_04i.txt",
+   "guion": "trivia/proto01/voz/q01_jupiter_r.txt",
    "idioma": "es",
-   "nombre": "in01_04i",
+   "nombre": "tv01_q01_jupiter_r",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_05i.txt",
+   "guion": "trivia/proto01/voz/q02_huesos_p.txt",
    "idioma": "es",
-   "nombre": "in01_05i",
+   "nombre": "tv01_q02_huesos_p",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_06i.txt",
+   "guion": "trivia/proto01/voz/q02_huesos_r.txt",
    "idioma": "es",
-   "nombre": "in01_06i",
+   "nombre": "tv01_q02_huesos_r",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_07i.txt",
+   "guion": "trivia/proto01/voz/q03_machupicchu_p.txt",
    "idioma": "es",
-   "nombre": "in01_07i",
+   "nombre": "tv01_q03_machupicchu_p",
    "ref": "es_intriga"
   },
   {
-   "guion": "instinto/ep01_tren/voz/parte_04.txt",
+   "guion": "trivia/proto01/voz/q03_machupicchu_r.txt",
    "idioma": "es",
-   "nombre": "in01_04v3",
+   "nombre": "tv01_q03_machupicchu_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q04_monalisa_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q04_monalisa_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q04_monalisa_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q04_monalisa_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q05_oceano_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q05_oceano_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q05_oceano_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q05_oceano_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q06_oro_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q06_oro_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q06_oro_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q06_oro_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q07_amazonas_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q07_amazonas_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q07_amazonas_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q07_amazonas_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q08_luna_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q08_luna_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q08_luna_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q08_luna_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q09_guepardo_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q09_guepardo_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q09_guepardo_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q09_guepardo_r",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q10_canberra_p.txt",
+   "idioma": "es",
+   "nombre": "tv01_q10_canberra_p",
+   "ref": "es_intriga"
+  },
+  {
+   "guion": "trivia/proto01/voz/q10_canberra_r.txt",
+   "idioma": "es",
+   "nombre": "tv01_q10_canberra_r",
    "ref": "es_intriga"
   }
  ],
- "rama": "voces-instinto-01"
+ "rama": "voces-trivia-01"
 }

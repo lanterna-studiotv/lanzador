@@ -2,6 +2,11 @@
  "lote": "quizzario_ep01",
  "imagenes": [
   {
+   "id": "q10",
+   "titulo": "",
+   "buscar": "Gustave Dor\u00e9 Don Quixote windmills"
+  },
+  {
    "id": "q16",
    "titulo": "",
    "buscar": "femur bone"

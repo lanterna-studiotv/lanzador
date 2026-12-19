@@ -28,7 +28,7 @@ jobs:
                   client_id=os.environ["YT_CLIENT_ID"].strip(), client_secret=os.environ["YT_CLIENT_SECRET"].strip(),
                   refresh_token=os.environ["YT_REFRESH_TOKEN_ES"].strip(), grant_type="refresh_token")).encode()))["access_token"]
           except urllib.error.HTTPError as e:
-              raise SystemExit("token: " + e.read().decode()[:300])
+              raise SystemExit("token: " + e.read().decode()[:300] + " | largos: " + str([len(os.environ.get(k, "")) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN_ES")]))
           meta = json.dumps({"snippet": {"title": "prueba técnica (se borra)", "categoryId": "27"},
                              "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}).encode()
           b = "frontera123"

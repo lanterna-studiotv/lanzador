@@ -1,15 +1,180 @@
 {
- "lote": "quizzario_ep01",
+ "lote": "logos01",
  "imagenes": [
   {
-   "id": "q10",
-   "titulo": "",
-   "buscar": "Gustave Dor\u00e9 Don Quixote windmills"
+   "id": "l01",
+   "titulo": "Coca-Cola",
+   "buscar": "Coca-Cola logo svg"
   },
   {
-   "id": "q16",
-   "titulo": "",
-   "buscar": "femur bone"
+   "id": "l02",
+   "titulo": "Google",
+   "buscar": "Google logo svg"
+  },
+  {
+   "id": "l03",
+   "titulo": "Netflix",
+   "buscar": "Netflix logo svg"
+  },
+  {
+   "id": "l04",
+   "titulo": "McDonald's",
+   "buscar": "McDonald's logo svg"
+  },
+  {
+   "id": "l05",
+   "titulo": "Nike",
+   "buscar": "Nike logo svg"
+  },
+  {
+   "id": "l06",
+   "titulo": "Apple",
+   "buscar": "Apple logo svg"
+  },
+  {
+   "id": "l07",
+   "titulo": "Adidas",
+   "buscar": "Adidas logo svg"
+  },
+  {
+   "id": "l08",
+   "titulo": "Pepsi",
+   "buscar": "Pepsi logo svg"
+  },
+  {
+   "id": "l09",
+   "titulo": "Starbucks",
+   "buscar": "Starbucks logo svg"
+  },
+  {
+   "id": "l10",
+   "titulo": "Amazon",
+   "buscar": "Amazon logo svg"
+  },
+  {
+   "id": "l11",
+   "titulo": "Spotify",
+   "buscar": "Spotify logo svg"
+  },
+  {
+   "id": "l12",
+   "titulo": "Facebook",
+   "buscar": "Facebook logo svg"
+  },
+  {
+   "id": "l13",
+   "titulo": "YouTube",
+   "buscar": "YouTube logo svg"
+  },
+  {
+   "id": "l14",
+   "titulo": "Shell",
+   "buscar": "Shell logo svg"
+  },
+  {
+   "id": "l15",
+   "titulo": "Lego",
+   "buscar": "Lego logo svg"
+  },
+  {
+   "id": "l16",
+   "titulo": "IKEA",
+   "buscar": "IKEA logo svg"
+  },
+  {
+   "id": "l17",
+   "titulo": "Samsung",
+   "buscar": "Samsung logo svg"
+  },
+  {
+   "id": "l18",
+   "titulo": "Mastercard",
+   "buscar": "Mastercard logo svg"
+  },
+  {
+   "id": "l19",
+   "titulo": "Instagram",
+   "buscar": "Instagram logo svg"
+  },
+  {
+   "id": "l20",
+   "titulo": "WhatsApp",
+   "buscar": "WhatsApp logo svg"
+  },
+  {
+   "id": "l21",
+   "titulo": "Toyota",
+   "buscar": "Toyota logo svg"
+  },
+  {
+   "id": "l22",
+   "titulo": "Puma",
+   "buscar": "Puma logo svg"
+  },
+  {
+   "id": "l23",
+   "titulo": "Burger King",
+   "buscar": "Burger King logo svg"
+  },
+  {
+   "id": "l24",
+   "titulo": "Visa",
+   "buscar": "Visa logo svg"
+  },
+  {
+   "id": "l25",
+   "titulo": "Volkswagen",
+   "buscar": "Volkswagen logo svg"
+  },
+  {
+   "id": "l26",
+   "titulo": "Mercedes-Benz",
+   "buscar": "Mercedes-Benz logo svg"
+  },
+  {
+   "id": "l27",
+   "titulo": "BMW",
+   "buscar": "BMW logo svg"
+  },
+  {
+   "id": "l28",
+   "titulo": "Ferrari",
+   "buscar": "Ferrari logo svg"
+  },
+  {
+   "id": "l29",
+   "titulo": "Disney",
+   "buscar": "Disney logo svg"
+  },
+  {
+   "id": "l30",
+   "titulo": "Michelin",
+   "buscar": "Michelin logo svg"
+  },
+  {
+   "id": "l31",
+   "titulo": "Lacoste",
+   "buscar": "Lacoste logo svg"
+  },
+  {
+   "id": "l32",
+   "titulo": "Peugeot",
+   "buscar": "Peugeot logo svg"
+  },
+  {
+   "id": "l33",
+   "titulo": "Nintendo",
+   "buscar": "Nintendo logo svg"
+  },
+  {
+   "id": "l34",
+   "titulo": "PlayStation",
+   "buscar": "PlayStation logo svg"
+  },
+  {
+   "id": "l35",
+   "titulo": "Wikipedia",
+   "buscar": "Wikipedia logo svg"
   }
  ]
 }

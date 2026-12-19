@@ -21,7 +21,7 @@ jobs:
           ffmpeg -v error -f lavfi -i color=c=0x0a1222:s=640x360:d=2 -f lavfi -i anullsrc=r=44100:cl=mono -t 2 -c:v libx264 -c:a aac -shortest prueba.mp4
       - name: Subir como no listado
         run: |
-          python3 - <<'PY'
+          python3 - 2> err.txt <<'PY' || { tail -c 1500 err.txt | sed 's/ya29\.[A-Za-z0-9._-]*/[token]/g' > motivo.txt; exit 1; }
           import json, os, urllib.request, urllib.parse, urllib.error
           tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode(dict(
               client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],

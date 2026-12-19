@@ -1,4 +1,5 @@
 name: Probar subida por API (auditoría)
+# 1797651384
 # 1797651248
 # 1797650592
 # Sube un video de prueba de 2 segundos como "no listado", mira si YouTube lo dejó así o lo forzó a
@@ -47,7 +48,6 @@ jobs:
           open("estado.txt", "w").write(r["status"]["privacyStatus"])
           PY
       - name: Proyecto auditado (el video quedó no listado)
-        continue-on-error: true
         run: |
           sleep 20
           python3 - <<'PY'
@@ -56,6 +56,7 @@ jobs:
           r = json.load(urllib.request.urlopen(urllib.request.Request(
               f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}", headers={"Authorization": f"Bearer {tok}"})))
           st = r["items"][0]["status"]
+          open("motivo.txt", "w").write("estado leído después de subir: " + json.dumps(st))
           sys.exit(0 if st.get("privacyStatus") == "unlisted" and open("estado.txt").read() == "unlisted" else 1)
           PY
       - name: Guardar motivo (sin secretos)

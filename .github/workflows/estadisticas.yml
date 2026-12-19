@@ -1,0 +1,30 @@
+name: Estadísticas diarias de Quizzario
+# Lee las estadísticas del canal por la API y las guarda en el repo privado (gestion/estadisticas/).
+on:
+  schedule:
+    - cron: "41 23 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - working-directory: privado
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m estudio.estadisticas gestion/estadisticas
+          git add gestion/estadisticas
+          git diff --cached --quiet || { git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Estadísticas $(date -u +%F)"; for i in 1 2 3; do git push -q && break || git pull -q --rebase; done; }

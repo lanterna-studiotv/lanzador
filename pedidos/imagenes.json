@@ -1,205 +1,155 @@
 {
- "lote": "logos01",
+ "lote": "quizzario_banderas01",
  "imagenes": [
   {
-   "id": "m01",
-   "titulo": "Coca-Cola",
-   "buscar": "intitle:\"Coca-Cola logo\""
+   "id": "q01",
+   "titulo": "File:Flag of Japan.svg",
+   "buscar": "intitle:\"Flag of Japan\" svg"
   },
   {
-   "id": "m02",
-   "titulo": "Google",
-   "buscar": "intitle:\"Google 2015 logo\""
+   "id": "q02",
+   "titulo": "File:Flag of Brazil.svg",
+   "buscar": "intitle:\"Flag of Brazil\" svg"
   },
   {
-   "id": "m03",
-   "titulo": "Netflix",
-   "buscar": "intitle:\"Netflix 2015 logo\""
+   "id": "q03",
+   "titulo": "File:Flag of Canada.svg",
+   "buscar": "intitle:\"Flag of Canada\" svg"
   },
   {
-   "id": "m04",
-   "titulo": "McDonald's",
-   "buscar": "intitle:\"McDonald's Golden Arches\""
+   "id": "q04",
+   "titulo": "File:Flag of Italy.svg",
+   "buscar": "intitle:\"Flag of Italy\" svg"
   },
   {
-   "id": "m05",
-   "titulo": "Nike",
-   "buscar": "intitle:\"Logo NIKE\""
+   "id": "q05",
+   "titulo": "File:Flag of the United Kingdom (3-5).svg",
+   "buscar": "intitle:\"Flag of the United Kingdom\" svg"
   },
   {
-   "id": "m06",
-   "titulo": "Apple",
-   "buscar": "intitle:\"Apple logo black\""
+   "id": "q06",
+   "titulo": "File:Flag of Germany.svg",
+   "buscar": "intitle:\"Flag of Germany\" svg"
   },
   {
-   "id": "m07",
-   "titulo": "Adidas",
-   "buscar": "intitle:\"Adidas Logo\""
+   "id": "q07",
+   "titulo": "File:Flag of South Korea.svg",
+   "buscar": "intitle:\"Flag of South Korea\" svg"
   },
   {
-   "id": "m08",
-   "titulo": "Pepsi",
-   "buscar": "intitle:\"Pepsi logo 2014\""
+   "id": "q08",
+   "titulo": "File:Flag of India.svg",
+   "buscar": "intitle:\"Flag of India\" svg"
   },
   {
-   "id": "m09",
-   "titulo": "Amazon",
-   "buscar": "intitle:\"Amazon logo\""
+   "id": "q09",
+   "titulo": "File:Flag of Greece.svg",
+   "buscar": "intitle:\"Flag of Greece\" svg"
   },
   {
-   "id": "m10",
-   "titulo": "Spotify",
-   "buscar": "intitle:\"Spotify logo with text\""
+   "id": "q10",
+   "titulo": "File:Flag of Argentina.svg",
+   "buscar": "intitle:\"Flag of Argentina\" svg"
   },
   {
-   "id": "m11",
-   "titulo": "Facebook",
-   "buscar": "intitle:\"2021 Facebook icon\""
+   "id": "q11",
+   "titulo": "File:Flag of Sweden.svg",
+   "buscar": "intitle:\"Flag of Sweden\" svg"
   },
   {
-   "id": "m12",
-   "titulo": "YouTube",
-   "buscar": "intitle:\"YouTube Logo 2017\""
+   "id": "q12",
+   "titulo": "File:Flag of Turkey.svg",
+   "buscar": "intitle:\"Flag of Turkey\" svg"
   },
   {
-   "id": "m13",
-   "titulo": "Shell",
-   "buscar": "intitle:\"Shell logo\""
+   "id": "q13",
+   "titulo": "File:Flag of South Africa.svg",
+   "buscar": "intitle:\"Flag of South Africa\" svg"
   },
   {
-   "id": "m14",
-   "titulo": "Lego",
-   "buscar": "intitle:\"LEGO logo\""
+   "id": "q14",
+   "titulo": "File:Flag of Ireland.svg",
+   "buscar": "intitle:\"Flag of Ireland\" svg"
   },
   {
-   "id": "m15",
-   "titulo": "IKEA",
-   "buscar": "intitle:\"Ikea logo\""
+   "id": "q15",
+   "titulo": "File:Flag of Australia.svg",
+   "buscar": "intitle:\"Flag of Australia\" svg"
   },
   {
-   "id": "m16",
-   "titulo": "Samsung",
-   "buscar": "intitle:\"Samsung Logo\""
+   "id": "q16",
+   "titulo": "File:Flag of Poland.svg",
+   "buscar": "intitle:\"Flag of Poland\" svg"
   },
   {
-   "id": "m17",
-   "titulo": "Mastercard",
-   "buscar": "intitle:\"Mastercard-logo\""
+   "id": "q17",
+   "titulo": "File:Flag of Nepal.svg",
+   "buscar": "intitle:\"Flag of Nepal\" svg"
   },
   {
-   "id": "m18",
-   "titulo": "Instagram",
-   "buscar": "intitle:\"Instagram logo 2016\""
+   "id": "q18",
+   "titulo": "File:Flag of Jamaica.svg",
+   "buscar": "intitle:\"Flag of Jamaica\" svg"
   },
   {
-   "id": "m19",
-   "titulo": "WhatsApp",
-   "buscar": "intitle:\"WhatsApp Logo green\""
+   "id": "q19",
+   "titulo": "File:Flag of Portugal.svg",
+   "buscar": "intitle:\"Flag of Portugal\" svg"
   },
   {
-   "id": "m20",
-   "titulo": "Toyota",
-   "buscar": "intitle:\"Toyota carlogo\""
+   "id": "q20",
+   "titulo": "File:Flag of Kenya.svg",
+   "buscar": "intitle:\"Flag of Kenya\" svg"
   },
   {
-   "id": "m21",
-   "titulo": "Puma",
-   "buscar": "intitle:\"Puma-logo-(text)\""
+   "id": "q21",
+   "titulo": "File:Flag of Chile.svg",
+   "buscar": "intitle:\"Flag of Chile\" svg"
   },
   {
-   "id": "m22",
-   "titulo": "Burger King",
-   "buscar": "intitle:\"Burger King logo (1999–2020)\""
+   "id": "q22",
+   "titulo": "File:Flag of Bhutan.svg",
+   "buscar": "intitle:\"Flag of Bhutan\" svg"
   },
   {
-   "id": "m23",
-   "titulo": "Visa",
-   "buscar": "intitle:\"Visa Inc. logo\""
+   "id": "q23",
+   "titulo": "File:Flag of Sri Lanka.svg",
+   "buscar": "intitle:\"Flag of Sri Lanka\" svg"
   },
   {
-   "id": "m24",
-   "titulo": "Volkswagen",
-   "buscar": "intitle:\"Volkswagen logo 2019\""
+   "id": "q24",
+   "titulo": "File:Flag of Kazakhstan.svg",
+   "buscar": "intitle:\"Flag of Kazakhstan\" svg"
   },
   {
-   "id": "m25",
-   "titulo": "Mercedes-Benz",
-   "buscar": "intitle:\"Mercedes-Logo\""
+   "id": "q25",
+   "titulo": "File:Flag of Mozambique.svg",
+   "buscar": "intitle:\"Flag of Mozambique\" svg"
   },
   {
-   "id": "m26",
-   "titulo": "BMW",
-   "buscar": "intitle:\"BMW\""
+   "id": "q26",
+   "titulo": "File:Flag of Cyprus.svg",
+   "buscar": "intitle:\"Flag of Cyprus\" svg"
   },
   {
-   "id": "m27",
-   "titulo": "Disney",
-   "buscar": "intitle:\"Disney wordmark\""
+   "id": "q27",
+   "titulo": "File:Flag of Kiribati.svg",
+   "buscar": "intitle:\"Flag of Kiribati\" svg"
   },
   {
-   "id": "m28",
-   "titulo": "Peugeot",
-   "buscar": "intitle:\"Peugeot 2021 logo\""
+   "id": "q28",
+   "titulo": "File:Flag of Croatia.svg",
+   "buscar": "intitle:\"Flag of Croatia\" svg"
   },
   {
-   "id": "m29",
-   "titulo": "Nintendo",
-   "buscar": "intitle:\"Nintendo\""
+   "id": "q29",
+   "titulo": "File:Flag of Belize.svg",
+   "buscar": "intitle:\"Flag of Belize\" svg"
   },
   {
-   "id": "m30",
-   "titulo": "PlayStation",
-   "buscar": "intitle:\"PlayStation logo\""
-  },
-  {
-   "id": "m31",
-   "titulo": "Wikipedia",
-   "buscar": "intitle:\"Wikipedia-logo-v2\""
-  },
-  {
-   "id": "m32",
-   "titulo": "Lacoste",
-   "buscar": "intitle:\"Lacoste wordmark 1984\""
-  },
-  {
-   "id": "m33",
-   "titulo": "Michelin",
-   "buscar": "intitle:\"Michelin\""
-  },
-  {
-   "id": "m34",
-   "titulo": "Twitter",
-   "buscar": "intitle:\"Logo of Twitter\""
-  },
-  {
-   "id": "m35",
-   "titulo": "Ford",
-   "buscar": "intitle:\"Ford logo flat\""
-  },
-  {
-   "id": "m36",
-   "titulo": "Audi",
-   "buscar": "intitle:\"Audi-Logo 2016\""
-  },
-  {
-   "id": "m37",
-   "titulo": "Honda",
-   "buscar": "intitle:\"Honda\""
-  },
-  {
-   "id": "m38",
-   "titulo": "Microsoft",
-   "buscar": "intitle:\"Microsoft logo (2012)\""
-  },
-  {
-   "id": "m39",
-   "titulo": "Firefox",
-   "buscar": "intitle:\"Firefox logo, 2019\""
-  },
-  {
-   "id": "m40",
-   "titulo": "Android",
-   "buscar": "intitle:\"Android robot\""
+   "id": "q30",
+   "titulo": "File:Flag of Lesotho.svg",
+   "buscar": "intitle:\"Flag of Lesotho\" svg"
   }
  ]
 }

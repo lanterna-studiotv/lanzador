@@ -1,0 +1,51 @@
+name: Publicar aprobados en YouTube
+# Cada 20 minutos: lo que el dueño aprobó en Telegram se sube por la API de YouTube y se programa
+# (largo y Shorts). No necesita la PC del dueño. Ver estudio/publicar_api.py.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: publicar, cancel-in-progress: false}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: aprobaciones
+          path: aprob
+      - name: ¿Hay algo aprobado?
+        id: hay
+        run: |
+          echo "n=$(grep -l '"estado": "aprobado"' aprob/publicacion/*/estado.json 2>/dev/null | wc -l)" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.hay.outputs.n != '0'
+        with: {python-version: "3.12"}
+      - name: Publicar
+        if: steps.hay.outputs.n != '0'
+        working-directory: privado
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m estudio.publicar_api ../aprob/publicacion
+      - name: Guardar estados
+        if: always() && steps.hay.outputs.n != '0'
+        working-directory: aprob
+        run: |
+          git add publicacion/*/estado.json
+          git diff --cached --quiet || { git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Publicación por API"; for i in 1 2 3; do git push -q origin HEAD:aprobaciones && break || git pull -q --rebase origin aprobaciones; done; }

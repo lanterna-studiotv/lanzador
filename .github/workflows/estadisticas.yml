@@ -1,6 +1,8 @@
 name: Estadísticas diarias de Quizzario
 # Lee las estadísticas del canal por la API y las guarda en el repo privado (gestion/estadisticas/).
 on:
+  push:
+    paths: [".github/workflows/estadisticas.yml"]
   schedule:
     - cron: "41 23 * * *"
   workflow_dispatch:

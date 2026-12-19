@@ -1,6 +1,1 @@
-{
- "ep": "trivia/ep01",
- "slug": "quizzario-ep01-prueba",
- "prueba": true,
- "intento": 2
-}
+{"ep": "trivia/logica01", "slug": "quizzario-logica01"}

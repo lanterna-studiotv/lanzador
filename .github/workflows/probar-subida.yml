@@ -1,0 +1,62 @@
+name: Probar subida por API (auditoría)
+# Sube un video de prueba de 2 segundos como "no listado", mira si YouTube lo dejó así o lo forzó a
+# privado (proyecto sin auditar) y lo borra enseguida. No publica nada. No muestra secretos.
+on:
+  push:
+    paths: [".github/workflows/probar-subida.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+    steps:
+      - name: Video de prueba
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -v error -f lavfi -i color=c=0x0a1222:s=640x360:d=2 -f lavfi -i anullsrc=r=44100:cl=mono -t 2 -c:v libx264 -c:a aac -shortest prueba.mp4
+      - name: Subir como no listado
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode(dict(
+              client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
+              refresh_token=os.environ["YT_REFRESH_TOKEN_ES"], grant_type="refresh_token")).encode()))["access_token"]
+          meta = json.dumps({"snippet": {"title": "prueba técnica (se borra)", "categoryId": "27"},
+                             "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False}}).encode()
+          b = "frontera123"
+          body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n").encode() + meta + \
+                 (f"\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + open("prueba.mp4", "rb").read() + f"\r\n--{b}--".encode()
+          req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status",
+                                       data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}"})
+          r = json.load(urllib.request.urlopen(req))
+          open("id.txt", "w").write(r["id"]); open("tok.txt", "w").write(tok)
+          open("estado.txt", "w").write(r["status"]["privacyStatus"])
+          PY
+      - name: Proyecto auditado (el video quedó no listado)
+        continue-on-error: true
+        run: |
+          sleep 20
+          python3 - <<'PY'
+          import json, urllib.request, sys
+          tok = open("tok.txt").read(); vid = open("id.txt").read()
+          r = json.load(urllib.request.urlopen(urllib.request.Request(
+              f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}", headers={"Authorization": f"Bearer {tok}"})))
+          st = r["items"][0]["status"]
+          sys.exit(0 if st.get("privacyStatus") == "unlisted" and open("estado.txt").read() == "unlisted" else 1)
+          PY
+      - name: Borrar el video de prueba
+        if: always()
+        run: |
+          test -f id.txt || exit 0
+          python3 - <<'PY'
+          import urllib.request
+          tok = open("tok.txt").read(); vid = open("id.txt").read()
+          urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?id={vid}", method="DELETE",
+                                                        headers={"Authorization": f"Bearer {tok}"}))
+          PY
+          rm -f tok.txt

@@ -37,10 +37,11 @@ jobs:
                   if "imageinfo" not in pg: continue
                   ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {})
                   lic = md.get("LicenseShortName", {}).get("value", "")
-                  if ii.get("mime") not in ("image/jpeg", "image/png") or not LIBRES.search(lic) or ii.get("width", 0) < 800: continue
+                  svg = ii.get("mime") == "image/svg+xml"          # banderas y escudos: Commons da un PNG de 1600 px
+                  if ii.get("mime") not in ("image/jpeg", "image/png", "image/svg+xml") or not LIBRES.search(lic) or (ii.get("width", 0) < 800 and not svg): continue
                   url = ii.get("thumburl") or ii["url"]
                   data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
-                  open(f"out/{lote}/{it['id']}.jpg", "wb").write(data)
+                  open(f"out/{lote}/{it['id']}.{'png' if svg or url.lower().endswith('.png') else 'jpg'}", "wb").write(data)
                   autor = re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()
                   json.dump({"titulo": t, "licencia": lic, "autor": autor, "pagina": ii.get("descriptionurl")},
                             open(f"out/{lote}/{it['id']}.json", "w"), ensure_ascii=False, indent=1)

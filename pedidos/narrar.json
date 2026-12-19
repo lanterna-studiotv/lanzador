@@ -1,69 +1,133 @@
 {
  "partes": [
   {
-   "guion": "trivia/acert_anim02/voz/intro.txt",
+   "guion": "trivia/acertijos_anim01/voz/intro.txt",
    "idioma": "es",
-   "nombre": "aa02_intro",
+   "nombre": "aac1_intro",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c1_p.txt",
+   "guion": "trivia/acertijos_anim01/voz/c4_p.txt",
    "idioma": "es",
-   "nombre": "aa02_c1_p",
+   "nombre": "aac1_c4_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c1_r.txt",
+   "guion": "trivia/acertijos_anim01/voz/c4_r.txt",
    "idioma": "es",
-   "nombre": "aa02_c1_r",
+   "nombre": "aac1_c4_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c2_p.txt",
+   "guion": "trivia/acertijos_anim01/voz/c5_p.txt",
    "idioma": "es",
-   "nombre": "aa02_c2_p",
+   "nombre": "aac1_c5_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c2_r.txt",
+   "guion": "trivia/acertijos_anim01/voz/c5_r.txt",
    "idioma": "es",
-   "nombre": "aa02_c2_r",
+   "nombre": "aac1_c5_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c3_p.txt",
+   "guion": "trivia/acertijos_anim01/voz/c6_p.txt",
    "idioma": "es",
-   "nombre": "aa02_c3_p",
+   "nombre": "aac1_c6_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/c3_r.txt",
+   "guion": "trivia/acertijos_anim01/voz/c6_r.txt",
    "idioma": "es",
-   "nombre": "aa02_c3_r",
+   "nombre": "aac1_c6_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   },
   {
-   "guion": "trivia/acert_anim02/voz/final.txt",
+   "guion": "trivia/acertijos_anim01/voz/c7_p.txt",
    "idioma": "es",
-   "nombre": "aa02_final",
+   "nombre": "aac1_c7_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c7_r.txt",
+   "idioma": "es",
+   "nombre": "aac1_c7_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c8_p.txt",
+   "idioma": "es",
+   "nombre": "aac1_c8_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c8_r.txt",
+   "idioma": "es",
+   "nombre": "aac1_c8_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c9_p.txt",
+   "idioma": "es",
+   "nombre": "aac1_c9_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c9_r.txt",
+   "idioma": "es",
+   "nombre": "aac1_c9_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c10_p.txt",
+   "idioma": "es",
+   "nombre": "aac1_c10_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/c10_r.txt",
+   "idioma": "es",
+   "nombre": "aac1_c10_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acertijos_anim01/voz/final.txt",
+   "idioma": "es",
+   "nombre": "aac1_final",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.85"
   }
  ],
- "rama": "voces-acert-anim02"
+ "rama": "voces-acertijos-anim01"
 }

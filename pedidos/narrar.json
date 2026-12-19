@@ -1,13 +1,69 @@
 {
  "partes": [
   {
-   "guion": "trivia/ep01/voz/q30_p.txt",
+   "guion": "trivia/acert_anim01/voz/intro.txt",
    "idioma": "es",
-   "nombre": "qz01_q30_p",
+   "nombre": "aa01_intro",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
-   "ritmo": "0.75"
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c1_p.txt",
+   "idioma": "es",
+   "nombre": "aa01_c1_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c1_r.txt",
+   "idioma": "es",
+   "nombre": "aa01_c1_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c2_p.txt",
+   "idioma": "es",
+   "nombre": "aa01_c2_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c2_r.txt",
+   "idioma": "es",
+   "nombre": "aa01_c2_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c3_p.txt",
+   "idioma": "es",
+   "nombre": "aa01_c3_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/c3_r.txt",
+   "idioma": "es",
+   "nombre": "aa01_c3_r",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
+  },
+  {
+   "guion": "trivia/acert_anim01/voz/final.txt",
+   "idioma": "es",
+   "nombre": "aa01_final",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.85"
   }
  ],
- "rama": "voces-quizzario-01-nativa"
+ "rama": "voces-acert-anim01"
 }

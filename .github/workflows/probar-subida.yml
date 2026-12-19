@@ -6,7 +6,7 @@ on:
     paths: [".github/workflows/probar-subida.yml"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   probar:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
       - name: Subir como no listado
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.parse
+          import json, os, urllib.request, urllib.parse, urllib.error
           tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode(dict(
               client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
               refresh_token=os.environ["YT_REFRESH_TOKEN_ES"], grant_type="refresh_token")).encode()))["access_token"]
@@ -33,7 +33,11 @@ jobs:
                  (f"\r\n--{b}\r\nContent-Type: video/mp4\r\n\r\n").encode() + open("prueba.mp4", "rb").read() + f"\r\n--{b}--".encode()
           req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status",
                                        data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}"})
-          r = json.load(urllib.request.urlopen(req))
+          try:
+              r = json.load(urllib.request.urlopen(req))
+          except urllib.error.HTTPError as e:
+              open("motivo.txt", "w").write(f"HTTP {e.code}: {e.read().decode()[:1500]}")
+              raise
           open("id.txt", "w").write(r["id"]); open("tok.txt", "w").write(tok)
           open("estado.txt", "w").write(r["status"]["privacyStatus"])
           PY
@@ -49,6 +53,14 @@ jobs:
           st = r["items"][0]["status"]
           sys.exit(0 if st.get("privacyStatus") == "unlisted" and open("estado.txt").read() == "unlisted" else 1)
           PY
+      - name: Guardar motivo (sin secretos)
+        if: always()
+        run: |
+          [ -f motivo.txt ] || echo "sin error en la subida; estado pedido: $(cat estado.txt 2>/dev/null)" > motivo.txt
+          sed -i 's/ya29\.[A-Za-z0-9._-]*/[token]/g' motivo.txt
+          mkdir -p /tmp/m && cp motivo.txt /tmp/m/
+          git config user.name claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan estado-subida && git rm -rqf . && cp /tmp/m/motivo.txt . && git add motivo.txt && git commit -qm "motivo" && git push -qf origin estado-subida
       - name: Borrar el video de prueba
         if: always()
         run: |

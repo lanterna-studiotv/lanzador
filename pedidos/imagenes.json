@@ -2,179 +2,204 @@
  "lote": "logos01",
  "imagenes": [
   {
-   "id": "l01",
+   "id": "m01",
    "titulo": "Coca-Cola",
-   "buscar": "Coca-Cola logo svg"
+   "buscar": "intitle:\"Coca-Cola logo\""
   },
   {
-   "id": "l02",
+   "id": "m02",
    "titulo": "Google",
-   "buscar": "Google logo svg"
+   "buscar": "intitle:\"Google 2015 logo\""
   },
   {
-   "id": "l03",
+   "id": "m03",
    "titulo": "Netflix",
-   "buscar": "Netflix logo svg"
+   "buscar": "intitle:\"Netflix 2015 logo\""
   },
   {
-   "id": "l04",
+   "id": "m04",
    "titulo": "McDonald's",
-   "buscar": "McDonald's logo svg"
+   "buscar": "intitle:\"McDonald's Golden Arches\""
   },
   {
-   "id": "l05",
+   "id": "m05",
    "titulo": "Nike",
-   "buscar": "Nike logo svg"
+   "buscar": "intitle:\"Logo NIKE\""
   },
   {
-   "id": "l06",
+   "id": "m06",
    "titulo": "Apple",
-   "buscar": "Apple logo svg"
+   "buscar": "intitle:\"Apple logo black\""
   },
   {
-   "id": "l07",
+   "id": "m07",
    "titulo": "Adidas",
-   "buscar": "Adidas logo svg"
+   "buscar": "intitle:\"Adidas Logo\""
   },
   {
-   "id": "l08",
+   "id": "m08",
    "titulo": "Pepsi",
-   "buscar": "Pepsi logo svg"
+   "buscar": "intitle:\"Pepsi logo 2014\""
   },
   {
-   "id": "l09",
-   "titulo": "Starbucks",
-   "buscar": "Starbucks logo svg"
-  },
-  {
-   "id": "l10",
+   "id": "m09",
    "titulo": "Amazon",
-   "buscar": "Amazon logo svg"
+   "buscar": "intitle:\"Amazon logo\""
   },
   {
-   "id": "l11",
+   "id": "m10",
    "titulo": "Spotify",
-   "buscar": "Spotify logo svg"
+   "buscar": "intitle:\"Spotify logo with text\""
   },
   {
-   "id": "l12",
+   "id": "m11",
    "titulo": "Facebook",
-   "buscar": "Facebook logo svg"
+   "buscar": "intitle:\"2021 Facebook icon\""
   },
   {
-   "id": "l13",
+   "id": "m12",
    "titulo": "YouTube",
-   "buscar": "YouTube logo svg"
+   "buscar": "intitle:\"YouTube Logo 2017\""
   },
   {
-   "id": "l14",
+   "id": "m13",
    "titulo": "Shell",
-   "buscar": "Shell logo svg"
+   "buscar": "intitle:\"Shell logo\""
   },
   {
-   "id": "l15",
+   "id": "m14",
    "titulo": "Lego",
-   "buscar": "Lego logo svg"
+   "buscar": "intitle:\"LEGO logo\""
   },
   {
-   "id": "l16",
+   "id": "m15",
    "titulo": "IKEA",
-   "buscar": "IKEA logo svg"
+   "buscar": "intitle:\"Ikea logo\""
   },
   {
-   "id": "l17",
+   "id": "m16",
    "titulo": "Samsung",
-   "buscar": "Samsung logo svg"
+   "buscar": "intitle:\"Samsung Logo\""
   },
   {
-   "id": "l18",
+   "id": "m17",
    "titulo": "Mastercard",
-   "buscar": "Mastercard logo svg"
+   "buscar": "intitle:\"Mastercard-logo\""
   },
   {
-   "id": "l19",
+   "id": "m18",
    "titulo": "Instagram",
-   "buscar": "Instagram logo svg"
+   "buscar": "intitle:\"Instagram logo 2016\""
   },
   {
-   "id": "l20",
+   "id": "m19",
    "titulo": "WhatsApp",
-   "buscar": "WhatsApp logo svg"
+   "buscar": "intitle:\"WhatsApp Logo green\""
   },
   {
-   "id": "l21",
+   "id": "m20",
    "titulo": "Toyota",
-   "buscar": "Toyota logo svg"
+   "buscar": "intitle:\"Toyota carlogo\""
   },
   {
-   "id": "l22",
+   "id": "m21",
    "titulo": "Puma",
-   "buscar": "Puma logo svg"
+   "buscar": "intitle:\"Puma-logo-(text)\""
   },
   {
-   "id": "l23",
+   "id": "m22",
    "titulo": "Burger King",
-   "buscar": "Burger King logo svg"
+   "buscar": "intitle:\"Burger King logo (1999–2020)\""
   },
   {
-   "id": "l24",
+   "id": "m23",
    "titulo": "Visa",
-   "buscar": "Visa logo svg"
+   "buscar": "intitle:\"Visa Inc. logo\""
   },
   {
-   "id": "l25",
+   "id": "m24",
    "titulo": "Volkswagen",
-   "buscar": "Volkswagen logo svg"
+   "buscar": "intitle:\"Volkswagen logo 2019\""
   },
   {
-   "id": "l26",
+   "id": "m25",
    "titulo": "Mercedes-Benz",
-   "buscar": "Mercedes-Benz logo svg"
+   "buscar": "intitle:\"Mercedes-Logo\""
   },
   {
-   "id": "l27",
+   "id": "m26",
    "titulo": "BMW",
-   "buscar": "BMW logo svg"
+   "buscar": "intitle:\"BMW\""
   },
   {
-   "id": "l28",
-   "titulo": "Ferrari",
-   "buscar": "Ferrari logo svg"
-  },
-  {
-   "id": "l29",
+   "id": "m27",
    "titulo": "Disney",
-   "buscar": "Disney logo svg"
+   "buscar": "intitle:\"Disney wordmark\""
   },
   {
-   "id": "l30",
-   "titulo": "Michelin",
-   "buscar": "Michelin logo svg"
-  },
-  {
-   "id": "l31",
-   "titulo": "Lacoste",
-   "buscar": "Lacoste logo svg"
-  },
-  {
-   "id": "l32",
+   "id": "m28",
    "titulo": "Peugeot",
-   "buscar": "Peugeot logo svg"
+   "buscar": "intitle:\"Peugeot 2021 logo\""
   },
   {
-   "id": "l33",
+   "id": "m29",
    "titulo": "Nintendo",
-   "buscar": "Nintendo logo svg"
+   "buscar": "intitle:\"Nintendo\""
   },
   {
-   "id": "l34",
+   "id": "m30",
    "titulo": "PlayStation",
-   "buscar": "PlayStation logo svg"
+   "buscar": "intitle:\"PlayStation logo\""
   },
   {
-   "id": "l35",
+   "id": "m31",
    "titulo": "Wikipedia",
-   "buscar": "Wikipedia logo svg"
+   "buscar": "intitle:\"Wikipedia-logo-v2\""
+  },
+  {
+   "id": "m32",
+   "titulo": "Lacoste",
+   "buscar": "intitle:\"Lacoste wordmark 1984\""
+  },
+  {
+   "id": "m33",
+   "titulo": "Michelin",
+   "buscar": "intitle:\"Michelin\""
+  },
+  {
+   "id": "m34",
+   "titulo": "Twitter",
+   "buscar": "intitle:\"Logo of Twitter\""
+  },
+  {
+   "id": "m35",
+   "titulo": "Ford",
+   "buscar": "intitle:\"Ford logo flat\""
+  },
+  {
+   "id": "m36",
+   "titulo": "Audi",
+   "buscar": "intitle:\"Audi-Logo 2016\""
+  },
+  {
+   "id": "m37",
+   "titulo": "Honda",
+   "buscar": "intitle:\"Honda\""
+  },
+  {
+   "id": "m38",
+   "titulo": "Microsoft",
+   "buscar": "intitle:\"Microsoft logo (2012)\""
+  },
+  {
+   "id": "m39",
+   "titulo": "Firefox",
+   "buscar": "intitle:\"Firefox logo, 2019\""
+  },
+  {
+   "id": "m40",
+   "titulo": "Android",
+   "buscar": "intitle:\"Android robot\""
   }
  ]
 }

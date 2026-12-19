@@ -1,9 +1,9 @@
 {
  "partes": [
   {
-   "guion": "trivia/ep01/voz/q29_p.txt",
+   "guion": "trivia/ep01/voz/q30_p.txt",
    "idioma": "es",
-   "nombre": "qz01_q29_p",
+   "nombre": "qz01_q30_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"

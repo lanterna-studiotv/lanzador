@@ -19,6 +19,7 @@ jobs:
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
       lote: ${{ steps.p.outputs.lote }}
+      prueba: ${{ steps.p.outputs.prueba }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -40,7 +41,7 @@ jobs:
           partes = [{"guion": f"{ep}/voz/{f.name}", "idioma": "es", "nombre": pre + f.stem, "ref": "es_quiz_nativa", "temp": "0.85", "ritmo": "0.75"}
                     for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt")) if pre + f.stem not in hechos]
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
-          print("rama=" + rama); print("lote=" + m["lote_imagenes"])
+          print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
           PY
   voz:
     needs: plan
@@ -109,7 +110,11 @@ jobs:
           python -m pip install -q numpy opencv-python-headless pillow mido
       - name: Renderizar episodio, Shorts y miniatura
         run: python privado/trivia/producir.py privado/${{ needs.plan.outputs.ep }} voz img/${{ needs.plan.outputs.lote }} salida ${{ needs.plan.outputs.slug }}
+      - name: Muestra de la prueba (sin publicar ni mandar)
+        if: needs.plan.outputs.prueba == 'true'
+        run: ls -la salida salida/aprob && cat salida/aprob/meta.json | head -c 600
       - name: Calidad final al release privado
+        if: needs.plan.outputs.prueba != 'true'
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
         run: |
@@ -117,6 +122,7 @@ jobs:
           gh release view "$S" -R tommycass/content-platform > /dev/null 2>&1 || gh release create "$S" -R tommycass/content-platform --title "$S" --notes "Calidad final para publicar"
           gh release upload "$S" salida/completo.mp4 salida/short_*.mp4 -R tommycass/content-platform --clobber
       - name: Paquete de aprobación (Telegram lo manda solo)
+        if: needs.plan.outputs.prueba != 'true'
         run: |
           S=${{ needs.plan.outputs.slug }}
           git clone -q --depth 1 -b aprobaciones "https://x-access-token:${{ secrets.PRIVADO_TOKEN }}@github.com/tommycass/content-platform.git" aprob

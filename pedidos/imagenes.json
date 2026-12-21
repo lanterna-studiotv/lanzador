@@ -1,6 +1,5 @@
 {"lote": "vuelto_muestras", "imagenes": [
- {"id": "auriculares", "titulo": "Auriculares", "buscar": "wireless headphones product white background"},
- {"id": "freidora", "titulo": "Freidora de aire", "buscar": "air fryer appliance"},
- {"id": "zapatillas", "titulo": "Zapatillas", "buscar": "running shoes sneaker product"},
- {"id": "termo", "titulo": "Termo", "buscar": "stainless steel thermos vacuum flask"}
+ {"id": "auriculares", "titulo": "Auriculares", "buscar": "headphones"},
+ {"id": "freidora", "titulo": "Freidora de aire", "buscar": "air fryer"},
+ {"id": "termo", "titulo": "Termo", "buscar": "thermos"}
 ]}

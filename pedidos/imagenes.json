@@ -1,5 +1,125 @@
-{"lote": "vuelto_muestras", "imagenes": [
- {"id": "auriculares", "titulo": "Auriculares", "buscar": "headphones"},
- {"id": "freidora", "titulo": "Freidora de aire", "buscar": "air fryer"},
- {"id": "termo", "titulo": "Termo", "buscar": "thermos"}
-]}
+{
+ "lote": "quizzario_animales01",
+ "imagenes": [
+  {
+   "id": "q01",
+   "buscar": "Bottlenose dolphin jumping"
+  },
+  {
+   "id": "q02",
+   "buscar": "Sahara desert sand dunes"
+  },
+  {
+   "id": "q03",
+   "buscar": "caterpillar on leaf"
+  },
+  {
+   "id": "q04",
+   "buscar": "Pacific Ocean open sea horizon"
+  },
+  {
+   "id": "q05",
+   "buscar": "flamingos lake"
+  },
+  {
+   "id": "q06",
+   "buscar": "African savanna acacia tree"
+  },
+  {
+   "id": "q07",
+   "buscar": "spider web dew drops"
+  },
+  {
+   "id": "q08",
+   "buscar": "ants macro leaf"
+  },
+  {
+   "id": "q09",
+   "buscar": "koala eucalyptus tree"
+  },
+  {
+   "id": "q10",
+   "buscar": "Galapagos giant tortoise"
+  },
+  {
+   "id": "q11",
+   "buscar": "polar bear walking snow"
+  },
+  {
+   "id": "q12",
+   "buscar": "Octopus vulgaris"
+  },
+  {
+   "id": "q13",
+   "buscar": "bat flying night"
+  },
+  {
+   "id": "q14",
+   "buscar": "Tasmania river forest"
+  },
+  {
+   "id": "q15",
+   "buscar": "hibiscus flower red"
+  },
+  {
+   "id": "q16",
+   "buscar": "blue sky cumulus clouds"
+  },
+  {
+   "id": "q17",
+   "buscar": "giraffe head neck"
+  },
+  {
+   "id": "q18",
+   "buscar": "African elephant calf mother"
+  },
+  {
+   "id": "q19",
+   "buscar": "coral reef fish school"
+  },
+  {
+   "id": "q20",
+   "buscar": "Axolotl Ambystoma mexicanum"
+  },
+  {
+   "id": "q21",
+   "buscar": "tropical rainforest Borneo"
+  },
+  {
+   "id": "q22",
+   "buscar": "animal fur close-up"
+  },
+  {
+   "id": "q23",
+   "buscar": "Amphiprion ocellaris anemone"
+  },
+  {
+   "id": "q24",
+   "buscar": "moss macro green"
+  },
+  {
+   "id": "q25",
+   "buscar": "Nile crocodile"
+  },
+  {
+   "id": "q26",
+   "buscar": "hourglass sand"
+  },
+  {
+   "id": "q27",
+   "buscar": "Southern Ocean Antarctica sea"
+  },
+  {
+   "id": "q28",
+   "buscar": "African elephant herd"
+  },
+  {
+   "id": "q29",
+   "buscar": "Mediterranean sea underwater blue"
+  },
+  {
+   "id": "q30",
+   "buscar": "Southern Ocean waves"
+  }
+ ]
+}

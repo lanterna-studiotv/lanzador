@@ -3,55 +3,23 @@
  "imagenes": [
   {
    "id": "q01",
-   "buscar": "intitle:dolphin jpg"
-  },
-  {
-   "id": "q03",
-   "buscar": "intitle:caterpillar larva"
-  },
-  {
-   "id": "q04",
-   "buscar": "intitle:ocean waves"
-  },
-  {
-   "id": "q05",
-   "buscar": "intitle:flamingos"
+   "buscar": "intitle:\"bottlenose dolphin\""
   },
   {
    "id": "q06",
-   "buscar": "intitle:savanna"
-  },
-  {
-   "id": "q07",
-   "buscar": "intitle:\"spider web\""
-  },
-  {
-   "id": "q10",
-   "buscar": "intitle:\"Galapagos tortoise\""
+   "buscar": "intitle:\"acacia tree\""
   },
   {
    "id": "q13",
-   "buscar": "intitle:bat flight"
+   "buscar": "intitle:Pipistrellus"
   },
   {
    "id": "q22",
-   "buscar": "intitle:fur"
-  },
-  {
-   "id": "q23",
-   "buscar": "intitle:clownfish"
+   "buscar": "intitle:snowflake"
   },
   {
    "id": "q25",
-   "buscar": "intitle:\"Nile crocodile\""
-  },
-  {
-   "id": "q27",
-   "buscar": "intitle:\"Southern Ocean\""
-  },
-  {
-   "id": "q30",
-   "buscar": "intitle:\"rough sea\""
+   "buscar": "intitle:crocodile head"
   }
  ]
 }

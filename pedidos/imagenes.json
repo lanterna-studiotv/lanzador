@@ -3,99 +3,55 @@
  "imagenes": [
   {
    "id": "q01",
-   "buscar": "Tursiops truncatus"
+   "buscar": "intitle:dolphin jpg"
   },
   {
    "id": "q03",
-   "buscar": "caterpillar"
+   "buscar": "intitle:caterpillar larva"
   },
   {
    "id": "q04",
-   "buscar": "ocean horizon"
+   "buscar": "intitle:ocean waves"
   },
   {
    "id": "q05",
-   "buscar": "Phoenicopterus roseus"
+   "buscar": "intitle:flamingos"
   },
   {
    "id": "q06",
-   "buscar": "Serengeti acacia"
+   "buscar": "intitle:savanna"
   },
   {
    "id": "q07",
-   "buscar": "spider web"
-  },
-  {
-   "id": "q09",
-   "buscar": "Phascolarctos cinereus"
+   "buscar": "intitle:\"spider web\""
   },
   {
    "id": "q10",
-   "buscar": "Chelonoidis"
-  },
-  {
-   "id": "q11",
-   "buscar": "Ursus maritimus"
+   "buscar": "intitle:\"Galapagos tortoise\""
   },
   {
    "id": "q13",
-   "buscar": "flying bat"
-  },
-  {
-   "id": "q14",
-   "buscar": "Tasmania river"
-  },
-  {
-   "id": "q15",
-   "buscar": "Hibiscus"
-  },
-  {
-   "id": "q18",
-   "buscar": "Loxodonta africana calf"
-  },
-  {
-   "id": "q19",
-   "buscar": "coral reef"
-  },
-  {
-   "id": "q20",
-   "buscar": "axolotl"
-  },
-  {
-   "id": "q21",
-   "buscar": "rainforest"
+   "buscar": "intitle:bat flight"
   },
   {
    "id": "q22",
-   "buscar": "fur texture"
+   "buscar": "intitle:fur"
   },
   {
    "id": "q23",
-   "buscar": "Amphiprion ocellaris"
-  },
-  {
-   "id": "q24",
-   "buscar": "moss"
+   "buscar": "intitle:clownfish"
   },
   {
    "id": "q25",
-   "buscar": "Crocodylus niloticus"
-  },
-  {
-   "id": "q26",
-   "buscar": "hourglass"
+   "buscar": "intitle:\"Nile crocodile\""
   },
   {
    "id": "q27",
-   "buscar": "Southern Ocean"
-  },
-  {
-   "id": "q29",
-   "buscar": "underwater sunlight"
+   "buscar": "intitle:\"Southern Ocean\""
   },
   {
    "id": "q30",
-   "buscar": "stormy sea"
+   "buscar": "intitle:\"rough sea\""
   }
  ]
 }

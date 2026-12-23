@@ -3,123 +3,99 @@
  "imagenes": [
   {
    "id": "q01",
-   "buscar": "Bottlenose dolphin jumping"
-  },
-  {
-   "id": "q02",
-   "buscar": "Sahara desert sand dunes"
+   "buscar": "Tursiops truncatus"
   },
   {
    "id": "q03",
-   "buscar": "caterpillar on leaf"
+   "buscar": "caterpillar"
   },
   {
    "id": "q04",
-   "buscar": "Pacific Ocean open sea horizon"
+   "buscar": "ocean horizon"
   },
   {
    "id": "q05",
-   "buscar": "flamingos lake"
+   "buscar": "Phoenicopterus roseus"
   },
   {
    "id": "q06",
-   "buscar": "African savanna acacia tree"
+   "buscar": "Serengeti acacia"
   },
   {
    "id": "q07",
-   "buscar": "spider web dew drops"
-  },
-  {
-   "id": "q08",
-   "buscar": "ants macro leaf"
+   "buscar": "spider web"
   },
   {
    "id": "q09",
-   "buscar": "koala eucalyptus tree"
+   "buscar": "Phascolarctos cinereus"
   },
   {
    "id": "q10",
-   "buscar": "Galapagos giant tortoise"
+   "buscar": "Chelonoidis"
   },
   {
    "id": "q11",
-   "buscar": "polar bear walking snow"
-  },
-  {
-   "id": "q12",
-   "buscar": "Octopus vulgaris"
+   "buscar": "Ursus maritimus"
   },
   {
    "id": "q13",
-   "buscar": "bat flying night"
+   "buscar": "flying bat"
   },
   {
    "id": "q14",
-   "buscar": "Tasmania river forest"
+   "buscar": "Tasmania river"
   },
   {
    "id": "q15",
-   "buscar": "hibiscus flower red"
-  },
-  {
-   "id": "q16",
-   "buscar": "blue sky cumulus clouds"
-  },
-  {
-   "id": "q17",
-   "buscar": "giraffe head neck"
+   "buscar": "Hibiscus"
   },
   {
    "id": "q18",
-   "buscar": "African elephant calf mother"
+   "buscar": "Loxodonta africana calf"
   },
   {
    "id": "q19",
-   "buscar": "coral reef fish school"
+   "buscar": "coral reef"
   },
   {
    "id": "q20",
-   "buscar": "Axolotl Ambystoma mexicanum"
+   "buscar": "axolotl"
   },
   {
    "id": "q21",
-   "buscar": "tropical rainforest Borneo"
+   "buscar": "rainforest"
   },
   {
    "id": "q22",
-   "buscar": "animal fur close-up"
+   "buscar": "fur texture"
   },
   {
    "id": "q23",
-   "buscar": "Amphiprion ocellaris anemone"
+   "buscar": "Amphiprion ocellaris"
   },
   {
    "id": "q24",
-   "buscar": "moss macro green"
+   "buscar": "moss"
   },
   {
    "id": "q25",
-   "buscar": "Nile crocodile"
+   "buscar": "Crocodylus niloticus"
   },
   {
    "id": "q26",
-   "buscar": "hourglass sand"
+   "buscar": "hourglass"
   },
   {
    "id": "q27",
-   "buscar": "Southern Ocean Antarctica sea"
-  },
-  {
-   "id": "q28",
-   "buscar": "African elephant herd"
+   "buscar": "Southern Ocean"
   },
   {
    "id": "q29",
-   "buscar": "Mediterranean sea underwater blue"
+   "buscar": "underwater sunlight"
   },
   {
    "id": "q30",
-   "buscar": "Southern Ocean waves"
+   "buscar": "stormy sea"
   }
  ]
 }

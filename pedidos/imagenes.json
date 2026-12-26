@@ -1,197 +1,133 @@
 {
- "lote": "quizzario_comparar01b",
+ "lote": "quizzario_comparar01c",
  "imagenes": [
   {
    "id": "messi0",
-   "buscar": "intitle:Messi 2022"
+   "titulo": "File:Lionel Messi WC2022.jpg"
   },
   {
    "id": "messi1",
-   "buscar": "intitle:Messi Argentina"
-  },
-  {
-   "id": "messi2",
-   "buscar": "intitle:\"Lionel Messi\""
-  },
-  {
-   "id": "ronaldo0",
-   "buscar": "intitle:\"Cristiano Ronaldo\" Portugal 2018"
-  },
-  {
-   "id": "ronaldo1",
-   "buscar": "intitle:\"Cristiano Ronaldo\" 2021"
-  },
-  {
-   "id": "taylor0",
-   "buscar": "intitle:\"Taylor Swift\" MTV 2023"
-  },
-  {
-   "id": "taylor1",
-   "buscar": "intitle:\"Taylor Swift\" 2019"
-  },
-  {
-   "id": "selena0",
-   "buscar": "intitle:\"Selena Gomez\""
-  },
-  {
-   "id": "selena1",
-   "buscar": "intitle:\"Selena Gomez\" 2017"
-  },
-  {
-   "id": "selena2",
-   "buscar": "\"Selena Gomez\" red carpet"
+   "titulo": "File:Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg"
   },
   {
    "id": "shakira0",
-   "buscar": "intitle:Shakira"
+   "titulo": "File:2023-11-16 Gala de los Latin Grammy, 03 (cropped)02.jpg"
   },
   {
    "id": "shakira1",
-   "buscar": "Shakira singer concert"
+   "titulo": "File:2023-11-16 Gala de los Latin Grammy, 03 (cropped)01.jpg"
   },
   {
    "id": "shakira2",
-   "buscar": "intitle:Shakira 2014"
-  },
-  {
-   "id": "rihanna0",
-   "buscar": "intitle:Rihanna"
-  },
-  {
-   "id": "rihanna1",
-   "buscar": "Rihanna singer concert"
-  },
-  {
-   "id": "rihanna2",
-   "buscar": "intitle:Rihanna 2016"
-  },
-  {
-   "id": "neymar0",
-   "buscar": "intitle:Neymar"
-  },
-  {
-   "id": "neymar1",
-   "buscar": "Neymar Brazil football 2018"
-  },
-  {
-   "id": "neymar2",
-   "buscar": "intitle:Neymar Brasil"
+   "titulo": "File:Shakira.JPG"
   },
   {
    "id": "mbappe0",
-   "buscar": "intitle:Mbappé"
+   "titulo": "File:Kylian Mbappé 2018.jpg"
   },
   {
    "id": "mbappe1",
-   "buscar": "Kylian Mbappé France 2018"
+   "titulo": "File:Kylian Mbappé France.jpg"
   },
   {
    "id": "mbappe2",
-   "buscar": "intitle:Mbappe"
+   "titulo": "File:Kylian Mbappe celebrating - March 2018.jpg"
   },
   {
-   "id": "eiffel0",
-   "buscar": "intitle:\"Tour Eiffel\""
+   "id": "selena0",
+   "titulo": "File:Selena Gomez at the 2024 Toronto International Film Festival 10 (cropped).jpg"
   },
   {
-   "id": "eiffel1",
-   "buscar": "intitle:\"Eiffel Tower\" Paris"
+   "id": "selena1",
+   "titulo": "File:Selena Gomez at the 2024 Toronto International Film Festival 10.jpg"
   },
   {
-   "id": "guepardo0",
-   "buscar": "intitle:cheetah"
-  },
-  {
-   "id": "guepardo1",
-   "buscar": "intitle:Acinonyx jubatus"
-  },
-  {
-   "id": "cristo0",
-   "buscar": "intitle:\"Cristo Redentor\""
-  },
-  {
-   "id": "cristo1",
-   "buscar": "intitle:\"Christ the Redeemer\""
-  },
-  {
-   "id": "libertad0",
-   "buscar": "intitle:\"Statue of Liberty\""
-  },
-  {
-   "id": "libertad1",
-   "buscar": "\"Statue of Liberty\" Liberty Island"
+   "id": "selena2",
+   "titulo": "File:Selena Gomez at the 2024 Golden Globes 00001.jpg"
   },
   {
    "id": "mercedes0",
-   "buscar": "intitle:Uhlenhaut"
+   "titulo": "File:Mercedes-Benz 300 SLR Uhlenhaut-Coupe IMG 0874.jpg"
   },
   {
    "id": "mercedes1",
-   "buscar": "intitle:\"300 SLR\""
+   "titulo": "File:1955 Mercedes-Benz 300 SLR Uhlenhaut Coupe , Mercedes Museum , Stuttgart , Germany Ank Kumar , Infosys Limited 03.jpg"
   },
   {
    "id": "mercedes2",
-   "buscar": "Mercedes-Benz 300 SLR coupe"
+   "titulo": "File:1955 Mercedes-Benz 300 SLR Uhlenhaut Coupe , Mercedes Museum , Stuttgart , Germany Ank Kumar , Infosys Limited 01.jpg"
   },
   {
-   "id": "ferrari0",
-   "buscar": "intitle:\"250 GTO\" Goodwood"
+   "id": "libertad0",
+   "titulo": "File:Statue of Liberty, NY.jpg"
   },
   {
-   "id": "ferrari1",
-   "buscar": "intitle:\"250 GTO\" 1962"
+   "id": "libertad1",
+   "titulo": "File:Statue-of-Liberty, New York.jpg"
   },
   {
-   "id": "ferrari2",
-   "buscar": "Ferrari 250 GTO race"
+   "id": "libertad2",
+   "titulo": "File:Statue of Liberty - 01.jpg"
   },
   {
-   "id": "tortuga0",
-   "buscar": "intitle:\"Jonathan\" tortoise Helena"
+   "id": "eiffel0",
+   "titulo": "File:Tour Eiffel Wikimedia Commons.jpg"
   },
   {
-   "id": "tortuga1",
-   "buscar": "Aldabra giant tortoise"
-  },
-  {
-   "id": "tortuga2",
-   "buscar": "intitle:Aldabrachelys"
-  },
-  {
-   "id": "madrid0",
-   "buscar": "intitle:Bernabéu"
-  },
-  {
-   "id": "madrid1",
-   "buscar": "intitle:Bernabeu stadium"
-  },
-  {
-   "id": "madrid2",
-   "buscar": "Santiago Bernabéu stadium"
-  },
-  {
-   "id": "oceano0",
-   "buscar": "intitle:ocean waves"
-  },
-  {
-   "id": "oceano1",
-   "buscar": "underwater sunlight sea"
-  },
-  {
-   "id": "oceano2",
-   "buscar": "intitle:underwater"
+   "id": "eiffel1",
+   "titulo": "File:Tour Eiffel Wikimedia Commons (cropped).jpg"
   },
   {
    "id": "tenoch0",
-   "buscar": "intitle:\"Templo Mayor\" ruinas"
+   "titulo": "File:Ruinas del Templo Mayor - Centro Histórico de la Ciudad de México.jpg"
   },
   {
    "id": "tenoch1",
-   "buscar": "intitle:\"Templo Mayor\" serpiente"
+   "titulo": "File:TemploMayorCathedralMexicoCity.JPG"
   },
   {
    "id": "tenoch2",
-   "buscar": "Templo Mayor archaeological site"
+   "titulo": "File:Recinto Templo Mayor.JPG"
+  },
+  {
+   "id": "madrid0",
+   "titulo": "File:Exterior Estadio Santiago Bernabéu.jpg"
+  },
+  {
+   "id": "eiffelb0",
+   "buscar": "intitle:\"Eiffel Tower\" Trocadero"
+  },
+  {
+   "id": "guepardob0",
+   "buscar": "cheetah Masai Mara"
+  },
+  {
+   "id": "guepardob1",
+   "buscar": "intitle:cheetah Serengeti"
+  },
+  {
+   "id": "guepardob2",
+   "buscar": "cheetah running"
+  },
+  {
+   "id": "oceanob0",
+   "buscar": "intitle:\"deep sea\""
+  },
+  {
+   "id": "oceanob1",
+   "buscar": "diver underwater blue"
+  },
+  {
+   "id": "oceanob2",
+   "buscar": "intitle:diving ocean"
+  },
+  {
+   "id": "madridb0",
+   "buscar": "Estadio Santiago Bernabéu panorama"
+  },
+  {
+   "id": "madridb1",
+   "buscar": "intitle:\"Santiago Bernabéu\""
   }
  ]
 }

@@ -1,57 +1,41 @@
 {
  "partes": [
   {
-   "guion": "trivia/pruebas_voz/hits_r1.txt",
+   "guion": "trivia/pruebas_voz/r_corta.txt",
    "idioma": "es",
-   "nombre": "hits_r1",
+   "nombre": "pv1_r_corta",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/hits_r2.txt",
+   "guion": "trivia/pruebas_voz/r_numero.txt",
    "idioma": "es",
-   "nombre": "hits_r2",
+   "nombre": "pv1_r_numero",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/hits_r3.txt",
+   "guion": "trivia/pruebas_voz/p_corta.txt",
    "idioma": "es",
-   "nombre": "hits_r3",
+   "nombre": "pv1_p_corta",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/hits_r4.txt",
+   "guion": "trivia/pruebas_voz/r_signos.txt",
    "idioma": "es",
-   "nombre": "hits_r4",
+   "nombre": "pv1_r_signos",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/hits_r5.txt",
+   "guion": "trivia/pruebas_voz/p_letras.txt",
    "idioma": "es",
-   "nombre": "hits_r5",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/hits_r6.txt",
-   "idioma": "es",
-   "nombre": "hits_r6",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/hits_p5.txt",
-   "idioma": "es",
-   "nombre": "hits_p5",
+   "nombre": "pv1_p_letras",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"

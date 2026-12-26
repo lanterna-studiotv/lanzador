@@ -1,405 +1,189 @@
 {
  "partes": [
   {
-   "guion": "trivia/musica01/voz/final.txt",
+   "guion": "trivia/comparar01/voz/intro.txt",
    "idioma": "es",
-   "nombre": "mu01_final",
+   "nombre": "cm01_intro",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/intro.txt",
+   "guion": "trivia/comparar01/voz/q25_p.txt",
    "idioma": "es",
-   "nombre": "mu01_intro",
+   "nombre": "cm01_q25_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q01_p.txt",
+   "guion": "trivia/comparar01/voz/q25_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q01_p",
+   "nombre": "cm01_q25_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q01_r.txt",
+   "guion": "trivia/comparar01/voz/q26_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q01_r",
+   "nombre": "cm01_q26_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q02_p.txt",
+   "guion": "trivia/comparar01/voz/q26_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q02_p",
+   "nombre": "cm01_q26_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q02_r.txt",
+   "guion": "trivia/comparar01/voz/q27_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q02_r",
+   "nombre": "cm01_q27_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q03_p.txt",
+   "guion": "trivia/comparar01/voz/q27_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q03_p",
+   "nombre": "cm01_q27_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q03_r.txt",
+   "guion": "trivia/comparar01/voz/q28_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q03_r",
+   "nombre": "cm01_q28_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q04_p.txt",
+   "guion": "trivia/comparar01/voz/q28_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q04_p",
+   "nombre": "cm01_q28_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q04_r.txt",
+   "guion": "trivia/comparar01/voz/q29_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q04_r",
+   "nombre": "cm01_q29_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q05_p.txt",
+   "guion": "trivia/comparar01/voz/q29_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q05_p",
+   "nombre": "cm01_q29_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q05_r.txt",
+   "guion": "trivia/comparar01/voz/q30_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q05_r",
+   "nombre": "cm01_q30_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q06_p.txt",
+   "guion": "trivia/comparar01/voz/q30_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q06_p",
+   "nombre": "cm01_q30_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q06_r.txt",
+   "guion": "trivia/comparar01/voz/q31_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q06_r",
+   "nombre": "cm01_q31_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q07_p.txt",
+   "guion": "trivia/comparar01/voz/q31_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q07_p",
+   "nombre": "cm01_q31_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q07_r.txt",
+   "guion": "trivia/comparar01/voz/q32_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q07_r",
+   "nombre": "cm01_q32_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q08_p.txt",
+   "guion": "trivia/comparar01/voz/q32_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q08_p",
+   "nombre": "cm01_q32_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q08_r.txt",
+   "guion": "trivia/comparar01/voz/q33_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q08_r",
+   "nombre": "cm01_q33_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q09_p.txt",
+   "guion": "trivia/comparar01/voz/q33_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q09_p",
+   "nombre": "cm01_q33_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q09_r.txt",
+   "guion": "trivia/comparar01/voz/q34_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q09_r",
+   "nombre": "cm01_q34_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q10_p.txt",
+   "guion": "trivia/comparar01/voz/q34_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q10_p",
+   "nombre": "cm01_q34_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q10_r.txt",
+   "guion": "trivia/comparar01/voz/q35_p.txt",
    "idioma": "es",
-   "nombre": "mu01_q10_r",
+   "nombre": "cm01_q35_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q11_p.txt",
+   "guion": "trivia/comparar01/voz/q35_r.txt",
    "idioma": "es",
-   "nombre": "mu01_q11_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q11_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q11_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q12_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q12_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q12_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q12_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q13_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q13_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q13_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q13_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q14_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q14_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q14_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q14_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q15_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q15_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q15_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q15_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q16_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q16_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q16_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q16_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q17_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q17_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q17_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q17_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q18_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q18_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q18_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q18_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q19_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q19_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q19_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q19_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q20_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q20_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q20_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q20_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q21_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q21_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q21_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q21_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q22_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q22_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q22_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q22_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q23_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q23_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q23_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q23_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q24_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q24_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q24_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q24_r",
+   "nombre": "cm01_q35_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   }
  ],
- "rama": "voces-quizzario-musica01"
+ "rama": "voces-quizzario-comparar01"
 }

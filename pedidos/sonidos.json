@@ -1,78 +1,17 @@
 {
  "lote": "musica01",
- "listar": true,
  "sonidos": [
   {
-   "id": "b0",
-   "buscar": "Bessie Smith"
+   "id": "rigoletto",
+   "titulo": "File:La Donna E Mobile Rigoletto.ogg"
   },
   {
-   "id": "b1",
-   "buscar": "Louis Armstrong Hot Five"
+   "id": "gardel",
+   "titulo": "File:Gardel-Razzano-El carretero (1922).ogg"
   },
   {
-   "id": "b2",
-   "buscar": "The Entertainer Scott Joplin"
-  },
-  {
-   "id": "b3",
-   "buscar": "Original Dixieland Jass Band"
-  },
-  {
-   "id": "b4",
-   "buscar": "Cielito Lindo"
-  },
-  {
-   "id": "b5",
-   "buscar": "Al Jolson"
-  },
-  {
-   "id": "b6",
-   "buscar": "O sole mio"
-  },
-  {
-   "id": "b7",
-   "buscar": "Rhapsody in Blue"
-  },
-  {
-   "id": "b8",
-   "buscar": "Marion Harris"
-  },
-  {
-   "id": "b9",
-   "buscar": "Gardel tango"
-  },
-  {
-   "id": "b10",
-   "buscar": "La donna è mobile Caruso"
-  },
-  {
-   "id": "b11",
-   "buscar": "Take Me Out to the Ball Game"
-  },
-  {
-   "id": "b12",
-   "buscar": "Bella ciao"
-  },
-  {
-   "id": "b13",
-   "buscar": "La cucaracha"
-  },
-  {
-   "id": "b14",
-   "buscar": "House of the Rising Sun"
-  },
-  {
-   "id": "b15",
-   "buscar": "Ma Rainey"
-  },
-  {
-   "id": "b16",
-   "buscar": "Auld Lang Syne"
-  },
-  {
-   "id": "b17",
-   "buscar": "canción pop CC-BY vocals"
+   "id": "bessie",
+   "titulo": "File:Bessie Smith - Downhearted Blues (1923).ogg"
   }
  ]
 }

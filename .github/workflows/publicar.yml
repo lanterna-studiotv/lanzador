@@ -31,10 +31,10 @@ jobs:
           token: ${{ secrets.PRIVADO_TOKEN }}
           ref: aprobaciones
           path: aprob
-      - name: ¿Hay algo aprobado?
+      - name: ¿Hay algo aprobado o portadas de Shorts por poner?
         id: hay
         run: |
-          echo "n=$(grep -l '"estado": "aprobado"' aprob/publicacion/*/estado.json 2>/dev/null | wc -l)" >> $GITHUB_OUTPUT
+          echo "n=$(grep -lE '"estado": "aprobado"|"portadas_pendientes": true' aprob/publicacion/*/estado.json 2>/dev/null | wc -l)" >> $GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         if: steps.hay.outputs.n != '0'
         with: {python-version: "3.12"}

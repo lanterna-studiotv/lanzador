@@ -48,5 +48,9 @@ jobs:
         if: always() && steps.hay.outputs.n != '0'
         working-directory: aprob
         run: |
+          git config user.name claude; git config user.email noreply@anthropic.com      # el rebase también las pide
           git add publicacion/*/estado.json
-          git diff --cached --quiet || { git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Publicación por API"; for i in 1 2 3; do git push -q origin HEAD:aprobaciones && break || git pull -q --rebase origin aprobaciones; done; }
+          git diff --cached --quiet && exit 0
+          git commit -qm "Publicación por API"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:aprobaciones && exit 0; git pull -q --rebase origin aprobaciones || true; done
+          exit 1      # sin este guardado se volvería a subir lo mismo: que se note

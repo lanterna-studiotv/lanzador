@@ -1,6 +1,6 @@
 # Política de privacidad — Lanterna Publicador (Quizzario)
 
-Última actualización: 19 de diciembre de 2026
+Última actualización: 26 de diciembre de 2026
 
 **Qué es.** "Lanterna Publicador" es una herramienta interna, sin usuarios externos, que usa los Servicios
 de APIs de YouTube para administrar un único canal propio, Quizzario
@@ -8,12 +8,14 @@ de APIs de YouTube para administrar un único canal propio, Quizzario
 dueño del canal.
 
 **Qué datos usa.** Únicamente datos del canal propio del dueño: subir los videos que el dueño aprueba,
-completar su título, descripción, miniatura y fecha de publicación, y leer las estadísticas del canal
-(vistas, retención, suscriptores) para decidir qué contenido producir. No accede a datos de otros
-usuarios ni de otros canales, ni a datos personales de espectadores.
+completar su título, descripción, miniatura y fecha de publicación, leer y responder los comentarios públicos de
+esos videos en nombre del canal, y leer las estadísticas del canal
+(vistas, retención, suscriptores) para decidir qué contenido producir. No accede a otros
+canales. De los comentarios guarda solo el texto, la fecha y los me gusta, sin el nombre ni el canal de quien comenta.
 
 **Cómo se guardan.** Las credenciales de acceso se guardan cifradas como secretos del repositorio que
-ejecuta la herramienta. Las estadísticas se guardan como resúmenes agregados en un repositorio privado.
+ejecuta la herramienta. Las estadísticas se guardan como resúmenes agregados en un repositorio privado. Los comentarios
+sin responder se guardan en ese mismo repositorio por un máximo de 21 días.
 No se venden, no se comparten con terceros y no se usan para publicidad.
 
 **Cómo revocar el acceso.** El dueño puede revocar el acceso en cualquier momento desde

@@ -1,143 +1,197 @@
 {
- "lote": "quizzario_comparar01",
+ "lote": "quizzario_comparar01b",
  "imagenes": [
   {
-   "id": "mexico",
-   "titulo": "File:Flag of Mexico.svg"
+   "id": "messi0",
+   "buscar": "intitle:Messi 2022"
   },
   {
-   "id": "espana",
-   "titulo": "File:Flag of Spain.svg"
+   "id": "messi1",
+   "buscar": "intitle:Messi Argentina"
   },
   {
-   "id": "venezuela",
-   "titulo": "File:Flag of Venezuela.svg"
+   "id": "messi2",
+   "buscar": "intitle:\"Lionel Messi\""
   },
   {
-   "id": "colombia",
-   "titulo": "File:Flag of Colombia.svg"
+   "id": "ronaldo0",
+   "buscar": "intitle:\"Cristiano Ronaldo\" Portugal 2018"
   },
   {
-   "id": "china",
-   "titulo": "File:Flag of the People's Republic of China.svg"
+   "id": "ronaldo1",
+   "buscar": "intitle:\"Cristiano Ronaldo\" 2021"
   },
   {
-   "id": "groenlandia",
-   "titulo": "File:Flag of Greenland.svg"
+   "id": "taylor0",
+   "buscar": "intitle:\"Taylor Swift\" MTV 2023"
   },
   {
-   "id": "messi",
-   "buscar": "intitle:\"Lionel Messi\" 2022"
+   "id": "taylor1",
+   "buscar": "intitle:\"Taylor Swift\" 2019"
   },
   {
-   "id": "ronaldo",
-   "buscar": "intitle:\"Cristiano Ronaldo\" 2018"
+   "id": "selena0",
+   "buscar": "intitle:\"Selena Gomez\""
   },
   {
-   "id": "taylor",
-   "buscar": "intitle:\"Taylor Swift\" Eras"
+   "id": "selena1",
+   "buscar": "intitle:\"Selena Gomez\" 2017"
   },
   {
-   "id": "selena",
-   "buscar": "intitle:\"Selena Gomez\" 2024"
+   "id": "selena2",
+   "buscar": "\"Selena Gomez\" red carpet"
   },
   {
-   "id": "shakira",
-   "buscar": "intitle:Shakira 2023"
+   "id": "shakira0",
+   "buscar": "intitle:Shakira"
   },
   {
-   "id": "rihanna",
-   "buscar": "intitle:Rihanna 2018"
+   "id": "shakira1",
+   "buscar": "Shakira singer concert"
   },
   {
-   "id": "neymar",
-   "buscar": "intitle:Neymar 2018"
+   "id": "shakira2",
+   "buscar": "intitle:Shakira 2014"
   },
   {
-   "id": "mbappe",
-   "buscar": "intitle:Mbappé 2022"
+   "id": "rihanna0",
+   "buscar": "intitle:Rihanna"
   },
   {
-   "id": "eiffel",
-   "buscar": "intitle:\"Tour Eiffel\" Champ de Mars"
+   "id": "rihanna1",
+   "buscar": "Rihanna singer concert"
   },
   {
-   "id": "empire",
-   "buscar": "intitle:\"Empire State Building\" aerial"
+   "id": "rihanna2",
+   "buscar": "intitle:Rihanna 2016"
   },
   {
-   "id": "saturno",
-   "titulo": "File:Saturn during Equinox.jpg",
-   "buscar": "intitle:Saturn Cassini"
+   "id": "neymar0",
+   "buscar": "intitle:Neymar"
   },
   {
-   "id": "jupiter",
-   "titulo": "File:Jupiter and its shrunken Great Red Spot.jpg",
-   "buscar": "intitle:Jupiter Hubble"
+   "id": "neymar1",
+   "buscar": "Neymar Brazil football 2018"
   },
   {
-   "id": "guepardo",
-   "buscar": "intitle:cheetah Acinonyx"
+   "id": "neymar2",
+   "buscar": "intitle:Neymar Brasil"
   },
   {
-   "id": "halcon",
-   "buscar": "intitle:\"Falco peregrinus\""
+   "id": "mbappe0",
+   "buscar": "intitle:Mbappé"
   },
   {
-   "id": "cristo",
-   "buscar": "intitle:\"Cristo Redentor\" Rio"
+   "id": "mbappe1",
+   "buscar": "Kylian Mbappé France 2018"
   },
   {
-   "id": "libertad",
-   "buscar": "intitle:\"Statue of Liberty\" New York"
+   "id": "mbappe2",
+   "buscar": "intitle:Mbappe"
   },
   {
-   "id": "aconcagua",
-   "buscar": "intitle:Aconcagua"
+   "id": "eiffel0",
+   "buscar": "intitle:\"Tour Eiffel\""
   },
   {
-   "id": "kilimanjaro",
-   "buscar": "intitle:Kilimanjaro Amboseli"
+   "id": "eiffel1",
+   "buscar": "intitle:\"Eiffel Tower\" Paris"
   },
   {
-   "id": "oxford",
-   "buscar": "intitle:\"Radcliffe Camera\""
+   "id": "guepardo0",
+   "buscar": "intitle:cheetah"
   },
   {
-   "id": "tenochtitlan",
-   "buscar": "intitle:\"Templo Mayor\" Mexico"
+   "id": "guepardo1",
+   "buscar": "intitle:Acinonyx jubatus"
   },
   {
-   "id": "mercedes",
-   "buscar": "intitle:\"300 SLR\" Uhlenhaut"
+   "id": "cristo0",
+   "buscar": "intitle:\"Cristo Redentor\""
   },
   {
-   "id": "ferrari",
-   "buscar": "intitle:\"Ferrari 250 GTO\""
+   "id": "cristo1",
+   "buscar": "intitle:\"Christ the Redeemer\""
   },
   {
-   "id": "ballena",
-   "buscar": "intitle:\"bowhead whale\""
+   "id": "libertad0",
+   "buscar": "intitle:\"Statue of Liberty\""
   },
   {
-   "id": "tortuga",
-   "buscar": "intitle:Jonathan tortoise"
+   "id": "libertad1",
+   "buscar": "\"Statue of Liberty\" Liberty Island"
   },
   {
-   "id": "madrid",
-   "buscar": "intitle:\"Santiago Bernabéu\" estadio"
+   "id": "mercedes0",
+   "buscar": "intitle:Uhlenhaut"
   },
   {
-   "id": "barcelona",
-   "buscar": "intitle:\"Camp Nou\""
+   "id": "mercedes1",
+   "buscar": "intitle:\"300 SLR\""
   },
   {
-   "id": "everest",
-   "buscar": "intitle:\"Mount Everest\""
+   "id": "mercedes2",
+   "buscar": "Mercedes-Benz 300 SLR coupe"
   },
   {
-   "id": "oceano",
-   "buscar": "intitle:underwater ocean blue"
+   "id": "ferrari0",
+   "buscar": "intitle:\"250 GTO\" Goodwood"
+  },
+  {
+   "id": "ferrari1",
+   "buscar": "intitle:\"250 GTO\" 1962"
+  },
+  {
+   "id": "ferrari2",
+   "buscar": "Ferrari 250 GTO race"
+  },
+  {
+   "id": "tortuga0",
+   "buscar": "intitle:\"Jonathan\" tortoise Helena"
+  },
+  {
+   "id": "tortuga1",
+   "buscar": "Aldabra giant tortoise"
+  },
+  {
+   "id": "tortuga2",
+   "buscar": "intitle:Aldabrachelys"
+  },
+  {
+   "id": "madrid0",
+   "buscar": "intitle:Bernabéu"
+  },
+  {
+   "id": "madrid1",
+   "buscar": "intitle:Bernabeu stadium"
+  },
+  {
+   "id": "madrid2",
+   "buscar": "Santiago Bernabéu stadium"
+  },
+  {
+   "id": "oceano0",
+   "buscar": "intitle:ocean waves"
+  },
+  {
+   "id": "oceano1",
+   "buscar": "underwater sunlight sea"
+  },
+  {
+   "id": "oceano2",
+   "buscar": "intitle:underwater"
+  },
+  {
+   "id": "tenoch0",
+   "buscar": "intitle:\"Templo Mayor\" ruinas"
+  },
+  {
+   "id": "tenoch1",
+   "buscar": "intitle:\"Templo Mayor\" serpiente"
+  },
+  {
+   "id": "tenoch2",
+   "buscar": "Templo Mayor archaeological site"
   }
  ]
 }

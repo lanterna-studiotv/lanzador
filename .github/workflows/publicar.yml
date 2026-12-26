@@ -1,9 +1,10 @@
 name: Publicar aprobados en YouTube
-# Cada 20 minutos: lo que el dueño aprobó en Telegram se sube por la API de YouTube y se programa
-# (largo y Shorts). No necesita la PC del dueño. Ver estudio/publicar_api.py.
+# Lo que el dueño aprobó en Telegram se sube por la API de YouTube y se programa (largo y Shorts). Lo lanza
+# aprobacion.yml en el momento de la aprobación; el cron es el respaldo, porque GitHub lo corre con horas de atraso.
+# No necesita la PC del dueño. Ver estudio/publicar_api.py.
 on:
   schedule:
-    - cron: "7,27,47 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,25 +1,143 @@
 {
- "lote": "quizzario_animales01",
+ "lote": "quizzario_comparar01",
  "imagenes": [
   {
-   "id": "q01",
-   "buscar": "intitle:\"bottlenose dolphin\""
+   "id": "mexico",
+   "titulo": "File:Flag of Mexico.svg"
   },
   {
-   "id": "q06",
-   "buscar": "intitle:\"acacia tree\""
+   "id": "espana",
+   "titulo": "File:Flag of Spain.svg"
   },
   {
-   "id": "q13",
-   "buscar": "intitle:Pipistrellus"
+   "id": "venezuela",
+   "titulo": "File:Flag of Venezuela.svg"
   },
   {
-   "id": "q22",
-   "buscar": "intitle:snowflake"
+   "id": "colombia",
+   "titulo": "File:Flag of Colombia.svg"
   },
   {
-   "id": "q25",
-   "buscar": "intitle:crocodile head"
+   "id": "china",
+   "titulo": "File:Flag of the People's Republic of China.svg"
+  },
+  {
+   "id": "groenlandia",
+   "titulo": "File:Flag of Greenland.svg"
+  },
+  {
+   "id": "messi",
+   "buscar": "intitle:\"Lionel Messi\" 2022"
+  },
+  {
+   "id": "ronaldo",
+   "buscar": "intitle:\"Cristiano Ronaldo\" 2018"
+  },
+  {
+   "id": "taylor",
+   "buscar": "intitle:\"Taylor Swift\" Eras"
+  },
+  {
+   "id": "selena",
+   "buscar": "intitle:\"Selena Gomez\" 2024"
+  },
+  {
+   "id": "shakira",
+   "buscar": "intitle:Shakira 2023"
+  },
+  {
+   "id": "rihanna",
+   "buscar": "intitle:Rihanna 2018"
+  },
+  {
+   "id": "neymar",
+   "buscar": "intitle:Neymar 2018"
+  },
+  {
+   "id": "mbappe",
+   "buscar": "intitle:Mbappé 2022"
+  },
+  {
+   "id": "eiffel",
+   "buscar": "intitle:\"Tour Eiffel\" Champ de Mars"
+  },
+  {
+   "id": "empire",
+   "buscar": "intitle:\"Empire State Building\" aerial"
+  },
+  {
+   "id": "saturno",
+   "titulo": "File:Saturn during Equinox.jpg",
+   "buscar": "intitle:Saturn Cassini"
+  },
+  {
+   "id": "jupiter",
+   "titulo": "File:Jupiter and its shrunken Great Red Spot.jpg",
+   "buscar": "intitle:Jupiter Hubble"
+  },
+  {
+   "id": "guepardo",
+   "buscar": "intitle:cheetah Acinonyx"
+  },
+  {
+   "id": "halcon",
+   "buscar": "intitle:\"Falco peregrinus\""
+  },
+  {
+   "id": "cristo",
+   "buscar": "intitle:\"Cristo Redentor\" Rio"
+  },
+  {
+   "id": "libertad",
+   "buscar": "intitle:\"Statue of Liberty\" New York"
+  },
+  {
+   "id": "aconcagua",
+   "buscar": "intitle:Aconcagua"
+  },
+  {
+   "id": "kilimanjaro",
+   "buscar": "intitle:Kilimanjaro Amboseli"
+  },
+  {
+   "id": "oxford",
+   "buscar": "intitle:\"Radcliffe Camera\""
+  },
+  {
+   "id": "tenochtitlan",
+   "buscar": "intitle:\"Templo Mayor\" Mexico"
+  },
+  {
+   "id": "mercedes",
+   "buscar": "intitle:\"300 SLR\" Uhlenhaut"
+  },
+  {
+   "id": "ferrari",
+   "buscar": "intitle:\"Ferrari 250 GTO\""
+  },
+  {
+   "id": "ballena",
+   "buscar": "intitle:\"bowhead whale\""
+  },
+  {
+   "id": "tortuga",
+   "buscar": "intitle:Jonathan tortoise"
+  },
+  {
+   "id": "madrid",
+   "buscar": "intitle:\"Santiago Bernabéu\" estadio"
+  },
+  {
+   "id": "barcelona",
+   "buscar": "intitle:\"Camp Nou\""
+  },
+  {
+   "id": "everest",
+   "buscar": "intitle:\"Mount Everest\""
+  },
+  {
+   "id": "oceano",
+   "buscar": "intitle:underwater ocean blue"
   }
  ]
 }

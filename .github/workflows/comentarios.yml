@@ -5,6 +5,7 @@ name: Comentarios de Quizzario
 # 'comentarios' del repo privado, siempre en un solo commit para no guardar historial de comentarios ajenos.
 on:
   push:
+    branches: [main]
     paths: ["pedidos/comentarios.json"]
   schedule:
     - cron: "19 13,15,18,20,23 * * *"

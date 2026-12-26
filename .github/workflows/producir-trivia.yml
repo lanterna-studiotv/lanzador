@@ -138,6 +138,12 @@ jobs:
           S=${{ needs.plan.outputs.slug }}
           git clone -q --depth 1 -b aprobaciones "https://x-access-token:${{ secrets.PRIVADO_TOKEN }}@github.com/tommycass/content-platform.git" aprob
           mkdir -p aprob/publicacion/$S && cp salida/aprob/* aprob/publicacion/$S/
+          # rehecho antes de que el dueño lo apruebe: Telegram lo manda otra vez, como versión corregida
+          python3 - "aprob/publicacion/$S/estado.json" <<'PY'
+          import json, pathlib, sys
+          f = pathlib.Path(sys.argv[1]); e = json.loads(f.read_text()) if f.exists() else {}
+          if e.get("estado") in ("pendiente", "corrigiendo"): f.write_text(json.dumps({"version": e.get("version", 1)}))
+          PY
           cd aprob && git config user.name claude && git config user.email noreply@anthropic.com      # el rebase también las pide
           git add -f publicacion/$S && git commit -qm "Aprobación: $S"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase || true; done

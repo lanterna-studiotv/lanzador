@@ -7,10 +7,13 @@ on:
   push:
     paths: ["pedidos/trivia.json"]
   workflow_dispatch:
+    inputs:      # opcional: lo usa canciones.yml; sin datos se lee pedidos/trivia.json como siempre
+      ep: {description: "Carpeta del episodio (trivia/...)", required: false, default: ""}
+      slug: {description: "Slug (quizzario-...)", required: false, default: ""}
 permissions:
   contents: read
 # Un pedido por rama a la vez: así una producción larga no cancela ni frena la de otra rama
-concurrency: {group: "producir-trivia-${{ github.ref }}", cancel-in-progress: false}
+concurrency: {group: "producir-trivia-${{ github.ref }}${{ inputs.slug && format('-{0}', inputs.slug) || '' }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -23,6 +26,16 @@ jobs:
       prueba: ${{ steps.p.outputs.prueba }}
     steps:
       - uses: actions/checkout@v4
+      - name: Pedido (de canciones.yml o de pedidos/trivia.json)
+        env:
+          EP_IN: ${{ inputs.ep }}
+          SLUG_IN: ${{ inputs.slug }}
+        run: |
+          if [ -n "$EP_IN" ]; then
+            [[ "$EP_IN" =~ ^trivia/[a-z0-9_-]+$ && "$SLUG_IN" =~ ^quizzario-[a-z0-9-]+$ ]] || { echo "pedido inválido"; exit 1; }
+            python3 -c 'import json,sys; json.dump({"ep": sys.argv[1], "slug": sys.argv[2]}, open("pedidos/trivia.json", "w"))' "$EP_IN" "$SLUG_IN"
+          fi
+          cat pedidos/trivia.json
       - uses: actions/checkout@v4
         with:
           repository: tommycass/content-platform

@@ -1,49 +1,57 @@
 {
  "partes": [
   {
-   "guion": "trivia/pruebas_voz/mus_p_cancion.txt",
+   "guion": "trivia/pruebas_voz/hits_r1.txt",
    "idioma": "es",
-   "nombre": "mus_p_cancion",
+   "nombre": "hits_r1",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/mus_p_canta.txt",
+   "guion": "trivia/pruebas_voz/hits_r2.txt",
    "idioma": "es",
-   "nombre": "mus_p_canta",
+   "nombre": "hits_r2",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/mus_p_decada.txt",
+   "guion": "trivia/pruebas_voz/hits_r3.txt",
    "idioma": "es",
-   "nombre": "mus_p_decada",
+   "nombre": "hits_r3",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/mus_r_rigoletto.txt",
+   "guion": "trivia/pruebas_voz/hits_r4.txt",
    "idioma": "es",
-   "nombre": "mus_r_rigoletto",
+   "nombre": "hits_r4",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/mus_r_gardel.txt",
+   "guion": "trivia/pruebas_voz/hits_r5.txt",
    "idioma": "es",
-   "nombre": "mus_r_gardel",
+   "nombre": "hits_r5",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/pruebas_voz/mus_r_bessie.txt",
+   "guion": "trivia/pruebas_voz/hits_r6.txt",
    "idioma": "es",
-   "nombre": "mus_r_bessie",
+   "nombre": "hits_r6",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.75"
+  },
+  {
+   "guion": "trivia/pruebas_voz/hits_p5.txt",
+   "idioma": "es",
+   "nombre": "hits_p5",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"

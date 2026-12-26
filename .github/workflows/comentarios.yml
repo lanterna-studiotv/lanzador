@@ -1,10 +1,14 @@
 name: Comentarios de Quizzario
 # Lee los comentarios sin responder y publica las respuestas ya escritas (estudio/comentarios.py del privado).
-# Se dispara con pedidos/comentarios.json {"accion": "leer" | "publicar"}. Los textos viven en la rama
+# Varias veces por día publica lo que haya en cola; pedidos/comentarios.json {"accion": "leer" | "publicar"} lo lanza
+# a mano. Los textos viven en la rama
 # 'comentarios' del repo privado, siempre en un solo commit para no guardar historial de comentarios ajenos.
 on:
   push:
     paths: ["pedidos/comentarios.json"]
+  schedule:
+    - cron: "19 13,15,18,20,23 * * *"
+    - cron: "52 1 * * *"
 permissions:
   contents: read
 concurrency: {group: comentarios, cancel-in-progress: false}
@@ -41,6 +45,7 @@ jobs:
         working-directory: privado
         run: |
           ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/comentarios.json'))['accion'])")
+          [ "${{ github.event_name }}" = "schedule" ] && ACC=publicar
           case "$ACC" in leer|publicar) ;; *) echo "acción desconocida"; exit 1;; esac
           python -m estudio.comentarios "$ACC" ../datos
       - name: Guardar

@@ -1,53 +1,61 @@
 {
  "partes": [
   {
-   "guion": "trivia/peliculas01/voz/q29_p.txt",
+   "guion": "trivia/musica01/voz/q05_p.txt",
    "idioma": "es",
-   "nombre": "pe01_q29_p",
+   "nombre": "mu01_q05_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/peliculas01/voz/q29_r.txt",
+   "guion": "trivia/musica01/voz/q25_p.txt",
    "idioma": "es",
-   "nombre": "pe01_q29_r",
+   "nombre": "mu01_q25_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/peliculas01/voz/q30_p.txt",
+   "guion": "trivia/musica01/voz/q25_r.txt",
    "idioma": "es",
-   "nombre": "pe01_q30_p",
+   "nombre": "mu01_q25_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/peliculas01/voz/q30_r.txt",
+   "guion": "trivia/musica01/voz/q26_p.txt",
    "idioma": "es",
-   "nombre": "pe01_q30_r",
+   "nombre": "mu01_q26_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/peliculas01/voz/q31_p.txt",
+   "guion": "trivia/musica01/voz/q26_r.txt",
    "idioma": "es",
-   "nombre": "pe01_q31_p",
+   "nombre": "mu01_q26_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/peliculas01/voz/q31_r.txt",
+   "guion": "trivia/musica01/voz/q27_p.txt",
    "idioma": "es",
-   "nombre": "pe01_q31_r",
+   "nombre": "mu01_q27_p",
+   "ref": "es_quiz_nativa",
+   "temp": "0.85",
+   "ritmo": "0.75"
+  },
+  {
+   "guion": "trivia/musica01/voz/q27_r.txt",
+   "idioma": "es",
+   "nombre": "mu01_q27_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   }
  ],
- "rama": "voces-quizzario-peliculas01"
+ "rama": "voces-quizzario-musica01"
 }

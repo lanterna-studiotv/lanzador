@@ -28,6 +28,15 @@ jobs:
           token: ${{ secrets.PRIVADO_TOKEN }}
           path: privado
           fetch-depth: 0
+      # Episodio nuevo (sin ninguna voz narrada): se frena acá si las respuestas o los textos están mal
+      - name: Revisar textos y reparto de respuestas
+        run: |
+          EP=$(python3 -c 'import json; print(json.load(open("pedidos/trivia.json"))["ep"])')
+          RAMA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["rama_voz"])' "privado/$EP/meta.json")
+          if [ -f "privado/$EP/preguntas.json" ] && ! git -C privado ls-tree --name-only "origin/$RAMA" 2>/dev/null | grep -q '\.wav$'; then
+            python3 -m pip install -q --break-system-packages numpy num2words pyyaml
+            python3 privado/trivia/preparar.py "privado/$EP" --revisar
+          fi
       - id: p
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT

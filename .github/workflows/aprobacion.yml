@@ -52,8 +52,8 @@ jobs:
               grep -v "^pendientes$\|^sin_pendientes$" /tmp/rev.txt | tail -20 >> ../aprob/publicacion/escucha.log || true
               (cd ../aprob && for f in publicacion/*/estado.json publicacion/correcciones.json publicacion/imagenes publicacion/escucha.log; do [ -e "$f" ] && git add "$f"; done; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
               # lo aprobado se publica en el momento: el cron de publicar.yml se atrasa horas. Se relanza si aparece
-              # otra aprobación y, mientras algo siga sin subirse (cupo de YouTube), una vez por hora.
-              aprobados=$(grep -l '"estado": "aprobado"' ../aprob/publicacion/*/estado.json 2>/dev/null | tr '\n' ' ' || true)
+              # otra aprobación y, mientras algo siga sin terminar (cupo de YouTube, portadas de Shorts), una vez por hora.
+              aprobados=$(grep -lE '"estado": "aprobado"|"portadas_pendientes": true' ../aprob/publicacion/*/estado.json 2>/dev/null | tr '\n' ' ' || true)
               if [ -n "$aprobados" ] && { [ "$aprobados" != "$previos" ] || [ $(( $(date +%s) - ultimo )) -gt 3600 ]; }; then
                 gh workflow run publicar.yml -R ${{ github.repository }} && { echo "publicar: $aprobados"; ultimo=$(date +%s); } || true
               fi

@@ -1,0 +1,63 @@
+name: Comentarios de Quizzario
+# Lee los comentarios sin responder y publica las respuestas ya escritas (estudio/comentarios.py del privado).
+# Varias veces por día publica lo que haya en cola; pedidos/comentarios.json {"accion": "leer" | "publicar"} lo lanza
+# a mano. Los textos viven en la rama
+# 'comentarios' del repo privado, siempre en un solo commit para no guardar historial de comentarios ajenos.
+on:
+  push:
+    branches: [main]
+    paths: ["pedidos/comentarios.json"]
+  schedule:
+    - cron: "19 13,15,18,20,23 * * *"
+    - cron: "52 1 * * *"
+permissions:
+  contents: read
+concurrency: {group: comentarios, cancel-in-progress: false}
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: lanzador}
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: ${{ github.ref_name }}
+          path: privado
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -q -r privado/requirements.txt
+      - name: Traer la rama de comentarios
+        working-directory: privado
+        run: |
+          if git ls-remote --exit-code origin refs/heads/comentarios >/dev/null; then
+            git fetch -q --depth 1 origin comentarios:refs/remotes/origin/comentarios
+            git worktree add -q --detach ../datos origin/comentarios
+          else
+            mkdir ../datos
+          fi
+      - name: Publicar y leer
+        working-directory: privado
+        run: |
+          ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/comentarios.json'))['accion'])")
+          [ "${{ github.event_name }}" = "schedule" ] && ACC=publicar
+          case "$ACC" in leer|publicar) ;; *) echo "acción desconocida"; exit 1;; esac
+          python -m estudio.comentarios "$ACC" ../datos
+      - name: Guardar
+        if: always()
+        working-directory: privado
+        run: |
+          [ -n "$(ls ../datos/*.json 2>/dev/null)" ] || exit 0
+          VIEJO=$(git rev-parse -q --verify refs/remotes/origin/comentarios || true)
+          export GIT_INDEX_FILE=$(mktemp -u)
+          for f in pendientes respuestas registro; do
+            [ -e ../datos/$f.json ] && git update-index --add --cacheinfo "100644,$(git hash-object -w ../datos/$f.json),$f.json"
+          done
+          C=$(git -c user.name=claude -c user.email=noreply@anthropic.com commit-tree "$(git write-tree)" -m "Comentarios $(date -u +%FT%H:%MZ)")
+          git push -q --force-with-lease=refs/heads/comentarios:$VIEJO origin "$C:refs/heads/comentarios"

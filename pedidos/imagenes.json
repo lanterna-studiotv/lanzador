@@ -1,82 +1,155 @@
 {
- "lote": "quizzario_comparar01d",
+ "lote": "quizzario_banderas02",
  "imagenes": [
   {
-   "id": "suecia",
-   "titulo": "File:Flag of Sweden.svg"
+   "id": "q01",
+   "titulo": "File:Flag of the United States.svg",
+   "buscar": "intitle:\"Flag of the United States\" svg"
   },
   {
-   "id": "filipinas",
-   "titulo": "File:Flag of the Philippines.svg"
+   "id": "q02",
+   "titulo": "File:Flag of Mexico.svg",
+   "buscar": "intitle:\"Flag of Mexico\" svg"
   },
   {
-   "id": "francia",
-   "titulo": "File:Flag of France.svg"
+   "id": "q03",
+   "titulo": "File:Flag of France.svg",
+   "buscar": "intitle:\"Flag of France\" svg"
   },
   {
-   "id": "rusia",
-   "titulo": "File:Flag of Russia.svg"
+   "id": "q04",
+   "titulo": "File:Flag of Spain.svg",
+   "buscar": "intitle:\"Flag of Spain\" svg"
   },
   {
-   "id": "egipto",
-   "titulo": "File:Flag of Egypt.svg"
+   "id": "q05",
+   "titulo": "File:Flag of the People's Republic of China.svg",
+   "buscar": "intitle:\"Flag of the People's Republic of China\" svg"
   },
   {
-   "id": "sudan",
-   "titulo": "File:Flag of Sudan.svg"
+   "id": "q06",
+   "titulo": "File:Flag of Switzerland.svg",
+   "buscar": "intitle:\"Flag of Switzerland\" svg"
   },
   {
-   "id": "venus0",
-   "titulo": "File:Venus-real color.jpg",
-   "buscar": "Venus planet global view"
+   "id": "q07",
+   "titulo": "File:Flag of Israel.svg",
+   "buscar": "intitle:\"Flag of Israel\" svg"
   },
   {
-   "id": "venus1",
-   "titulo": "File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped2).jpg",
-   "buscar": "Venus Mariner 10 processed"
+   "id": "q08",
+   "titulo": "File:Flag of the Netherlands.svg",
+   "buscar": "intitle:\"Flag of the Netherlands\" svg"
   },
   {
-   "id": "venus2",
-   "titulo": "File:Venus globe.jpg",
-   "buscar": "Venus globe Magellan"
+   "id": "q09",
+   "titulo": "File:Flag of Colombia.svg",
+   "buscar": "intitle:\"Flag of Colombia\" svg"
   },
   {
-   "id": "mercurio0",
-   "titulo": "File:Mercury in true color.jpg",
-   "buscar": "Mercury planet MESSENGER globe"
+   "id": "q10",
+   "titulo": "File:Flag of Denmark.svg",
+   "buscar": "intitle:\"Flag of Denmark\" svg"
   },
   {
-   "id": "mercurio1",
-   "titulo": "File:Mercury in color - Prockter07-edit1.jpg",
-   "buscar": "Mercury MESSENGER color"
+   "id": "q11",
+   "titulo": "File:Flag of Russia.svg",
+   "buscar": "intitle:\"Flag of Russia\" svg"
   },
   {
-   "id": "roca0",
-   "titulo": "File:Dwayne Johnson Hercules 2014 (cropped).jpg",
-   "buscar": "Dwayne Johnson portrait"
+   "id": "q12",
+   "titulo": "File:Flag of Thailand.svg",
+   "buscar": "intitle:\"Flag of Thailand\" svg"
   },
   {
-   "id": "roca1",
-   "titulo": "File:Dwayne Johnson 2014 (cropped).jpg",
-   "buscar": "Dwayne Johnson premiere"
+   "id": "q13",
+   "titulo": "File:Flag of New Zealand.svg",
+   "buscar": "intitle:\"Flag of New Zealand\" svg"
   },
   {
-   "id": "roca2",
-   "titulo": "File:Dwayne \"The Rock\" Johnson Visits the Pentagon (41) (cropped).jpg",
-   "buscar": "Dwayne Johnson Pentagon"
+   "id": "q14",
+   "titulo": "File:Flag of Finland.svg",
+   "buscar": "intitle:\"Flag of Finland\" svg"
   },
   {
-   "id": "beyonce0",
-   "titulo": "File:Beyoncé - Tottenham Hotspur Stadium - 1st June 2023 (6 of 118) (52945304172) (high cropped).jpg"
+   "id": "q15",
+   "titulo": "File:Flag of Peru.svg",
+   "buscar": "intitle:\"Flag of Peru\" svg"
   },
   {
-   "id": "beyonce1",
-   "titulo": "File:Beyoncé at The Lion King European Premiere 2019.png"
+   "id": "q16",
+   "titulo": "File:Flag of Lebanon.svg",
+   "buscar": "intitle:\"Flag of Lebanon\" svg"
   },
   {
-   "id": "beyonce2",
-   "titulo": "File:Beyonce (8514690344).jpg",
-   "buscar": "Beyoncé 2023 Renaissance tour"
+   "id": "q17",
+   "titulo": "File:Flag of Cambodia.svg",
+   "buscar": "intitle:\"Flag of Cambodia\" svg"
+  },
+  {
+   "id": "q18",
+   "titulo": "File:Flag of Indonesia.svg",
+   "buscar": "intitle:\"Flag of Indonesia\" svg"
+  },
+  {
+   "id": "q19",
+   "titulo": "File:Flag of Saudi Arabia.svg",
+   "buscar": "intitle:\"Flag of Saudi Arabia\" svg"
+  },
+  {
+   "id": "q20",
+   "titulo": "File:Flag of Bangladesh.svg",
+   "buscar": "intitle:\"Flag of Bangladesh\" svg"
+  },
+  {
+   "id": "q21",
+   "titulo": "File:Flag of Austria.svg",
+   "buscar": "intitle:\"Flag of Austria\" svg"
+  },
+  {
+   "id": "q22",
+   "titulo": "File:Flag of Iceland.svg",
+   "buscar": "intitle:\"Flag of Iceland\" svg"
+  },
+  {
+   "id": "q23",
+   "titulo": "File:Flag of Ukraine.svg",
+   "buscar": "intitle:\"Flag of Ukraine\" svg"
+  },
+  {
+   "id": "q24",
+   "titulo": "File:Flag of Belgium (civil).svg",
+   "buscar": "intitle:\"Flag of Belgium (civil)\" svg"
+  },
+  {
+   "id": "q25",
+   "titulo": "File:Flag of Vietnam.svg",
+   "buscar": "intitle:\"Flag of Vietnam\" svg"
+  },
+  {
+   "id": "q26",
+   "titulo": "File:Flag of Dominica.svg",
+   "buscar": "intitle:\"Flag of Dominica\" svg"
+  },
+  {
+   "id": "q27",
+   "titulo": "File:Flag of Eswatini.svg",
+   "buscar": "intitle:\"Flag of Eswatini\" svg"
+  },
+  {
+   "id": "q28",
+   "titulo": "File:Flag of Mongolia.svg",
+   "buscar": "intitle:\"Flag of Mongolia\" svg"
+  },
+  {
+   "id": "q29",
+   "titulo": "File:Flag of Seychelles.svg",
+   "buscar": "intitle:\"Flag of Seychelles\" svg"
+  },
+  {
+   "id": "q30",
+   "titulo": "File:Flag of Kyrgyzstan.svg",
+   "buscar": "intitle:\"Flag of Kyrgyzstan\" svg"
   }
  ]
 }

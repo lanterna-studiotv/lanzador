@@ -1,61 +1,45 @@
 {
  "partes": [
   {
-   "guion": "trivia/musica01/voz/q05_p.txt",
+   "guion": "trivia/pruebas_voz/r_corta.txt",
    "idioma": "es",
-   "nombre": "mu01_q05_p",
+   "nombre": "pv1_r_corta",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q25_p.txt",
+   "guion": "trivia/pruebas_voz/r_numero.txt",
    "idioma": "es",
-   "nombre": "mu01_q25_p",
+   "nombre": "pv1_r_numero",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q25_r.txt",
+   "guion": "trivia/pruebas_voz/p_corta.txt",
    "idioma": "es",
-   "nombre": "mu01_q25_r",
+   "nombre": "pv1_p_corta",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q26_p.txt",
+   "guion": "trivia/pruebas_voz/r_signos.txt",
    "idioma": "es",
-   "nombre": "mu01_q26_p",
+   "nombre": "pv1_r_signos",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/musica01/voz/q26_r.txt",
+   "guion": "trivia/pruebas_voz/p_letras.txt",
    "idioma": "es",
-   "nombre": "mu01_q26_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q27_p.txt",
-   "idioma": "es",
-   "nombre": "mu01_q27_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/musica01/voz/q27_r.txt",
-   "idioma": "es",
-   "nombre": "mu01_q27_r",
+   "nombre": "pv1_p_letras",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   }
  ],
- "rama": "voces-quizzario-musica01"
+ "rama": "voces-quizzario-prueba"
 }

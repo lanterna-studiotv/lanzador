@@ -1,0 +1,65 @@
+{
+ "lote": "musica01",
+ "sonidos": [
+  {
+   "id": "gardel",
+   "buscar": "Carlos Gardel",
+   "max": 3
+  },
+  {
+   "id": "caruso",
+   "buscar": "Enrico Caruso",
+   "max": 3
+  },
+  {
+   "id": "cumparsita",
+   "buscar": "La cumparsita",
+   "max": 3
+  },
+  {
+   "id": "bessie",
+   "buscar": "Bessie Smith",
+   "max": 3
+  },
+  {
+   "id": "armstrong",
+   "buscar": "Louis Armstrong",
+   "max": 3
+  },
+  {
+   "id": "entertainer",
+   "buscar": "The Entertainer Joplin",
+   "max": 3
+  },
+  {
+   "id": "jazz",
+   "buscar": "Original Dixieland Jass Band",
+   "max": 3
+  },
+  {
+   "id": "cielito",
+   "buscar": "Cielito Lindo",
+   "max": 3
+  },
+  {
+   "id": "swanee",
+   "buscar": "Al Jolson",
+   "max": 3
+  },
+  {
+   "id": "solemio",
+   "buscar": "O sole mio",
+   "max": 3
+  },
+  {
+   "id": "rhapsody",
+   "buscar": "Rhapsody in Blue Gershwin 1924",
+   "max": 3
+  },
+  {
+   "id": "piaf",
+   "buscar": "Marion Harris",
+   "max": 3
+  }
+ ]
+}

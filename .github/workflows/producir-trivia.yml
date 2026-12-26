@@ -9,7 +9,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: {group: producir-trivia, cancel-in-progress: false}
+# Un pedido por rama a la vez: así una producción larga no cancela ni frena la de otra rama
+concurrency: {group: "producir-trivia-${{ github.ref }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest

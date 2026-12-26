@@ -1,133 +1,82 @@
 {
- "lote": "quizzario_comparar01c",
+ "lote": "quizzario_comparar01d",
  "imagenes": [
   {
-   "id": "messi0",
-   "titulo": "File:Lionel Messi WC2022.jpg"
+   "id": "suecia",
+   "titulo": "File:Flag of Sweden.svg"
   },
   {
-   "id": "messi1",
-   "titulo": "File:Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg"
+   "id": "filipinas",
+   "titulo": "File:Flag of the Philippines.svg"
   },
   {
-   "id": "shakira0",
-   "titulo": "File:2023-11-16 Gala de los Latin Grammy, 03 (cropped)02.jpg"
+   "id": "francia",
+   "titulo": "File:Flag of France.svg"
   },
   {
-   "id": "shakira1",
-   "titulo": "File:2023-11-16 Gala de los Latin Grammy, 03 (cropped)01.jpg"
+   "id": "rusia",
+   "titulo": "File:Flag of Russia.svg"
   },
   {
-   "id": "shakira2",
-   "titulo": "File:Shakira.JPG"
+   "id": "egipto",
+   "titulo": "File:Flag of Egypt.svg"
   },
   {
-   "id": "mbappe0",
-   "titulo": "File:Kylian Mbappé 2018.jpg"
+   "id": "sudan",
+   "titulo": "File:Flag of Sudan.svg"
   },
   {
-   "id": "mbappe1",
-   "titulo": "File:Kylian Mbappé France.jpg"
+   "id": "venus0",
+   "titulo": "File:Venus-real color.jpg",
+   "buscar": "Venus planet global view"
   },
   {
-   "id": "mbappe2",
-   "titulo": "File:Kylian Mbappe celebrating - March 2018.jpg"
+   "id": "venus1",
+   "titulo": "File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped2).jpg",
+   "buscar": "Venus Mariner 10 processed"
   },
   {
-   "id": "selena0",
-   "titulo": "File:Selena Gomez at the 2024 Toronto International Film Festival 10 (cropped).jpg"
+   "id": "venus2",
+   "titulo": "File:Venus globe.jpg",
+   "buscar": "Venus globe Magellan"
   },
   {
-   "id": "selena1",
-   "titulo": "File:Selena Gomez at the 2024 Toronto International Film Festival 10.jpg"
+   "id": "mercurio0",
+   "titulo": "File:Mercury in true color.jpg",
+   "buscar": "Mercury planet MESSENGER globe"
   },
   {
-   "id": "selena2",
-   "titulo": "File:Selena Gomez at the 2024 Golden Globes 00001.jpg"
+   "id": "mercurio1",
+   "titulo": "File:Mercury in color - Prockter07-edit1.jpg",
+   "buscar": "Mercury MESSENGER color"
   },
   {
-   "id": "mercedes0",
-   "titulo": "File:Mercedes-Benz 300 SLR Uhlenhaut-Coupe IMG 0874.jpg"
+   "id": "roca0",
+   "titulo": "File:Dwayne Johnson Hercules 2014 (cropped).jpg",
+   "buscar": "Dwayne Johnson portrait"
   },
   {
-   "id": "mercedes1",
-   "titulo": "File:1955 Mercedes-Benz 300 SLR Uhlenhaut Coupe , Mercedes Museum , Stuttgart , Germany Ank Kumar , Infosys Limited 03.jpg"
+   "id": "roca1",
+   "titulo": "File:Dwayne Johnson 2014 (cropped).jpg",
+   "buscar": "Dwayne Johnson premiere"
   },
   {
-   "id": "mercedes2",
-   "titulo": "File:1955 Mercedes-Benz 300 SLR Uhlenhaut Coupe , Mercedes Museum , Stuttgart , Germany Ank Kumar , Infosys Limited 01.jpg"
+   "id": "roca2",
+   "titulo": "File:Dwayne \"The Rock\" Johnson Visits the Pentagon (41) (cropped).jpg",
+   "buscar": "Dwayne Johnson Pentagon"
   },
   {
-   "id": "libertad0",
-   "titulo": "File:Statue of Liberty, NY.jpg"
+   "id": "beyonce0",
+   "titulo": "File:Beyoncé - Tottenham Hotspur Stadium - 1st June 2023 (6 of 118) (52945304172) (high cropped).jpg"
   },
   {
-   "id": "libertad1",
-   "titulo": "File:Statue-of-Liberty, New York.jpg"
+   "id": "beyonce1",
+   "titulo": "File:Beyoncé at The Lion King European Premiere 2019.png"
   },
   {
-   "id": "libertad2",
-   "titulo": "File:Statue of Liberty - 01.jpg"
-  },
-  {
-   "id": "eiffel0",
-   "titulo": "File:Tour Eiffel Wikimedia Commons.jpg"
-  },
-  {
-   "id": "eiffel1",
-   "titulo": "File:Tour Eiffel Wikimedia Commons (cropped).jpg"
-  },
-  {
-   "id": "tenoch0",
-   "titulo": "File:Ruinas del Templo Mayor - Centro Histórico de la Ciudad de México.jpg"
-  },
-  {
-   "id": "tenoch1",
-   "titulo": "File:TemploMayorCathedralMexicoCity.JPG"
-  },
-  {
-   "id": "tenoch2",
-   "titulo": "File:Recinto Templo Mayor.JPG"
-  },
-  {
-   "id": "madrid0",
-   "titulo": "File:Exterior Estadio Santiago Bernabéu.jpg"
-  },
-  {
-   "id": "eiffelb0",
-   "buscar": "intitle:\"Eiffel Tower\" Trocadero"
-  },
-  {
-   "id": "guepardob0",
-   "buscar": "cheetah Masai Mara"
-  },
-  {
-   "id": "guepardob1",
-   "buscar": "intitle:cheetah Serengeti"
-  },
-  {
-   "id": "guepardob2",
-   "buscar": "cheetah running"
-  },
-  {
-   "id": "oceanob0",
-   "buscar": "intitle:\"deep sea\""
-  },
-  {
-   "id": "oceanob1",
-   "buscar": "diver underwater blue"
-  },
-  {
-   "id": "oceanob2",
-   "buscar": "intitle:diving ocean"
-  },
-  {
-   "id": "madridb0",
-   "buscar": "Estadio Santiago Bernabéu panorama"
-  },
-  {
-   "id": "madridb1",
-   "buscar": "intitle:\"Santiago Bernabéu\""
+   "id": "beyonce2",
+   "titulo": "File:Beyonce (8514690344).jpg",
+   "buscar": "Beyoncé 2023 Renaissance tour"
   }
  ]
 }

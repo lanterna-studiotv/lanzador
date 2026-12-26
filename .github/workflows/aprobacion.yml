@@ -42,6 +42,7 @@ jobs:
         run: |
           ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json')).get('accion','enviar'))")
           [ "${{ github.event_name }}" = "workflow_dispatch" ] && ACC="${{ inputs.accion }}"
+          git -C ../aprob config user.name claude; git -C ../aprob config user.email noreply@anthropic.com      # el rebase también las pide
           if [ "$ACC" = "escuchar" ]; then
             # escucha botones y mensajes cada 20 s durante 5 h 20 min, guardando el estado apenas cambia
             fin=$(( $(date +%s) + 19200 )); previos=""; ultimo=0

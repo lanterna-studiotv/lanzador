@@ -1,17 +1,22 @@
 {
- "lote": "musica01",
+ "lote": "prueba_flujo",
+ "listar": true,
  "sonidos": [
   {
-   "id": "rigoletto",
-   "titulo": "File:La Donna E Mobile Rigoletto.ogg"
+   "id": "c0",
+   "buscar": "Josh Woodward song"
   },
   {
-   "id": "gardel",
-   "titulo": "File:Gardel-Razzano-El carretero (1922).ogg"
+   "id": "c1",
+   "buscar": "Brad Sucks song"
   },
   {
-   "id": "bessie",
-   "titulo": "File:Bessie Smith - Downhearted Blues (1923).ogg"
+   "id": "c2",
+   "buscar": "indie rock song vocals CC BY"
+  },
+  {
+   "id": "c3",
+   "buscar": "canción vocal banda Creative Commons"
   }
  ]
 }

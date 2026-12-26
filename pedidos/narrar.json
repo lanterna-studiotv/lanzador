@@ -1,189 +1,53 @@
 {
  "partes": [
   {
-   "guion": "trivia/comparar01/voz/intro.txt",
+   "guion": "trivia/peliculas01/voz/q29_p.txt",
    "idioma": "es",
-   "nombre": "cm01_intro",
+   "nombre": "pe01_q29_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/comparar01/voz/q25_p.txt",
+   "guion": "trivia/peliculas01/voz/q29_r.txt",
    "idioma": "es",
-   "nombre": "cm01_q25_p",
+   "nombre": "pe01_q29_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/comparar01/voz/q25_r.txt",
+   "guion": "trivia/peliculas01/voz/q30_p.txt",
    "idioma": "es",
-   "nombre": "cm01_q25_r",
+   "nombre": "pe01_q30_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/comparar01/voz/q26_p.txt",
+   "guion": "trivia/peliculas01/voz/q30_r.txt",
    "idioma": "es",
-   "nombre": "cm01_q26_p",
+   "nombre": "pe01_q30_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/comparar01/voz/q26_r.txt",
+   "guion": "trivia/peliculas01/voz/q31_p.txt",
    "idioma": "es",
-   "nombre": "cm01_q26_r",
+   "nombre": "pe01_q31_p",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   },
   {
-   "guion": "trivia/comparar01/voz/q27_p.txt",
+   "guion": "trivia/peliculas01/voz/q31_r.txt",
    "idioma": "es",
-   "nombre": "cm01_q27_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q27_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q27_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q28_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q28_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q28_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q28_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q29_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q29_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q29_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q29_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q30_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q30_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q30_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q30_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q31_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q31_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q31_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q31_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q32_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q32_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q32_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q32_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q33_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q33_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q33_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q33_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q34_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q34_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q34_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q34_r",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q35_p.txt",
-   "idioma": "es",
-   "nombre": "cm01_q35_p",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/comparar01/voz/q35_r.txt",
-   "idioma": "es",
-   "nombre": "cm01_q35_r",
+   "nombre": "pe01_q31_r",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   }
  ],
- "rama": "voces-quizzario-comparar01"
+ "rama": "voces-quizzario-peliculas01"
 }

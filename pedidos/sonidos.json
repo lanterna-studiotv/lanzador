@@ -1,65 +1,78 @@
 {
  "lote": "musica01",
+ "listar": true,
  "sonidos": [
   {
-   "id": "gardel",
-   "buscar": "Carlos Gardel",
-   "max": 3
+   "id": "b0",
+   "buscar": "Bessie Smith"
   },
   {
-   "id": "caruso",
-   "buscar": "Enrico Caruso",
-   "max": 3
+   "id": "b1",
+   "buscar": "Louis Armstrong Hot Five"
   },
   {
-   "id": "cumparsita",
-   "buscar": "La cumparsita",
-   "max": 3
+   "id": "b2",
+   "buscar": "The Entertainer Scott Joplin"
   },
   {
-   "id": "bessie",
-   "buscar": "Bessie Smith",
-   "max": 3
+   "id": "b3",
+   "buscar": "Original Dixieland Jass Band"
   },
   {
-   "id": "armstrong",
-   "buscar": "Louis Armstrong",
-   "max": 3
+   "id": "b4",
+   "buscar": "Cielito Lindo"
   },
   {
-   "id": "entertainer",
-   "buscar": "The Entertainer Joplin",
-   "max": 3
+   "id": "b5",
+   "buscar": "Al Jolson"
   },
   {
-   "id": "jazz",
-   "buscar": "Original Dixieland Jass Band",
-   "max": 3
+   "id": "b6",
+   "buscar": "O sole mio"
   },
   {
-   "id": "cielito",
-   "buscar": "Cielito Lindo",
-   "max": 3
+   "id": "b7",
+   "buscar": "Rhapsody in Blue"
   },
   {
-   "id": "swanee",
-   "buscar": "Al Jolson",
-   "max": 3
+   "id": "b8",
+   "buscar": "Marion Harris"
   },
   {
-   "id": "solemio",
-   "buscar": "O sole mio",
-   "max": 3
+   "id": "b9",
+   "buscar": "Gardel tango"
   },
   {
-   "id": "rhapsody",
-   "buscar": "Rhapsody in Blue Gershwin 1924",
-   "max": 3
+   "id": "b10",
+   "buscar": "La donna è mobile Caruso"
   },
   {
-   "id": "piaf",
-   "buscar": "Marion Harris",
-   "max": 3
+   "id": "b11",
+   "buscar": "Take Me Out to the Ball Game"
+  },
+  {
+   "id": "b12",
+   "buscar": "Bella ciao"
+  },
+  {
+   "id": "b13",
+   "buscar": "La cucaracha"
+  },
+  {
+   "id": "b14",
+   "buscar": "House of the Rising Sun"
+  },
+  {
+   "id": "b15",
+   "buscar": "Ma Rainey"
+  },
+  {
+   "id": "b16",
+   "buscar": "Auld Lang Syne"
+  },
+  {
+   "id": "b17",
+   "buscar": "canción pop CC-BY vocals"
   }
  ]
 }

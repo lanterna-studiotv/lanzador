@@ -6,7 +6,7 @@ import vigia as v
 
 class Github:
     def __init__(self):
-        self.estado = self.sha = None; self.runs = []; self.acciones = []; self.pedido = {"ep": "trivia/ep02", "slug": "quizzario-ep02"}; self.anotacion = ""
+        self.estado = self.sha = None; self.runs = []; self.acciones = []; self.pedido = {"ep": "trivia/ep02", "slug": "quizzario-ep02"}; self.anotacion = ""; self.paso = "Render"
 
     def api(self, ruta, datos=None, metodo=None, token=None):
         r = ruta.split(v.REPO + "/")[-1]
@@ -17,7 +17,7 @@ class Github:
             return (200, b64(self.estado), {}) if self.estado is not None else (404, {}, {})
         if r.startswith("contents/pedidos"): return 200, b64(self.pedido), {}
         if r.startswith("actions/runs?"): return 200, {"workflow_runs": self.runs}, {}
-        if "/jobs" in r: return 200, {"jobs": [{"id": 1, "conclusion": "cancelled", "steps": [{"name": "Render", "conclusion": "failure"}]}]}, {}
+        if "/jobs" in r: return 200, {"jobs": [{"id": 1, "conclusion": "cancelled", "steps": [{"name": self.paso, "conclusion": "failure"}]}]}, {}
         if "annotations" in r: return 200, [{"message": self.anotacion}], {}
         if datos is not None or metodo: self.acciones.append((r, datos)); return 201 if "rerun" in r or r == "issues" or "comments" in r else (200 if metodo == "PATCH" else 204), {"number": 4}, {}
         return 200, {"object": {"sha": "m"}}, {}
@@ -48,6 +48,11 @@ class Vigia(unittest.TestCase):
         for n in (1, 2, 3):
             for _ in range(3): self.pasar(corrida(intento=n))
         self.assertEqual((len(self.rerun()), len(self.salio)), (2, 3)); self.assertIn("Ya no insisto", self.salio[-1])
+
+    def test_un_control_que_frena_a_proposito_se_avisa_una_vez_y_no_se_reintenta(self):
+        self.g.paso = "¿Ya se mandó a aprobar tal cual?"
+        for _ in range(3): self.pasar(corrida())
+        self.assertEqual((self.rerun(), len(self.salio)), ([], 1))
 
     def test_se_recupera(self):
         self.pasar(corrida()); self.pasar(corrida(intento=2, fin="success")); self.pasar(corrida(intento=2, fin="success"))

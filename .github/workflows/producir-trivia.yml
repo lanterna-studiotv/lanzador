@@ -20,6 +20,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
+      nuevo: ${{ steps.n.outputs.nuevo }}
       partes: ${{ steps.p.outputs.partes }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
@@ -29,7 +30,18 @@ jobs:
       forzar: ${{ steps.p.outputs.forzar }}
     steps:
       - uses: actions/checkout@v4
+      # al actualizar una rama vieja, GitHub ve «cambiado» un pedido que ya se hizo y que solo vino de main: no se repite
+      - name: ¿El pedido es nuevo?
+        id: n
+        run: |
+          nuevo=true
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            git fetch -q --depth 1 origin main
+            if git diff --quiet FETCH_HEAD HEAD -- pedidos/trivia.json; then nuevo=false; echo "Este pedido ya está en main: no hay nada nuevo para hacer."; fi
+          fi
+          echo "nuevo=$nuevo" >> "$GITHUB_OUTPUT"
       - name: Pedido (de canciones.yml o de pedidos/trivia.json)
+        if: steps.n.outputs.nuevo == 'true'
         env:
           EP_IN: ${{ inputs.ep }}
           SLUG_IN: ${{ inputs.slug }}
@@ -40,6 +52,7 @@ jobs:
           fi
           cat pedidos/trivia.json
       - uses: actions/checkout@v4
+        if: steps.n.outputs.nuevo == 'true'
         with:
           repository: tommycass/content-platform
           token: ${{ secrets.PRIVADO_TOKEN }}
@@ -47,6 +60,7 @@ jobs:
           fetch-depth: 0
       # Episodio nuevo (sin ninguna voz narrada): se frena acá si las respuestas o los textos están mal
       - name: Revisar textos y reparto de respuestas
+        if: steps.n.outputs.nuevo == 'true'
         run: |
           EP=$(python3 -c 'import json; print(json.load(open("pedidos/trivia.json"))["ep"])')
           RAMA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["rama_voz"])' "privado/$EP/meta.json")
@@ -55,6 +69,7 @@ jobs:
             python3 privado/trivia/preparar.py "privado/$EP" --revisar
           fi
       - id: p
+        if: steps.n.outputs.nuevo == 'true'
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
           import json, subprocess, pathlib
@@ -72,7 +87,7 @@ jobs:
           PY
   voz:
     needs: plan
-    if: needs.plan.outputs.partes != '[]'
+    if: needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.partes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -109,7 +124,7 @@ jobs:
           exit 1      # si no quedó guardada, que se note acá y no en el render
   render:
     needs: [plan, voz]
-    if: always() && needs.plan.result == 'success' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.nuevo == 'true' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

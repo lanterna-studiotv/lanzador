@@ -37,6 +37,7 @@ ISSUE = "Avisos que Telegram no aceptó"
 ESPERAS = (2, 15)                                 # minutos antes de cada reintento: son dos, y no hay un tercero
 REINTENTOS = {"producir-trivia.yml", "publicar.yml", "comentarios.yml", "estadisticas.yml", "traer-imagenes.yml",
               "traer-sonidos.yml", "diseno-cpu.yml", "narrar-episodio.yml", "transcribir.yml"}
+CONTROLES = {"¿Ya se mandó a aprobar tal cual?", "Revisar textos y reparto de respuestas"}      # frenan a propósito: repetirlos da lo mismo
 ESCUCHA = "aprobacion.yml"
 PROPIO = "vigia.yml"
 DIARIOS = {"estadisticas.yml": 30}                # horas máximas sin una corrida
@@ -281,7 +282,11 @@ def atender(e: Estado, run: dict) -> None:
         pasos = [s["name"] for j in trabajos(run) for s in j.get("steps") or [] if s.get("conclusion") == "failure"]
         donde = f" en el paso «{html.escape(pasos[0])}»" if pasos else ""
         solo = reintentable(run)
-        if solo and n <= len(ESPERAS):
+        if solo and pasos and pasos[0] in CONTROLES:
+            ficha["que"] = "agotada"
+            avisar(e, f"✋ Un control frenó {nombre(run)}{donde}, antes de cambiar nada. Repetirlo daría lo mismo: lo mira Claude en la "
+                      f"próxima revisión diaria.\n{link}")
+        elif solo and n <= len(ESPERAS):
             ficha.update(que="reintentar", id=run["id"], cuando=iso(fecha(run["updated_at"]) + dt.timedelta(minutes=ESPERAS[n - 1])))
             avisar(e, f"⚠️ Falló {nombre(run)}{donde}. Lo reintento solo (intento {n + 1} de {len(ESPERAS) + 1}).\n{link}")
         elif solo:

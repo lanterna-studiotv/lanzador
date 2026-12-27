@@ -1,45 +1,98 @@
 {
  "lote": "videos_piedra01",
- "buscar": [
-  "Jacobite steam train",
-  "Glenfinnan viaduct",
-  "steam locomotive",
-  "Harry Potter studio",
-  "Hogwarts",
-  "lightning storm",
-  "thunderstorm night",
-  "rain night street",
-  "storm waves lighthouse",
-  "rough sea waves",
-  "fire flames",
-  "fireplace",
-  "candle flame",
-  "fog forest",
-  "forest night",
-  "owl",
-  "snowy owl",
-  "castle drone aerial",
-  "Scotland Highlands",
-  "London night",
-  "London Underground train",
-  "tabby cat",
-  "snake",
-  "full moon clouds",
-  "milky way timelapse",
-  "snow falling night",
-  "library books",
-  "old book",
-  "clock ticking",
-  "chess game",
-  "smoke",
-  "chemistry experiment",
-  "wolf",
-  "plant growing timelapse",
-  "stormy clouds timelapse",
-  "house at night",
-  "baby sleeping",
-  "stairs dark",
-  "letters mail sorting",
-  "wooden door"
+ "categoria": "Category:Hogwarts Legacy",
+ "hojas": [
+  {
+   "id": "jacobite",
+   "titulo": "File:Aerial views of the Jacobite Steam Train crossing the Glenfinnan Viaduct, Glenfinnan, Lochaber Highland, United Kingdom.webm"
+  },
+  {
+   "id": "jacobite2",
+   "titulo": "File:Harry Potter's Hogwarts Express (The Jacobite Steam Train) on the Glenfinnan Viaduct (Bridge).webm"
+  },
+  {
+   "id": "pelea",
+   "titulo": "File:Fighting wizards in Hogwarts Legacy.webm"
+  },
+  {
+   "id": "gryff",
+   "titulo": "File:Hogwarts Legacy - Tour the Gryffindor Common Room (4K).webm"
+  },
+  {
+   "id": "huff",
+   "titulo": "File:Hogwarts Legacy - Tour the Hufflepuff Common Room (4K).webm"
+  },
+  {
+   "id": "raven",
+   "titulo": "File:Hogwarts Legacy - Tour the Ravenclaw Common Room (4K).webm"
+  },
+  {
+   "id": "slyth",
+   "titulo": "File:Hogwarts Legacy - Tour the Slytherin Common Room (4K).webm"
+  },
+  {
+   "id": "juego",
+   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm"
+  },
+  {
+   "id": "trailer",
+   "titulo": "File:Hogwarts Legacy – Official 4K Reveal Trailer.webm"
+  },
+  {
+   "id": "castillo",
+   "titulo": "File:Castle ruin Campell-Campi, aerial video.webm"
+  },
+  {
+   "id": "buho",
+   "titulo": "File:Little Owl,South Hebron.webm"
+  },
+  {
+   "id": "inmersion",
+   "titulo": "File:Hogwarts Legacy - PS5 Next Gen Immersion Trailer.webm"
+  }
+ ],
+ "traer": [
+  {
+   "id": "fuego",
+   "titulo": "File:Fantastic-fireplace-fire-chimney-hearth- background - texture - motion graphics - free video library.webm",
+   "desde": 3,
+   "dura": 8
+  },
+  {
+   "id": "hogar",
+   "titulo": "File:Fireplace 1 2021-02-14.webm",
+   "desde": 2,
+   "dura": 9
+  },
+  {
+   "id": "niebla",
+   "titulo": "File:Foggy day of hyrcanian forest of iran.webm",
+   "desde": 10,
+   "dura": 9
+  },
+  {
+   "id": "luna",
+   "titulo": "File:Clouds over full moon at night (Free HD stock video).webm",
+   "desde": 2,
+   "dura": 9
+  },
+  {
+   "id": "tormenta",
+   "titulo": "File:Lightning storm over Colorado, USA.ogg",
+   "desde": 4,
+   "dura": 10
+  },
+  {
+   "id": "rayos",
+   "titulo": "File:Lightning Storm in Rolla.webm",
+   "desde": 4,
+   "dura": 12
+  },
+  {
+   "id": "mar",
+   "titulo": "File:Fishing Boat-1013831, Dingle Peninsula, Co. Kerry, Ireland.webm",
+   "desde": 2,
+   "dura": 10
+  }
  ]
 }

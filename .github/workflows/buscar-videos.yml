@@ -52,12 +52,23 @@ jobs:
                   cat.append(v)
               print(round(time.time() - inicio), q, len(hay), "candidatos,", n, "sirven", flush=True); time.sleep(1)
           if P.get("buscar"): json.dump(cat, open(f"{out}/catalogo.json", "w"), ensure_ascii=False, indent=1)
-          for it in P.get("traer", []):
+          bajados = {}
+          if P.get("categoria"):       # qué más hay en una categoría
+              r = api(action="query", list="categorymembers", cmtitle=P["categoria"], cmlimit=200)
+              json.dump([x["title"] for x in r.get("query", {}).get("categorymembers", [])], open(f"{out}/categoria.json", "w"), ensure_ascii=False, indent=1)
+          for it in P.get("hojas", []) + P.get("traer", []):
               try:
+                  time.sleep(3)
                   v = next(ficha([it["titulo"]])); assert LIBRES.search(v["licencia"]), v["licencia"]
                   op = [d for d in v["der"] if d.get("width") and 1200 <= d["width"] <= 1920] or [{"src": v["url"], "width": v["ancho"]}]
-                  src = max(op, key=lambda d: d["width"])["src"]; data = bajar(src, 600); open("t.bin", "wb").write(data)
-                  subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(it.get("desde", 0)), "-t", str(it.get("dura", 8)), "-i", "t.bin", "-an", "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+                  src = max(op, key=lambda d: d["width"])["src"]
+                  if src not in bajados: bajados[src] = f"t{len(bajados)}.bin"; open(bajados[src], "wb").write(bajar(src, 600))
+                  arch = bajados[src]
+                  if it in P.get("hojas", []):     # hoja de contacto de 48 cuadros con su segundo, y la página con la revisión de licencia
+                      cada = v["dura"] / 48; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", arch, "-vf", f"fps=1/{cada:.4f},scale=320:180:force_original_aspect_ratio=decrease,pad=320:180,tile=8x6", "-frames:v", "1", f"{out}/{it['id']}_hoja.jpg"], check=True)
+                      w = api(action="query", titles=it["titulo"], prop="revisions", rvprop="content", rvslots="main")
+                      open(f"{out}/{it['id']}_pagina.txt", "w").write(json.dumps(w, ensure_ascii=False)); print("hoja", it["id"], flush=True); continue
+                  subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(it.get("desde", 0)), "-t", str(it.get("dura", 8)), "-i", arch, "-an", "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
                                   "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", f"{out}/{it['id']}.mp4"], check=True)
                   json.dump({k: v[k] for k in ("titulo", "licencia", "autor", "pagina")}, open(f"{out}/{it['id']}.json", "w"), ensure_ascii=False, indent=1); print("ok", it["id"], v["ancho"])
               except Exception as e: print("FALLA", it["id"], repr(e))

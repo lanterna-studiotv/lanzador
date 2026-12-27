@@ -7,35 +7,15 @@
   },
   {
    "id": "gloucester2",
-   "buscar": "Gloucester Cathedral cloister fan vault"
+   "buscar": "Gloucester Cathedral cloister"
   },
   {
    "id": "gloucester3",
-   "buscar": "Gloucester Cathedral"
-  },
-  {
-   "id": "alnwick",
-   "buscar": "Alnwick Castle"
-  },
-  {
-   "id": "alnwick2",
-   "buscar": "Alnwick Castle Northumberland"
+   "buscar": "Gloucester Cathedral interior"
   },
   {
    "id": "claustro",
    "buscar": "Durham Cathedral cloister"
-  },
-  {
-   "id": "claustro2",
-   "buscar": "Durham Cathedral"
-  },
-  {
-   "id": "torre2",
-   "buscar": "Edinburgh Castle night"
-  },
-  {
-   "id": "torre3",
-   "buscar": "medieval tower night"
   },
   {
    "id": "bosque",
@@ -43,59 +23,19 @@
   },
   {
    "id": "bosque2",
-   "buscar": "misty forest night"
+   "buscar": "forest mist"
   },
   {
-   "id": "bosque3",
-   "buscar": "Forest of Dean"
+   "id": "bosque4",
+   "buscar": "dark woods"
   },
   {
-   "id": "casa1",
-   "buscar": "51 rue de Montmorency"
+   "id": "fiesta",
+   "buscar": "Great Hall Hogwarts studio"
   },
   {
-   "id": "casa2",
-   "buscar": "Maison Nicolas Flamel Paris"
-  },
-  {
-   "id": "casa3",
-   "buscar": "Auberge Nicolas Flamel"
-  },
-  {
-   "id": "snitch",
-   "buscar": "snitch Harry Potter"
-  },
-  {
-   "id": "libros",
-   "buscar": "Harry Potter novels"
-  },
-  {
-   "id": "libros2",
-   "buscar": "Harry Potter and the Philosopher's Stone book"
-  },
-  {
-   "id": "ajedrez",
-   "buscar": "chess king pieces"
-  },
-  {
-   "id": "dragon",
-   "buscar": "Universal Orlando Gringotts dragon"
-  },
-  {
-   "id": "dragon2",
-   "buscar": "dragon statue"
-  },
-  {
-   "id": "quid",
-   "buscar": "Quidditch Harry Potter studio"
-  },
-  {
-   "id": "capa",
-   "buscar": "invisibility cloak Harry Potter"
-  },
-  {
-   "id": "hogsmeade",
-   "buscar": "Hogwarts castle Universal night"
+   "id": "quirrell",
+   "buscar": "purple turban"
   }
  ]
 }

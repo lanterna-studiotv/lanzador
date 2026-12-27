@@ -3,163 +3,139 @@
  "imagenes": [
   {
    "id": "castillo6",
-   "buscar": "Hogwarts Castle"
+   "buscar": "Hogwarts castle filetype:bitmap filew:>1200"
   },
   {
    "id": "castillo7",
-   "buscar": "Hogwarts Castle Orlando"
-  },
-  {
-   "id": "castillo8",
-   "buscar": "Hogwarts Osaka"
+   "buscar": "Hogwarts castle night filetype:bitmap filew:>1200"
   },
   {
    "id": "castillo9",
-   "buscar": "Hogwarts studio tour"
+   "buscar": "Hogwarts model studio tour filetype:bitmap filew:>1200"
   },
   {
    "id": "tren4",
-   "buscar": "Hogwarts Express"
+   "buscar": "Hogwarts Express locomotive filetype:bitmap filew:>1200"
   },
   {
    "id": "anden2",
-   "buscar": "Platform 9¾"
+   "buscar": "King's Cross Platform 9 3/4 filetype:bitmap filew:>1200"
   },
   {
    "id": "callejon3",
-   "buscar": "Diagon Alley studio tour"
-  },
-  {
-   "id": "callejon4",
-   "buscar": "Diagon Alley Orlando"
+   "buscar": "Diagon Alley studio tour filetype:bitmap filew:>1200"
   },
   {
    "id": "dragon",
-   "buscar": "Gringotts dragon"
-  },
-  {
-   "id": "radcliffe3",
-   "buscar": "Daniel Radcliffe"
-  },
-  {
-   "id": "radcliffe4",
-   "buscar": "Daniel Radcliffe Comic-Con"
+   "buscar": "Gringotts dragon filetype:bitmap filew:>1200"
   },
   {
    "id": "watson2",
-   "buscar": "Emma Watson"
+   "buscar": "Emma Watson filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "watson3",
+   "buscar": "Emma Watson 2012 filetype:bitmap filew:>1200"
   },
   {
    "id": "grint2",
-   "buscar": "Rupert Grint"
+   "buscar": "Rupert Grint filetype:bitmap filew:>1200"
   },
   {
-   "id": "potter",
-   "buscar": "Harry Potter studio tour"
+   "id": "radcliffe4",
+   "buscar": "Daniel Radcliffe 2012 filetype:bitmap filew:>1200"
   },
   {
    "id": "potter2",
-   "buscar": "Harry Potter exhibition costumes"
-  },
-  {
-   "id": "potter3",
-   "buscar": "Harry Potter cosplay"
-  },
-  {
-   "id": "varita3",
-   "buscar": "Harry Potter wands"
+   "buscar": "Harry Potter exhibition costume filetype:bitmap filew:>1200"
   },
   {
    "id": "quidditch3",
-   "buscar": "Quidditch"
+   "buscar": "quidditch tournament filetype:bitmap filew:>1200"
   },
   {
    "id": "snitch2",
-   "buscar": "Quidditch snitch"
+   "buscar": "golden snitch filetype:bitmap filew:>1200"
   },
   {
    "id": "escoba",
-   "buscar": "Nimbus 2000"
+   "buscar": "Nimbus 2000 broom filetype:bitmap filew:>1200"
   },
   {
    "id": "cuaron2",
-   "buscar": "Alfonso Cuaron"
-  },
-  {
-   "id": "zimmer2",
-   "buscar": "Hans Zimmer"
+   "buscar": "Alfonso Cuarón filetype:bitmap filew:>1200"
   },
   {
    "id": "buho2",
-   "buscar": "Bubo scandiacus"
+   "buscar": "Bubo scandiacus filetype:bitmap filew:>1200"
   },
   {
    "id": "rata2",
-   "buscar": "Rattus norvegicus pet"
-  },
-  {
-   "id": "henderson2",
-   "buscar": "Shirley Henderson actress"
+   "buscar": "pet rat filetype:bitmap filew:>1200"
   },
   {
    "id": "rowling2",
-   "buscar": "J. K. Rowling"
+   "buscar": "J. K. Rowling filetype:bitmap filew:>1200"
   },
   {
    "id": "libros2",
-   "buscar": "Harry Potter book"
-  },
-  {
-   "id": "libros3",
-   "buscar": "Harry Potter novels shelf"
+   "buscar": "Harry Potter books filetype:bitmap filew:>1200"
   },
   {
    "id": "hipogrifo",
-   "buscar": "Buckbeak"
+   "buscar": "Buckbeak filetype:bitmap filew:>1200"
   },
   {
    "id": "voldemort2",
-   "buscar": "Voldemort"
-  },
-  {
-   "id": "sauco",
-   "buscar": "Elder Wand"
-  },
-  {
-   "id": "dementor2",
-   "buscar": "Dementor"
+   "buscar": "Voldemort filetype:bitmap filew:>1200"
   },
   {
    "id": "avion",
-   "buscar": "airplane window wing clouds"
+   "buscar": "airplane window wing filetype:bitmap filew:>1200"
   },
   {
    "id": "espejo2",
-   "buscar": "antique mirror ornate frame"
+   "buscar": "antique mirror frame filetype:bitmap filew:>1200"
   },
   {
    "id": "reloj",
-   "buscar": "hourglass sand"
+   "buscar": "hourglass filetype:bitmap filew:>1200"
   },
   {
    "id": "diario2",
-   "buscar": "old leather diary"
+   "buscar": "old diary book filetype:bitmap filew:>1200"
   },
   {
    "id": "fenix",
-   "buscar": "Fawkes phoenix Harry Potter"
+   "buscar": "Fawkes Harry Potter filetype:bitmap filew:>1200"
   },
   {
    "id": "maquillaje",
-   "buscar": "makeup artist brush film set"
-  },
-  {
-   "id": "pelicula",
-   "buscar": "35mm film reel projector"
+   "buscar": "makeup artist film filetype:bitmap filew:>1200"
   },
   {
    "id": "sobre",
-   "buscar": "wax seal letter envelope"
+   "buscar": "wax seal envelope filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "comedor2",
+   "buscar": "Great Hall Harry Potter studio filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "bano",
+   "buscar": "Harry Potter studio tour bathroom filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "giratiempo2",
+   "buscar": "Time-Turner filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "espada",
+   "buscar": "sword of Gryffindor filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "robert",
+   "buscar": "Warner Bros Studio Tour London Harry Potter filetype:bitmap filew:>1200"
   }
  ]
 }

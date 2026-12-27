@@ -188,9 +188,19 @@
    "visto": "2026-12-27T15:54:43Z",
    "flujo": "buscar-videos.yml",
    "que": "cancelada"
+  },
+  "52131340311.3": {
+   "visto": "2026-12-27T15:56:13Z",
+   "flujo": "traer-sonidos.yml",
+   "que": "agotada"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "❌ «Traer grabaciones libres» falló 3 veces en el paso «Bajar de Wikimedia Commons». Ya no insisto: lo mira Claude en la próxima revisión diaria.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52131340311",
+   "fecha": "2026-12-27T15:56:14Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

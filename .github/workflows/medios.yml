@@ -72,7 +72,7 @@ jobs:
           if git ls-remote --exit-code --heads origin "$rama" > /dev/null; then
             git fetch -q --depth 1 origin "$rama" && git checkout -q -B "$rama" FETCH_HEAD
           else
-            git checkout -q --orphan "$rama" && git rm -rq --cached . && rm -rf docs
+            git checkout -q --orphan "$rama" && git rm -rq --cached --sparse . && rm -rf docs
           fi
           mkdir -p "$PEDIDO" && cp -r ../canciones/videos ../canciones/audios "$PEDIDO"/ 2>/dev/null || true
           cp ../indice.json "$PEDIDO"/indice.json

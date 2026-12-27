@@ -70,7 +70,7 @@ jobs:
         env:
           PRIVADO_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
         run: |
-          pip install -q opencv-python-headless numpy
+          pip install -q "opencv-python-headless<4.13" numpy
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${PRIVADO_TOKEN}@github.com/tommycass/content-platform" principal
           git -C principal sparse-checkout set trivia/peliculas_fotos recursos/modelos && git -C principal checkout -q
           git -C principal show HEAD:trivia/fotos_peliculas.py > principal/trivia/fotos_peliculas.py

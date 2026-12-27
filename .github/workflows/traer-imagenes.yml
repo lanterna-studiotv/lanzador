@@ -27,8 +27,11 @@ jobs:
           for it in P["imagenes"]:
               cands = [it["titulo"]] if it.get("titulo") else []
               if it.get("buscar"):
-                  r = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": 40, "srsearch": it["buscar"]})
-                  cands += [x["title"] for x in r.get("query", {}).get("search", [])]
+                  # con filtros de tamaño Commons a veces contesta vacío: se prueba otra vez sin ellos
+                  for q in dict.fromkeys((it["buscar"], re.sub(r" file(type|w):\S+", "", it["buscar"]))):
+                      r = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": 40, "srsearch": q})
+                      hay = [x["title"] for x in r.get("query", {}).get("search", [])]; cands += hay
+                      if hay: break
               listo, descartes = False, []
               for t in cands:
                   r = api({"action": "query", "titles": t, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",

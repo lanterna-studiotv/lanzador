@@ -60,7 +60,7 @@ jobs:
               try:
                   time.sleep(3)
                   v = next(ficha([it["titulo"]])); assert LIBRES.search(v["licencia"]), v["licencia"]
-                  op = [d for d in v["der"] if d.get("width") and 1200 <= d["width"] <= 1920] or [{"src": v["url"], "width": v["ancho"]}]
+                  op = [d for d in v["der"] if d.get("width") and 1200 <= d["width"] <= 1920 and d["src"].split("?")[0].endswith((".webm", ".ogv", ".mp4"))] or [{"src": v["url"], "width": v["ancho"]}]
                   src = max(op, key=lambda d: d["width"])["src"]
                   if src not in bajados: bajados[src] = f"t{len(bajados)}.bin"; open(bajados[src], "wb").write(bajar(src, 600))
                   arch = bajados[src]

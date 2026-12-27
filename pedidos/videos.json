@@ -1,47 +1,17 @@
 {
- "lote": "videos_piedra01b",
+ "lote": "videos_piedra01c",
  "traer": [
   {
-   "id": "trailer_a",
-   "titulo": "File:Hogwarts Legacy – Official 4K Reveal Trailer.webm",
-   "desde": 9,
-   "dura": 66
+   "id": "jacobite",
+   "titulo": "File:Aerial views of the Jacobite Steam Train crossing the Glenfinnan Viaduct, Glenfinnan, Lochaber Highland, United Kingdom.webm",
+   "desde": 15,
+   "dura": 45
   },
   {
-   "id": "trailer_b",
-   "titulo": "File:Hogwarts Legacy – Official 4K Reveal Trailer.webm",
-   "desde": 75,
-   "dura": 70
-  },
-  {
-   "id": "escoba",
-   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm",
-   "desde": 250,
-   "dura": 16
-  },
-  {
-   "id": "vuelo",
-   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm",
-   "desde": 578,
-   "dura": 18
-  },
-  {
-   "id": "noche",
-   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm",
-   "desde": 835,
-   "dura": 12
-  },
-  {
-   "id": "costa",
-   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm",
-   "desde": 342,
-   "dura": 14
-  },
-  {
-   "id": "pocion",
-   "titulo": "File:Hogwarts Legacy State of Play - Official Gameplay Reveal 4K.webm",
-   "desde": 525,
-   "dura": 14
+   "id": "niebla",
+   "titulo": "File:Foggy day of hyrcanian forest of iran.webm",
+   "desde": 10,
+   "dura": 10
   }
  ]
 }

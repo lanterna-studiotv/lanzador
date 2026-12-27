@@ -1,0 +1,90 @@
+name: Medios para videos narrados
+# Lo lanza la escucha de Telegram (estudio/canciones.py) cuando la PC del dueño terminó de bajar un pedido de «medios»: tomas de
+# video y temas de música para un video narrado (formato «cine»). Copia esos archivos del repo privado de canciones a la rama
+# privada medios-<medio> de content-platform, con un indice.json. Nada pasa por este repo público.
+on:
+  workflow_dispatch:
+    inputs:
+      pedido: {description: "Pedido de medios (número)", required: true}
+permissions:
+  contents: read
+concurrency: {group: "medios-${{ inputs.pedido }}", cancel-in-progress: false}
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PEDIDO: ${{ inputs.pedido }}
+      CANCIONES_TOKEN: ${{ secrets.CANCIONES_TOKEN }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: aprobaciones
+          path: aprob
+          sparse-checkout: publicacion/canciones
+      - uses: actions/checkout@v4                 # código, solo para avisar por Telegram
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: codigo
+          sparse-checkout: estudio
+      - uses: actions/checkout@v4                 # donde se arma la rama de medios
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+          sparse-checkout: docs
+      - name: Qué copiar
+        run: |
+          [[ "$PEDIDO" =~ ^[0-9]{6,16}$ ]] || { echo "pedido inválido"; exit 1; }
+          python3 - <<'PY'
+          import json, os, pathlib
+          c = pathlib.Path("aprob/publicacion/canciones"); p = json.loads((c / f"pedido_{os.environ['PEDIDO']}.json").read_text())
+          medio = p["medio"]; assert medio.replace("-", "").replace("_", "").isalnum()
+          indice, rutas = [], []
+          for mid in p["canciones"]:
+              d = json.loads((c / f"{mid}.json").read_text())
+              if d.get("estado") != "lista": continue
+              nombre = d.get("nombre") or str(mid)
+              if d.get("tipo") == "video":
+                  rutas += [f"videos/{mid}.mp4.{k:03d}" for k in range(d.get("partes", 1))]
+              else:
+                  rutas.append(f"audios/{d['archivo']}")
+              indice.append({"id": mid, "nombre": nombre, "tipo": d.get("tipo", "audio"), "buscar": d["buscar"], "video": d.get("video", ""),
+                             "partes": d.get("partes")})
+          pathlib.Path("rutas.txt").write_text("\n".join(rutas))
+          pathlib.Path("indice.json").write_text(json.dumps({"medio": medio, "pedido": os.environ["PEDIDO"], "medios": indice}, ensure_ascii=False, indent=1))
+          open(os.environ["GITHUB_ENV"], "a").write(f"MEDIO={medio}\n")
+          PY
+          cat rutas.txt
+      - name: Traer del repo de canciones
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout "https://x-access-token:${CANCIONES_TOKEN}@github.com/tommycass/quizzario-canciones" canciones
+          git -C canciones sparse-checkout set --no-cone $(cat rutas.txt) && git -C canciones checkout -q
+      - name: Subir a la rama privada medios-${{ env.MEDIO }}
+        run: |
+          cd privado && git config user.name claude && git config user.email noreply@anthropic.com
+          rama="medios-$MEDIO"
+          if git ls-remote --exit-code --heads origin "$rama" > /dev/null; then
+            git fetch -q --depth 1 origin "$rama" && git checkout -q -B "$rama" FETCH_HEAD
+          else
+            git checkout -q --orphan "$rama" && git rm -rq --cached . && rm -rf docs
+          fi
+          mkdir -p "$PEDIDO" && cp -r ../canciones/videos ../canciones/audios "$PEDIDO"/ 2>/dev/null || true
+          cp ../indice.json "$PEDIDO"/indice.json
+          git add "$PEDIDO" && git commit -qm "Medios de $MEDIO (pedido $PEDIDO)" && git push -q origin "HEAD:$rama"
+      - name: Avisar
+        if: always()
+        working-directory: codigo
+        run: |
+          python3 -m pip install -q requests
+          python3 - <<PY
+          from estudio import telegram as tg
+          ok = "${{ job.status }}" == "success"
+          tg.enviar(("🎞️ Medios de «${MEDIO:-?}» listos en la rama privada medios-${MEDIO:-?}." if ok else
+                     "⚠️ No pude copiar los medios del pedido $PEDIDO: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"))
+          PY

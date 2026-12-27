@@ -227,12 +227,21 @@
    "visto": "2026-12-27T18:40:26Z",
    "flujo": "medios.yml",
    "que": "avisada"
+  },
+  "52153797721.1": {
+   "visto": "2026-12-27T18:40:27Z",
+   "flujo": "medios.yml",
+   "que": "avisada"
   }
  },
  "avisos": [
   {
    "texto": "⚠️ Falló «Medios para videos narrados» en el paso «Subir a la rama privada medios-piedra01». Este no lo reintento solo. Para relanzarlo, abrí la corrida y tocá «Re-run failed jobs».\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52153704068",
    "fecha": "2026-12-27T18:40:26Z"
+  },
+  {
+   "texto": "⚠️ Falló «Medios para videos narrados» en el paso «Subir a la rama privada medios-piedra01». Este no lo reintento solo. Para relanzarlo, abrí la corrida y tocá «Re-run failed jobs».\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52153797721",
+   "fecha": "2026-12-27T18:40:28Z"
   }
  ],
  "marcas": {

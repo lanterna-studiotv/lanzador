@@ -195,12 +195,7 @@
    "que": "agotada"
   }
  },
- "avisos": [
-  {
-   "texto": "❌ «Traer grabaciones libres» falló 3 veces en el paso «Bajar de Wikimedia Commons». Ya no insisto: lo mira Claude en la próxima revisión diaria.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52131340311",
-   "fecha": "2026-12-27T15:56:14Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

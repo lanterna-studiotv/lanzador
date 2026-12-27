@@ -1,333 +1,101 @@
 {
- "lote": "quizzario_hpstudio",
+ "lote": "quizzario_piedra02",
  "imagenes": [
   {
-   "id": "a01",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 01.jpg"
+   "id": "gloucester",
+   "buscar": "Gloucester Cathedral cloisters"
   },
   {
-   "id": "b01",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 01.jpg"
+   "id": "gloucester2",
+   "buscar": "Gloucester Cathedral cloister fan vault"
   },
   {
-   "id": "a02",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 02.jpg"
+   "id": "gloucester3",
+   "buscar": "Gloucester Cathedral"
   },
   {
-   "id": "b02",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 02.jpg"
+   "id": "alnwick",
+   "buscar": "Alnwick Castle"
   },
   {
-   "id": "a03",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 03.jpg"
+   "id": "alnwick2",
+   "buscar": "Alnwick Castle Northumberland"
   },
   {
-   "id": "b03",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 03.jpg"
+   "id": "claustro",
+   "buscar": "Durham Cathedral cloister"
   },
   {
-   "id": "a04",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 04.jpg"
+   "id": "claustro2",
+   "buscar": "Durham Cathedral"
   },
   {
-   "id": "b04",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 04.jpg"
+   "id": "torre2",
+   "buscar": "Edinburgh Castle night"
   },
   {
-   "id": "a05",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 05.jpg"
+   "id": "torre3",
+   "buscar": "medieval tower night"
   },
   {
-   "id": "b05",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 05.jpg"
+   "id": "bosque",
+   "buscar": "foggy forest"
   },
   {
-   "id": "a06",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 06.jpg"
+   "id": "bosque2",
+   "buscar": "misty forest night"
   },
   {
-   "id": "b06",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 06.jpg"
+   "id": "bosque3",
+   "buscar": "Forest of Dean"
   },
   {
-   "id": "a07",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 07.jpg"
+   "id": "casa1",
+   "buscar": "51 rue de Montmorency"
   },
   {
-   "id": "b07",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 07.jpg"
+   "id": "casa2",
+   "buscar": "Maison Nicolas Flamel Paris"
   },
   {
-   "id": "a08",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 08.jpg"
+   "id": "casa3",
+   "buscar": "Auberge Nicolas Flamel"
   },
   {
-   "id": "b08",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 08.jpg"
+   "id": "snitch",
+   "buscar": "snitch Harry Potter"
   },
   {
-   "id": "a09",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 09.jpg"
+   "id": "libros",
+   "buscar": "Harry Potter novels"
   },
   {
-   "id": "b09",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 09.jpg"
+   "id": "libros2",
+   "buscar": "Harry Potter and the Philosopher's Stone book"
   },
   {
-   "id": "a10",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 10.jpg"
+   "id": "ajedrez",
+   "buscar": "chess king pieces"
   },
   {
-   "id": "b10",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 10.jpg"
+   "id": "dragon",
+   "buscar": "Universal Orlando Gringotts dragon"
   },
   {
-   "id": "a11",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 11.jpg"
+   "id": "dragon2",
+   "buscar": "dragon statue"
   },
   {
-   "id": "b11",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 11.jpg"
+   "id": "quid",
+   "buscar": "Quidditch Harry Potter studio"
   },
   {
-   "id": "a12",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 12.jpg"
+   "id": "capa",
+   "buscar": "invisibility cloak Harry Potter"
   },
   {
-   "id": "b12",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 12.jpg"
-  },
-  {
-   "id": "a13",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 13.jpg"
-  },
-  {
-   "id": "b13",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 13.jpg"
-  },
-  {
-   "id": "a14",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 14.jpg"
-  },
-  {
-   "id": "b14",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 14.jpg"
-  },
-  {
-   "id": "a15",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 15.jpg"
-  },
-  {
-   "id": "b15",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 15.jpg"
-  },
-  {
-   "id": "a16",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 16.jpg"
-  },
-  {
-   "id": "b16",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 16.jpg"
-  },
-  {
-   "id": "a17",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 17.jpg"
-  },
-  {
-   "id": "b17",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 17.jpg"
-  },
-  {
-   "id": "a18",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 18.jpg"
-  },
-  {
-   "id": "b18",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 18.jpg"
-  },
-  {
-   "id": "a19",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 19.jpg"
-  },
-  {
-   "id": "b19",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 19.jpg"
-  },
-  {
-   "id": "a20",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 20.jpg"
-  },
-  {
-   "id": "b20",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 20.jpg"
-  },
-  {
-   "id": "a21",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 21.jpg"
-  },
-  {
-   "id": "b21",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 21.jpg"
-  },
-  {
-   "id": "a22",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 22.jpg"
-  },
-  {
-   "id": "b22",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 22.jpg"
-  },
-  {
-   "id": "a23",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 23.jpg"
-  },
-  {
-   "id": "b23",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 23.jpg"
-  },
-  {
-   "id": "a24",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 24.jpg"
-  },
-  {
-   "id": "b24",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 24.jpg"
-  },
-  {
-   "id": "a25",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 25.jpg"
-  },
-  {
-   "id": "b25",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 25.jpg"
-  },
-  {
-   "id": "a26",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 26.jpg"
-  },
-  {
-   "id": "b26",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 26.jpg"
-  },
-  {
-   "id": "a27",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 27.jpg"
-  },
-  {
-   "id": "b27",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 27.jpg"
-  },
-  {
-   "id": "a28",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 28.jpg"
-  },
-  {
-   "id": "b28",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 28.jpg"
-  },
-  {
-   "id": "a29",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 29.jpg"
-  },
-  {
-   "id": "b29",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 29.jpg"
-  },
-  {
-   "id": "a30",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 30.jpg"
-  },
-  {
-   "id": "b30",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 30.jpg"
-  },
-  {
-   "id": "a31",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 31.jpg"
-  },
-  {
-   "id": "b31",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 31.jpg"
-  },
-  {
-   "id": "a32",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 32.jpg"
-  },
-  {
-   "id": "b32",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 32.jpg"
-  },
-  {
-   "id": "a33",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 33.jpg"
-  },
-  {
-   "id": "b33",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 33.jpg"
-  },
-  {
-   "id": "a34",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 34.jpg"
-  },
-  {
-   "id": "b34",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 34.jpg"
-  },
-  {
-   "id": "a35",
-   "titulo": "File:The making of Harry Potter, Warner Bros Studio, London 35.jpg"
-  },
-  {
-   "id": "b35",
-   "titulo": "File:Making of Harry Potter, Warner Bros London Studio (Ank Kumar, Infosys) 35.jpg"
-  },
-  {
-   "id": "e1",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 01.jpg"
-  },
-  {
-   "id": "e2",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 02.jpg"
-  },
-  {
-   "id": "e3",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 03.jpg"
-  },
-  {
-   "id": "e4",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 04.jpg"
-  },
-  {
-   "id": "e5",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 05.jpg"
-  },
-  {
-   "id": "e6",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 06.jpg"
-  },
-  {
-   "id": "e7",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 07.jpg"
-  },
-  {
-   "id": "e8",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 08.jpg"
-  },
-  {
-   "id": "e9",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 09.jpg"
-  },
-  {
-   "id": "e10",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 10.jpg"
-  },
-  {
-   "id": "e11",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 11.jpg"
-  },
-  {
-   "id": "e12",
-   "titulo": "File:Privet Drive, Warner bros Studios, London, The making of Harry Potter 12.jpg"
+   "id": "hogsmeade",
+   "buscar": "Hogwarts castle Universal night"
   }
  ]
 }

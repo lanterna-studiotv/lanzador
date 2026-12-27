@@ -16,7 +16,7 @@ concurrency: {group: "canciones-${{ inputs.lote }}", cancel-in-progress: false}
 jobs:
   armar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -39,7 +39,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q numpy pillow mido requests
+          python -m pip install -q numpy pillow mido requests faster-whisper   # Whisper: que no se cante la respuesta
       - name: Traer los audios que bajó la PC (repo de canciones; solo los de este lote)
         env:
           CANCIONES_TOKEN: ${{ secrets.CANCIONES_TOKEN }}

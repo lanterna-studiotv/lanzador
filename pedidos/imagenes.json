@@ -1,155 +1,155 @@
 {
- "lote": "quizzario_banderas02",
+ "lote": "quizzario_logos_portada",
  "imagenes": [
   {
-   "id": "q01",
-   "titulo": "File:Flag of the United States.svg",
-   "buscar": "intitle:\"Flag of the United States\" svg"
+   "id": "starbucks",
+   "titulo": "File:Starbucks Corporation Logo 2011.svg",
+   "buscar": "Starbucks logo svg"
   },
   {
-   "id": "q02",
-   "titulo": "File:Flag of Mexico.svg",
-   "buscar": "intitle:\"Flag of Mexico\" svg"
+   "id": "tiktok",
+   "titulo": "File:TikTok logo.svg",
+   "buscar": "TikTok logo svg"
   },
   {
-   "id": "q03",
-   "titulo": "File:Flag of France.svg",
-   "buscar": "intitle:\"Flag of France\" svg"
+   "id": "discord",
+   "titulo": "File:Discord logo.svg",
+   "buscar": "intitle:\"Discord\" logo svg"
   },
   {
-   "id": "q04",
-   "titulo": "File:Flag of Spain.svg",
-   "buscar": "intitle:\"Flag of Spain\" svg"
+   "id": "snapchat",
+   "titulo": "File:Snapchat logo.svg",
+   "buscar": "intitle:Snapchat logo"
   },
   {
-   "id": "q05",
-   "titulo": "File:Flag of the People's Republic of China.svg",
-   "buscar": "intitle:\"Flag of the People's Republic of China\" svg"
+   "id": "twitch",
+   "titulo": "File:Twitch Glitch Logo Purple.svg",
+   "buscar": "intitle:Twitch glitch"
   },
   {
-   "id": "q06",
-   "titulo": "File:Flag of Switzerland.svg",
-   "buscar": "intitle:\"Flag of Switzerland\" svg"
+   "id": "telegram",
+   "titulo": "File:Telegram logo.svg",
+   "buscar": "intitle:\"Telegram logo\""
   },
   {
-   "id": "q07",
-   "titulo": "File:Flag of Israel.svg",
-   "buscar": "intitle:\"Flag of Israel\" svg"
+   "id": "chrome",
+   "titulo": "File:Google Chrome icon (February 2022).svg",
+   "buscar": "intitle:\"Google Chrome icon\""
   },
   {
-   "id": "q08",
-   "titulo": "File:Flag of the Netherlands.svg",
-   "buscar": "intitle:\"Flag of the Netherlands\" svg"
+   "id": "google",
+   "titulo": "File:Google \"G\" logo.svg",
+   "buscar": "intitle:\"Google\" \"G\" logo svg"
   },
   {
-   "id": "q09",
-   "titulo": "File:Flag of Colombia.svg",
-   "buscar": "intitle:\"Flag of Colombia\" svg"
+   "id": "mcd",
+   "titulo": "File:McDonald's Golden Arches.svg",
+   "buscar": "intitle:\"McDonald's\" logo svg"
   },
   {
-   "id": "q10",
-   "titulo": "File:Flag of Denmark.svg",
-   "buscar": "intitle:\"Flag of Denmark\" svg"
+   "id": "lego",
+   "titulo": "File:LEGO logo.svg",
+   "buscar": "intitle:LEGO logo svg"
   },
   {
-   "id": "q11",
-   "titulo": "File:Flag of Russia.svg",
-   "buscar": "intitle:\"Flag of Russia\" svg"
+   "id": "kfc",
+   "titulo": "File:KFC logo.svg",
+   "buscar": "intitle:KFC logo svg"
   },
   {
-   "id": "q12",
-   "titulo": "File:Flag of Thailand.svg",
-   "buscar": "intitle:\"Flag of Thailand\" svg"
+   "id": "play",
+   "titulo": "File:PlayStation logo colour.svg",
+   "buscar": "intitle:\"PlayStation logo\""
   },
   {
-   "id": "q13",
-   "titulo": "File:Flag of New Zealand.svg",
-   "buscar": "intitle:\"Flag of New Zealand\" svg"
+   "id": "shell",
+   "titulo": "File:Shell logo.svg",
+   "buscar": "intitle:\"Shell logo\""
   },
   {
-   "id": "q14",
-   "titulo": "File:Flag of Finland.svg",
-   "buscar": "intitle:\"Flag of Finland\" svg"
+   "id": "spotify",
+   "titulo": "File:Spotify icon.svg",
+   "buscar": "intitle:Spotify icon svg"
   },
   {
-   "id": "q15",
-   "titulo": "File:Flag of Peru.svg",
-   "buscar": "intitle:\"Flag of Peru\" svg"
+   "id": "netflix",
+   "titulo": "File:Netflix 2015 N logo.svg",
+   "buscar": "intitle:Netflix N logo"
   },
   {
-   "id": "q16",
-   "titulo": "File:Flag of Lebanon.svg",
-   "buscar": "intitle:\"Flag of Lebanon\" svg"
+   "id": "coca",
+   "titulo": "File:Coca-Cola logo.svg",
+   "buscar": "intitle:\"Coca-Cola logo\""
   },
   {
-   "id": "q17",
-   "titulo": "File:Flag of Cambodia.svg",
-   "buscar": "intitle:\"Flag of Cambodia\" svg"
+   "id": "xbox",
+   "titulo": "File:Xbox one logo.svg",
+   "buscar": "intitle:Xbox logo svg"
   },
   {
-   "id": "q18",
-   "titulo": "File:Flag of Indonesia.svg",
-   "buscar": "intitle:\"Flag of Indonesia\" svg"
+   "id": "nasa",
+   "titulo": "File:NASA logo.svg",
+   "buscar": "intitle:\"NASA logo\""
   },
   {
-   "id": "q19",
-   "titulo": "File:Flag of Saudi Arabia.svg",
-   "buscar": "intitle:\"Flag of Saudi Arabia\" svg"
+   "id": "fanta",
+   "titulo": "File:Fanta logo (2009).jpg",
+   "buscar": "intitle:Fanta logo"
   },
   {
-   "id": "q20",
-   "titulo": "File:Flag of Bangladesh.svg",
-   "buscar": "intitle:\"Flag of Bangladesh\" svg"
+   "id": "reddit",
+   "titulo": "File:Reddit logo.svg",
+   "buscar": "intitle:Reddit logo svg"
   },
   {
-   "id": "q21",
-   "titulo": "File:Flag of Austria.svg",
-   "buscar": "intitle:\"Flag of Austria\" svg"
+   "id": "duo",
+   "titulo": "File:Duolingo logo.svg",
+   "buscar": "intitle:Duolingo logo"
   },
   {
-   "id": "q22",
-   "titulo": "File:Flag of Iceland.svg",
-   "buscar": "intitle:\"Flag of Iceland\" svg"
+   "id": "ferrari",
+   "titulo": "File:Ferrari-Logo.svg",
+   "buscar": "intitle:Ferrari logo"
   },
   {
-   "id": "q23",
-   "titulo": "File:Flag of Ukraine.svg",
-   "buscar": "intitle:\"Flag of Ukraine\" svg"
+   "id": "bmw",
+   "titulo": "File:BMW.svg",
+   "buscar": "intitle:\"BMW logo\" svg"
   },
   {
-   "id": "q24",
-   "titulo": "File:Flag of Belgium (civil).svg",
-   "buscar": "intitle:\"Flag of Belgium (civil)\" svg"
+   "id": "pinterest",
+   "titulo": "File:Pinterest-logo.png",
+   "buscar": "intitle:\"Pinterest logo\""
   },
   {
-   "id": "q25",
-   "titulo": "File:Flag of Vietnam.svg",
-   "buscar": "intitle:\"Flag of Vietnam\" svg"
+   "id": "airbnb",
+   "titulo": "File:Airbnb Logo Bélo.svg",
+   "buscar": "intitle:Airbnb logo"
   },
   {
-   "id": "q26",
-   "titulo": "File:Flag of Dominica.svg",
-   "buscar": "intitle:\"Flag of Dominica\" svg"
+   "id": "youtube",
+   "titulo": "File:YouTube full-color icon (2017).svg",
+   "buscar": "intitle:\"YouTube\" icon svg"
   },
   {
-   "id": "q27",
-   "titulo": "File:Flag of Eswatini.svg",
-   "buscar": "intitle:\"Flag of Eswatini\" svg"
+   "id": "linux",
+   "titulo": "File:Tux.svg",
+   "buscar": "Tux linux svg"
   },
   {
-   "id": "q28",
-   "titulo": "File:Flag of Mongolia.svg",
-   "buscar": "intitle:\"Flag of Mongolia\" svg"
+   "id": "dominos",
+   "titulo": "File:Domino's pizza logo.svg",
+   "buscar": "intitle:\"Domino's\" logo svg"
   },
   {
-   "id": "q29",
-   "titulo": "File:Flag of Seychelles.svg",
-   "buscar": "intitle:\"Flag of Seychelles\" svg"
+   "id": "pringles",
+   "titulo": "File:Pringles logo.svg",
+   "buscar": "intitle:Pringles logo"
   },
   {
-   "id": "q30",
-   "titulo": "File:Flag of Kyrgyzstan.svg",
-   "buscar": "intitle:\"Flag of Kyrgyzstan\" svg"
+   "id": "nintendo",
+   "titulo": "File:Nintendo.svg",
+   "buscar": "intitle:\"Nintendo\" logo svg"
   }
  ]
 }

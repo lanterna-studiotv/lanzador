@@ -1,8 +1,10 @@
 name: Producir trivia
+run-name: ${{ inputs.slug && format('Producir trivia · {0}', inputs.slug) || '' }}      # vigia.py lee el slug de acá
 # Pedido: pedidos/trivia.json {"ep": "trivia/ep02", "slug": "quizzario-ep02"}
 # Narra las partes que falten (voz fija es_quiz_nativa), renderiza el episodio y sus Shorts, sube la calidad
 # final a un release del repo privado y deja el paquete de aprobación en la rama aprobaciones (Telegram lo
-# manda solo). Todo idempotente: lo ya hecho no se repite.
+# manda solo). Todo idempotente: lo ya hecho no se repite, y un episodio que no cambió desde que se mandó a aprobar no
+# se vuelve a renderizar ni a mandar (trivia/huella.py). {"forzar": true} en el pedido lo rehace igual.
 on:
   push:
     paths: ["pedidos/trivia.json"]
@@ -13,7 +15,7 @@ on:
 permissions:
   contents: read
 # Un pedido por rama a la vez: así una producción larga no cancela ni frena la de otra rama
-concurrency: {group: "producir-trivia-${{ github.ref }}${{ inputs.slug && format('-{0}', inputs.slug) || '' }}", cancel-in-progress: false}
+concurrency: {group: "producir-trivia-${{ github.ref }}${{ inputs.slug && format('-{0}', inputs.slug) || '' }}", cancel-in-progress: false, queue: max}      # sin queue, un pedido nuevo descarta al que esperaba
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -24,6 +26,7 @@ jobs:
       rama: ${{ steps.p.outputs.rama }}
       lote: ${{ steps.p.outputs.lote }}
       prueba: ${{ steps.p.outputs.prueba }}
+      forzar: ${{ steps.p.outputs.forzar }}
     steps:
       - uses: actions/checkout@v4
       - name: Pedido (de canciones.yml o de pedidos/trivia.json)
@@ -65,6 +68,7 @@ jobs:
                     for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt")) if pre + f.stem not in hechos]
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
+          print("forzar=" + str(bool(ped.get("forzar"))).lower())
           PY
   voz:
     needs: plan
@@ -101,7 +105,8 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
         run: |
-          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado && break; sleep $((RANDOM % 20 + 5)); done
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1      # si no quedó guardada, que se note acá y no en el render
   render:
     needs: [plan, voz]
     if: always() && needs.plan.result == 'success' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
@@ -125,24 +130,41 @@ jobs:
           token: ${{ secrets.PRIVADO_TOKEN }}
           ref: imagenes-libres
           path: img
+      - name: ¿Ya se mandó a aprobar tal cual?
+        id: ya
+        shell: bash      # con pipefail
+        env:
+          TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          EP: ${{ needs.plan.outputs.ep }}
+          SLUG: ${{ needs.plan.outputs.slug }}
+        run: |
+          H=$(python3 privado/trivia/huella.py privado "$EP" voz img "${{ needs.plan.outputs.lote }}")
+          echo "huella=$H" >> "$GITHUB_OUTPUT"
+          [ "${{ needs.plan.outputs.prueba }}${{ needs.plan.outputs.forzar }}" = "falsefalse" ] || exit 0
+          git clone -q --depth 1 --filter=blob:none --no-checkout -b aprobaciones "https://x-access-token:$TOKEN@github.com/tommycass/content-platform.git" previo
+          python3 privado/trivia/huella.py --decidir previo "$SLUG" "$H" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.ya.outputs.listo != 'true'
         with: {python-version: "3.12"}
       - name: Instalar
+        if: steps.ya.outputs.listo != 'true'
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
           python -m pip install -q numpy opencv-python-headless pillow mido
       - name: Clips de canciones (se guardan comprimidos en el repo)
+        if: steps.ya.outputs.listo != 'true'
         run: |
           for f in privado/${{ needs.plan.outputs.ep }}/img/*_melodia.ogg; do
             [ -f "$f" ] && [ ! -f "${f%.ogg}.wav" ] && ffmpeg -v error -i "$f" -ar 44100 -ac 1 -c:a pcm_s16le "${f%.ogg}.wav"
           done; true
       - name: Renderizar episodio, Shorts y miniatura
+        if: steps.ya.outputs.listo != 'true'
         run: python privado/trivia/producir.py privado/${{ needs.plan.outputs.ep }} voz img/${{ needs.plan.outputs.lote }} salida ${{ needs.plan.outputs.slug }}
       - name: Muestra de la prueba (sin publicar ni mandar)
         if: needs.plan.outputs.prueba == 'true'
         run: ls -la salida salida/aprob && cat salida/aprob/meta.json | head -c 600
       - name: Calidad final al release privado
-        if: needs.plan.outputs.prueba != 'true'
+        if: needs.plan.outputs.prueba != 'true' && steps.ya.outputs.listo != 'true'
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
         run: |
@@ -151,18 +173,18 @@ jobs:
           shopt -s nullglob
           gh release upload "$S" salida/completo.mp4 salida/short_*.mp4 -R tommycass/content-platform --clobber
       - name: Paquete de aprobación (Telegram lo manda solo)
-        if: needs.plan.outputs.prueba != 'true'
+        if: needs.plan.outputs.prueba != 'true' && steps.ya.outputs.listo != 'true'
         run: |
           S=${{ needs.plan.outputs.slug }}
           git clone -q --depth 1 -b aprobaciones "https://x-access-token:${{ secrets.PRIVADO_TOKEN }}@github.com/tommycass/content-platform.git" aprob
-          mkdir -p aprob/publicacion/$S && cp salida/aprob/* aprob/publicacion/$S/
+          mkdir -p aprob/publicacion/$S && cp salida/aprob/* aprob/publicacion/$S/ && echo "${{ steps.ya.outputs.huella }}" > aprob/publicacion/$S/huella.txt
           # rehecho antes de que el dueño lo apruebe: Telegram lo manda otra vez, como versión corregida
           python3 - "aprob/publicacion/$S/estado.json" <<'PY'
           import json, pathlib, sys
           f = pathlib.Path(sys.argv[1]); e = json.loads(f.read_text()) if f.exists() else {}
-          if e.get("estado") in ("pendiente", "corrigiendo"): f.write_text(json.dumps({"version": e.get("version", 1)}))
+          if e.get("estado") in ("pendiente", "corrigiendo", "error_envio"): f.write_text(json.dumps({"version": e.get("version", 1)}))
           PY
           cd aprob && git config user.name claude && git config user.email noreply@anthropic.com      # el rebase también las pide
           git add -f publicacion/$S && git commit -qm "Aprobación: $S"
-          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase || true; done
+          for i in 1 2 3 4 5 6 7 8; do git push -q && exit 0; git pull -q --rebase || git rebase --abort || true; sleep $((i * 3)); done
           exit 1

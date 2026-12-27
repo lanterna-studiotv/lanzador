@@ -50,7 +50,7 @@ jobs:
               d = json.loads((c / f"{mid}.json").read_text())
               if d.get("estado") != "lista": continue
               nombre = d.get("nombre") or str(mid)
-              if d.get("tipo") == "video":
+              if d.get("tipo") in ("video", "escena"):
                   rutas += [f"videos/{mid}.mp4.{k:03d}" for k in range(d.get("partes", 1))]
               else:
                   rutas.append(f"audios/{d['archivo']}")
@@ -65,7 +65,24 @@ jobs:
         run: |
           git clone -q --depth 1 --filter=blob:none --no-checkout "https://x-access-token:${CANCIONES_TOKEN}@github.com/tommycass/quizzario-canciones" canciones
           git -C canciones sparse-checkout set --no-cone $(cat rutas.txt) && git -C canciones checkout -q
+      - name: "Fotos de películas (medio «escenas»): el mejor cuadro de cada tráiler, a main"
+        if: env.MEDIO == 'escenas'
+        env:
+          PRIVADO_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+        run: |
+          pip install -q opencv-python-headless numpy
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${PRIVADO_TOKEN}@github.com/tommycass/content-platform" principal
+          git -C principal sparse-checkout set trivia/peliculas_fotos recursos/modelos && git -C principal checkout -q
+          git -C principal show HEAD:trivia/fotos_peliculas.py > principal/trivia/fotos_peliculas.py
+          mkdir -p escenas && for f in canciones/videos/*.mp4.000; do id=$(basename "$f" .mp4.000); cat canciones/videos/$id.mp4.* > escenas/$id.mp4; done
+          python3 principal/trivia/fotos_peliculas.py escenas indice.json
+          cd principal && rm trivia/fotos_peliculas.py && git config user.name claude && git config user.email noreply@anthropic.com
+          git add --sparse trivia/peliculas_fotos
+          git diff --cached --quiet && { echo "sin fotos nuevas"; exit 0; }
+          git commit -qm "Fotos de películas (pedido $PEDIDO) [skip ci]"
+          for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
       - name: Subir a la rama privada medios-${{ env.MEDIO }}
+        if: env.MEDIO != 'escenas'
         run: |
           cd privado && git config user.name claude && git config user.email noreply@anthropic.com
           rama="medios-$MEDIO"
@@ -85,6 +102,7 @@ jobs:
           python3 - <<PY
           from estudio import telegram as tg
           ok = "${{ job.status }}" == "success"
-          tg.enviar(("🎞️ Medios de «${MEDIO:-?}» listos en la rama privada medios-${MEDIO:-?}." if ok else
+          tg.enviar((("🖼️ Fotos de películas listas para las respuestas." if "${MEDIO:-}" == "escenas" else
+                      "🎞️ Medios de «${MEDIO:-?}» listos en la rama privada medios-${MEDIO:-?}.") if ok else
                      "⚠️ No pude copiar los medios del pedido $PEDIDO: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"))
           PY

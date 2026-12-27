@@ -200,12 +200,7 @@
    "que": "bien"
   }
  },
- "avisos": [
-  {
-   "texto": "✅ «Producir trivia» salió bien en el intento 2.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52064422834",
-   "fecha": "2026-12-27T16:09:55Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

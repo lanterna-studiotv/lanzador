@@ -1,105 +1,265 @@
 {
- "lote": "quizzario_juegos01",
+ "lote": "quizzario_piedra01",
  "imagenes": [
   {
-   "id": "mario2",
-   "buscar": "Mario cosplay filetype:bitmap filew:>1000"
+   "id": "escalera",
+   "buscar": "staircase dark house filetype:bitmap filew:>1000"
   },
   {
-   "id": "sonic2",
-   "buscar": "Sonic the Hedgehog cosplay filetype:bitmap filew:>1000"
+   "id": "escalera4",
+   "buscar": "Harry Potter cupboard filetype:bitmap filew:>1000"
   },
   {
-   "id": "erizo",
-   "buscar": "hedgehog filetype:bitmap filew:>1000"
+   "id": "libros",
+   "buscar": "Harry Potter books filetype:bitmap filew:>1000"
   },
   {
-   "id": "conejo",
-   "buscar": "rabbit filetype:bitmap filew:>1000"
+   "id": "libros3",
+   "buscar": "Harry Potter novels filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "libreria",
+   "buscar": "bookstore shelves filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "libreria2",
+   "buscar": "Livraria Lello filetype:bitmap filew:>1000"
   },
   {
    "id": "gato",
-   "buscar": "cat yawning filetype:bitmap filew:>1000"
+   "buscar": "tabby cat filetype:bitmap filew:>1000"
   },
   {
-   "id": "pikachu",
-   "buscar": "Pikachu filetype:bitmap filew:>1000"
+   "id": "moto",
+   "buscar": "motorcycle sidecar filetype:bitmap filew:>1000"
   },
   {
-   "id": "mir",
-   "buscar": "Mir space station filetype:bitmap filew:>1000"
+   "id": "moto3",
+   "buscar": "Triumph Bonneville motorcycle filetype:bitmap filew:>1000"
   },
   {
-   "id": "copen",
-   "buscar": "Nyhavn filetype:bitmap filew:>1000"
+   "id": "rayo",
+   "buscar": "lightning storm filetype:bitmap filew:>1000"
   },
   {
-   "id": "guia",
-   "buscar": "telephone directory filetype:bitmap filew:>1000"
+   "id": "metro",
+   "buscar": "Underground station London roundel filetype:bitmap filew:>1000"
   },
   {
-   "id": "lara",
-   "buscar": "Lara Croft filetype:bitmap filew:>1000"
+   "id": "metro2",
+   "buscar": "tube map filetype:bitmap filew:>1000"
   },
   {
-   "id": "assassin2",
-   "buscar": "Assassin's Creed cosplay filetype:bitmap filew:>1000"
+   "id": "zoo",
+   "buscar": "London Zoo filetype:bitmap filew:>1000"
   },
   {
-   "id": "dk",
-   "buscar": "Donkey Kong filetype:bitmap filew:>1000"
+   "id": "zoo2",
+   "buscar": "Reptile House filetype:bitmap filew:>1000"
   },
   {
-   "id": "billetes",
-   "buscar": "dollar banknotes filetype:bitmap filew:>1000"
+   "id": "piton",
+   "buscar": "Python bivittatus filetype:bitmap filew:>1000"
   },
   {
-   "id": "esports",
-   "buscar": "esports filetype:bitmap filew:>1000"
+   "id": "cabana2",
+   "buscar": "Hagrid's hut filetype:bitmap filew:>1000"
   },
   {
-   "id": "tetris",
-   "buscar": "Tetris filetype:bitmap filew:>1000"
+   "id": "reloj",
+   "buscar": "pocket watch filetype:bitmap filew:>1000"
   },
   {
-   "id": "control",
-   "buscar": "DualShock filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "supernw",
-   "buscar": "Super Nintendo World filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "nintendohq",
-   "buscar": "Nintendo Kyoto filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "miami",
-   "buscar": "Miami Beach night filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "universidad",
-   "buscar": "graduation ceremony filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "policia",
-   "buscar": "police car night filetype:bitmap filew:>1000"
-  },
-  {
-   "id": "carpintero",
-   "buscar": "carpenter workshop filetype:bitmap filew:>1000"
+   "id": "reloj3",
+   "buscar": "clock face filetype:bitmap filew:>1000"
   },
   {
    "id": "cerdo",
-   "buscar": "domestic pig filetype:bitmap filew:>1000"
+   "buscar": "pigs filetype:bitmap filew:>1000"
   },
   {
-   "id": "kart",
-   "buscar": "Mario Kart filetype:bitmap filew:>1000"
+   "id": "gringotts",
+   "buscar": "Gringotts Bank filetype:bitmap filew:>1000"
   },
   {
-   "id": "creeper",
-   "buscar": "Creeper Minecraft filetype:bitmap filew:>1000"
+   "id": "gringotts2",
+   "buscar": "Australia House London filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "peeves",
+   "buscar": "Rik Mayall filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "pociones",
+   "buscar": "Harry Potter potions filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "pociones2",
+   "buscar": "Making of Harry Potter potions classroom filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "alnwick",
+   "buscar": "Alnwick Castle filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "claustro",
+   "buscar": "Durham Cathedral cloisters filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "cerbero",
+   "buscar": "Cerbero escultura filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "cerbero3",
+   "buscar": "Cerberus filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "calabazas",
+   "buscar": "Halloween pumpkins filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "calabazas2",
+   "buscar": "jack o'lantern filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "gloucester",
+   "buscar": "Gloucester Cathedral cloisters filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "gloucester2",
+   "buscar": "Gloucester Cathedral filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "fuego3",
+   "buscar": "bonfire night filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "snitch",
+   "buscar": "Quidditch snitch filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "snitch2",
+   "buscar": "golden snitch Harry Potter filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "navidad",
+   "buscar": "Hogwarts Christmas filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "navidad2",
+   "buscar": "Great Hall Harry Potter studio filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "espejo",
+   "buscar": "Erised filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "espejo2",
+   "buscar": "antique mirror filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "espejo3",
+   "buscar": "Harry Potter studio mirror filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "alquimia",
+   "buscar": "alchemist painting filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "alquimia2",
+   "buscar": "alchemist Teniers filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "flamel",
+   "buscar": "Flamel filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "flamel2",
+   "buscar": "Nicolas Flamel portrait filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "flamel_casa",
+   "buscar": "Maison de Nicolas Flamel filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "flamel_casa3",
+   "buscar": "Auberge Nicolas Flamel filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "dragon",
+   "buscar": "Gringotts dragon filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "dragon2",
+   "buscar": "Diagon Alley dragon filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "torre",
+   "buscar": "castle night filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "bosque",
+   "buscar": "dark forest filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "bosque3",
+   "buscar": "Forbidden Forest Harry Potter filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "planta",
+   "buscar": "jungle vines filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "planta3",
+   "buscar": "Ficus strangler filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "llaves",
+   "buscar": "antique keys filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "llaves3",
+   "buscar": "bunch of keys filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "ajedrez",
+   "buscar": "chess pieces filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "ajedrez3",
+   "buscar": "giant chess filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "ajedrez4",
+   "buscar": "wizard's chess filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "botellas3",
+   "buscar": "pharmacy bottles filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "troll",
+   "buscar": "troll statue filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "hagrid",
+   "buscar": "Hagrid filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "snape",
+   "buscar": "Snape filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "dumbledore",
+   "buscar": "Dumbledore filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "voldemort",
+   "buscar": "Voldemort filetype:bitmap filew:>1000"
+  },
+  {
+   "id": "turbante",
+   "buscar": "Quirrell filetype:bitmap filew:>1000"
   }
  ]
 }

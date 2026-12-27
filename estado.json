@@ -169,9 +169,21 @@
    "visto": "2026-12-27T15:36:09Z",
    "flujo": "aprobacion.yml",
    "que": "previa"
+  },
+  "52131340311.1": {
+   "visto": "2026-12-27T15:37:29Z",
+   "flujo": "traer-sonidos.yml",
+   "que": "reintentar",
+   "id": 52131340311,
+   "cuando": "2026-12-27T15:39:16Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Traer grabaciones libres» en el paso «Bajar de Wikimedia Commons». Lo reintento solo (intento 2 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52131340311",
+   "fecha": "2026-12-27T15:37:30Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

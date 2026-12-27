@@ -1,54 +1,45 @@
 {
- "lote": "quizzario_cine01",
+ "lote": "quizzario_cine01b",
  "imagenes": [
   {
-   "id": "q01a",
-   "buscar": "UH-1D helicopters Vietnam 1966",
-   "titulo": "File:UH-1D helicopters in Vietnam 1966.jpg"
+   "id": "q02c",
+   "buscar": "Natalie Portman Black Swan 2010"
   },
   {
-   "id": "q01b",
-   "buscar": "UH-1 Iroquois helicopters formation Vietnam 1967"
+   "id": "q02d",
+   "buscar": "intitle:\"Swan Lake\" ballet"
   },
   {
-   "id": "q02a",
-   "buscar": "Swan Lake ballet corps de ballet stage"
+   "id": "q02e",
+   "buscar": "Swan Lake Bolshoi OR Mariinsky color"
   },
   {
-   "id": "q02b",
-   "buscar": "\"Swan Lake\" Odile Odette performance dancer"
+   "id": "q03d",
+   "buscar": "Robert Pattinson 2008 Comic-Con"
   },
   {
-   "id": "q03a",
-   "buscar": "\"Forks\" Washington Twilight welcome sign"
+   "id": "q03e",
+   "buscar": "Kristen Stewart Robert Pattinson"
   },
   {
-   "id": "q03b",
-   "buscar": "Hoh Rain Forest moss trees"
+   "id": "q03f",
+   "buscar": "Volvo C30 Twilight"
   },
   {
-   "id": "q03c",
-   "buscar": "Robert Pattinson Kristen Stewart Twilight 2008"
+   "id": "q05d",
+   "buscar": "intitle:\"HAL 9000\""
   },
   {
-   "id": "q04a",
-   "buscar": "\"Fox Plaza\" Los Angeles Nakatomi"
+   "id": "q05e",
+   "buscar": "\"Stanley Kubrick\" exhibition 2001"
   },
   {
-   "id": "q04b",
-   "buscar": "\"Fox Plaza\" \"Century City\""
+   "id": "q05f",
+   "buscar": "\"Space Odyssey\" exhibition LACMA"
   },
   {
-   "id": "q05a",
-   "buscar": "\"2001: A Space Odyssey\" Kubrick exhibition model"
-  },
-  {
-   "id": "q05b",
-   "buscar": "\"2001\" Kubrick exhibition spacesuit"
-  },
-  {
-   "id": "q05c",
-   "buscar": "HAL 9000 Kubrick exhibition"
+   "id": "q05g",
+   "buscar": "Discovery One Space Odyssey model"
   }
  ]
 }

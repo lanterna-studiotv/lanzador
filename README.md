@@ -11,6 +11,7 @@ La mayoría se dispara al subir un pedido en `pedidos/<nombre>.json`; el formato
 
 | Flujo | Qué hace | Cuándo corre |
 | --- | --- | --- |
+| `vigia.yml` | Avisa por Telegram cada falla de cualquier flujo, reintenta con un límite y mantiene encendida la escucha (`vigia.py`) | Al terminar cada flujo, cuando la escucha ve una falla, y cada 15 minutos |
 | `producir-trivia.yml` | Narra en paralelo y renderiza un episodio; lo deja listo para aprobar | `pedidos/trivia.json` |
 | `aprobacion.yml` | Escucha de Telegram: botones, correcciones y canciones | Siempre encendida (se relanza sola) |
 | `publicar.yml` | Publica en YouTube lo aprobado | Al aprobar, y cada hora como respaldo |
@@ -24,6 +25,12 @@ La mayoría se dispara al subir un pedido en `pedidos/<nombre>.json`; el formato
 
 Los demás (`voz-*`, `narrar-episodio`, `render-episodio`, `video-cpu`, `profundidad`, `transcribir`, `kaggle`, `modal`, `estado`,
 `probar-subida`) son pruebas o de canales pausados.
+
+## Fallas
+
+`vigia.py` mira todas las corridas. Los flujos en uso se reintentan solos hasta dos veces (a los 2 y a los 15 minutos), siempre con aviso; los
+de prueba y los episodios de canciones solo se avisan, con el link para relanzarlos. Un aviso que Telegram no acepta queda en cola, abre
+un issue acá y sale apenas el bot vuelve. El estado vive en la rama `vigia-estado`. Pruebas: `python3 -m unittest test_vigia`.
 
 ## Secretos
 

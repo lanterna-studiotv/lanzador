@@ -1,4 +1,5 @@
 name: Canciones de Telegram
+# Si falla, el vigía (vigia.py) avisa por Telegram con el link para relanzarla; este flujo no se reintenta solo.
 # Lo lanza la escucha de Telegram (estudio/canciones.py del privado) cuando el dueño toca «🎬 Armar episodio».
 # Arma trivia/canciones_<lote>/ con las canciones guardadas en la rama privada 'aprobaciones' (trivia/canciones.py: elige
 # la parte más reconocible de cada una y arma las rondas), lo sube a main del privado y lanza "Producir trivia", que narra,
@@ -89,13 +90,3 @@ jobs:
           exit 1
       - name: Producir (narrar, renderizar y mandar a aprobar)
         run: gh workflow run producir-trivia.yml -R "${{ github.repository }}" -f ep="$EP" -f slug="$SLUG"
-      - name: Avisar si algo falló
-        if: failure()
-        working-directory: privado
-        run: |
-          python3 - <<'PY'
-          import os
-          from estudio import telegram as tg
-          tg.enviar(f"⚠️ No pude armar el episodio de canciones ({os.environ['LOTE']}). Lo reviso; las canciones siguen guardadas.\n"
-                    f"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}")
-          PY

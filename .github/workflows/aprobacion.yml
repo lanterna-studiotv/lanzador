@@ -54,18 +54,26 @@ jobs:
         run: |
           ACC=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json')).get('accion','enviar'))")
           [ "${{ github.event_name }}" = "workflow_dispatch" ] && ACC="${{ inputs.accion }}"
-          git -C ../aprob config user.name claude; git -C ../aprob config user.email noreply@anthropic.com      # el rebase también las pide
           if [ "$ACC" = "escuchar" ]; then
             # escucha botones y mensajes cada 20 s durante 5 h 20 min, guardando el estado apenas cambia
-            fin=$(( $(date +%s) + 19200 )); previos=""; ultimo=0
+            fin=$(( $(date +%s) + 19200 )); previos=""; ultimo=0; seguidas=0; vigia=0
             while [ $(date +%s) -lt $fin ]; do
               git pull -q origin main 2>/dev/null || true                      # el código nuevo entra sin reiniciar
               (cd ../aprob && git pull -q --rebase origin aprobaciones 2>/dev/null) || true   # videos nuevos para mandar
               [ -d ../canciones/.git ] && (cd ../canciones && git pull -q --rebase origin HEAD 2>/dev/null) || true   # lo que bajó la PC
-              python -m estudio.aprobacion revisar ../aprob/publicacion > /tmp/rev.txt 2>&1 || true; r=$(tail -1 /tmp/rev.txt); echo "$(date -u +%H:%M:%S) $r"
+              cod=0; python -m estudio.aprobacion revisar ../aprob/publicacion > /tmp/rev.txt 2>&1 || cod=$?; r=$(tail -1 /tmp/rev.txt); echo "$(date -u +%H:%M:%S) ${r:0:120}"
+              [ $cod -eq 0 ] && seguidas=0 || seguidas=$((seguidas + 1))
               [ -d ../canciones/.git ] && (cd ../canciones && git add -A pedidos && ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Pedidos de canciones" && (git push -q origin HEAD || (git pull -q --rebase origin HEAD && git push -q origin HEAD))) || true
               grep -v "^pendientes$\|^sin_pendientes$" /tmp/rev.txt | tail -20 >> ../aprob/publicacion/escucha.log || true
-              (cd ../aprob && for f in publicacion/*/estado.json publicacion/correcciones.json publicacion/imagenes publicacion/canciones publicacion/escucha.log; do [ -e "$f" ] && git add "$f"; done; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
+              bash estudio/guardar_rama.sh ../aprob aprobaciones "Aprobación: respuesta" || seguidas=$((seguidas + 1))
+              # el token del bot ya no sirve (3), o lleva unos 5 minutos fallando: termina en rojo y el vigía (vigia.py) avisa y la
+              # vuelve a encender. Una corrida nueva es la única forma de leer un TELEGRAM_TOKEN recién cambiado.
+              if [ $cod -eq 3 ] || [ $seguidas -ge 15 ]; then echo "la escucha no puede seguir (código $cod)"; exit 1; fi
+              # fallas nuevas de cualquier flujo: el vigía avisa y reintenta (GitHub atrasa horas los cron)
+              if [ $(( $(date +%s) - vigia )) -gt 300 ]; then
+                vigia=$(date +%s)
+                [ "$(python3 ../lanzador/vigia.py hay 2>/dev/null)" = "si" ] && gh workflow run vigia.yml -R ${{ github.repository }} || true
+              fi
               # lo aprobado se publica en el momento: el cron de publicar.yml se atrasa horas. Se relanza si aparece
               # otra aprobación y, mientras algo siga sin terminar (cupo de YouTube, portadas de Shorts), una vez por hora.
               aprobados=$(grep -lE '"estado": "aprobado"|"portadas_pendientes": true' ../aprob/publicacion/*/estado.json 2>/dev/null | tr '\n' ' ' || true)
@@ -76,19 +84,19 @@ jobs:
               sleep 20
             done
             # la escucha no se apaga: al terminar su turno se vuelve a lanzar sola
-            gh workflow run aprobacion.yml -R ${{ github.repository }} -f accion=escuchar || true
+            for i in 1 2 3 4 5; do gh workflow run aprobacion.yml -R ${{ github.repository }} -f accion=escuchar && break; sleep $((i * 10)); done
           elif [ "${{ github.event_name }}" = "push" ]; then
             echo "token telegram: $([ -n "$TELEGRAM_TOKEN" ] && echo cargado || echo FALTA)" | tee -a ../aprob/publicacion/registro.txt
             C=$(python3 -c "import json;print(json.load(open('../lanzador/pedidos/aprobacion.json'))['carpeta'])")
             python -m estudio.aprobacion enviar ../aprob/publicacion/$C 2>&1 | tee -a ../aprob/publicacion/registro.txt
+            gh workflow run aprobacion.yml -R ${{ github.repository }} -f accion=escuchar || true      # este envío cortó la escucha: se vuelve a encender
           else
             python -m estudio.aprobacion revisar ../aprob/publicacion 2>&1 | tail -3
           fi
       - name: Guardar estado
         if: always()
-        working-directory: aprob
         run: |
-          git config user.name claude; git config user.email noreply@anthropic.com
-          git add publicacion/registro.txt publicacion/*/estado.json 2>/dev/null
-          git diff --cached --quiet && exit 0
-          git commit -qm "Aprobación: estado" && git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones)
+          bash privado/estudio/guardar_rama.sh aprob aprobaciones "Aprobación: estado"
+      - name: Avisar la caída (el vigía la vuelve a encender)
+        if: failure()
+        run: gh workflow run vigia.yml -R ${{ github.repository }}

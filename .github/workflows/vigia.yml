@@ -1,0 +1,30 @@
+name: Vigía
+# Avisa por Telegram cada falla de cualquier flujo, reintenta con un límite y mantiene encendida la escucha (vigia.py).
+# Corre al terminar los flujos en uso, cuando la escucha de Telegram ve una falla nueva y cada 15 minutos como respaldo.
+on:
+  workflow_run:
+    workflows: ["Aprobacion", "Canciones de Telegram", "Comentarios de Quizzario", "Diseño en CPU", "Estadísticas diarias de Quizzario",
+                "Narrar episodio", "Producir trivia", "Publicar aprobados en YouTube", "Traer grabaciones libres", "Traer imágenes libres"]
+    types: [completed]
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write      # relanzar
+  checks: read        # distinguir una corrida cancelada de una que se pasó de tiempo
+  contents: write     # estado, en la rama vigia-estado
+  issues: write       # respaldo cuando Telegram no acepta un aviso
+concurrency: {group: vigia, cancel-in-progress: false}
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 vigia.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVADO_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

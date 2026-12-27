@@ -193,9 +193,19 @@
    "visto": "2026-12-27T15:56:13Z",
    "flujo": "traer-sonidos.yml",
    "que": "agotada"
+  },
+  "52064422834.2": {
+   "visto": "2026-12-27T16:09:55Z",
+   "flujo": "producir-trivia.yml",
+   "que": "bien"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "✅ «Producir trivia» salió bien en el intento 2.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52064422834",
+   "fecha": "2026-12-27T16:09:55Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

@@ -5,16 +5,30 @@ por Telegram y publican lo aprobado. Repositorio público solo para los flujos: 
 privados que se leen en tiempo de ejecución con llaves guardadas como secretos. Este repositorio no contiene contenido,
 prompts, audios ni resultados.
 
-## Flujos principales
+La mayoría se dispara al subir un pedido en `pedidos/<nombre>.json`; el formato está al principio de cada flujo.
 
-```
-.github/workflows/producir-trivia.yml   narra en paralelo y renderiza un episodio; lo deja listo para aprobar
-.github/workflows/aprobacion.yml        escucha de Telegram (botones, correcciones y canciones), siempre encendida
-.github/workflows/publicar.yml          publica en YouTube lo aprobado
-.github/workflows/canciones.yml         arma un episodio de canciones con lo pedido por Telegram y lanza la producción
-```
+## Flujos en uso
+
+| Flujo | Qué hace | Cuándo corre |
+| --- | --- | --- |
+| `producir-trivia.yml` | Narra en paralelo y renderiza un episodio; lo deja listo para aprobar | `pedidos/trivia.json` |
+| `aprobacion.yml` | Escucha de Telegram: botones, correcciones y canciones | Siempre encendida (se relanza sola) |
+| `publicar.yml` | Publica en YouTube lo aprobado | Al aprobar, y cada hora como respaldo |
+| `canciones.yml` | Arma un episodio de canciones con lo pedido por Telegram y lanza la producción | Lo lanza la escucha |
+| `comentarios.yml` | Lee comentarios y publica las respuestas ya escritas | Varias veces por día, o `pedidos/comentarios.json` |
+| `estadisticas.yml` | Guarda las estadísticas del canal | Todos los días, 23:41 UTC |
+| `traer-imagenes.yml` | Baja fotos libres de Wikimedia Commons | `pedidos/imagenes.json` |
+| `traer-sonidos.yml` | Baja grabaciones libres de Wikimedia Commons | `pedidos/sonidos.json` |
+| `diseno-cpu.yml` | Genera ilustraciones en CPU | `pedidos/diseno.json` |
+| `verificar-secretos.yml` | Dice qué secretos faltan y si YouTube acepta el suyo, sin mostrar valores | A mano |
+
+Los demás (`voz-*`, `narrar-episodio`, `render-episodio`, `video-cpu`, `profundidad`, `transcribir`, `kaggle`, `modal`, `estado`,
+`probar-subida`) son pruebas o de canales pausados.
 
 ## Secretos
 
-`PRIVADO_TOKEN` (repo privado del contenido), `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID`, los de YouTube y
-`CANCIONES_TOKEN` (solo el repo privado de canciones; la escucha avisa por Telegram 15 días antes de que venza).
+`PRIVADO_TOKEN` (repo privado del contenido), `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID`; `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y
+`YT_REFRESH_TOKEN_ES` (YouTube), y `CANCIONES_TOKEN` (solo el repo privado de canciones; la escucha avisa por Telegram 15 días
+antes de que venza). `KAGGLE_API_TOKEN`, `MODAL_TOKEN_ID` y `MODAL_TOKEN_SECRET` son de canales pausados.
+
+Cómo se respalda y se recupera todo: `docs/RESPALDO.md` del repositorio privado.

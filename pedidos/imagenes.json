@@ -1,33 +1,189 @@
 {
- "lote": "quizzario_fiestas01",
+ "lote": "quizzario_harry01",
  "imagenes": [
   {
-   "id": "q01d",
-   "buscar": "fireworks"
+   "id": "castillo1",
+   "buscar": "Hogwarts Castle Universal Islands of Adventure"
   },
   {
-   "id": "q01e",
-   "buscar": "New Year's Eve fireworks"
+   "id": "castillo2",
+   "buscar": "Hogwarts castle Universal Studios Japan"
   },
   {
-   "id": "q01f",
-   "buscar": "fireworks 2020 night"
+   "id": "castillo3",
+   "buscar": "Hogwarts model Warner Bros Studio Tour London"
   },
   {
-   "id": "q02d",
-   "buscar": "broken plate"
+   "id": "castillo4",
+   "buscar": "Hogwarts castle night Wizarding World"
   },
   {
-   "id": "q02e",
-   "buscar": "broken crockery"
+   "id": "castillo5",
+   "buscar": "Hogwarts Castle Universal Studios Hollywood"
   },
   {
-   "id": "q02f",
-   "buscar": "broken dishes"
+   "id": "tren1",
+   "buscar": "Hogwarts Express Warner Bros Studio Tour"
   },
   {
-   "id": "q02g",
-   "buscar": "broken china porcelain shards"
+   "id": "tren2",
+   "buscar": "Hogwarts Express 5972 Olton Hall"
+  },
+  {
+   "id": "tren3",
+   "buscar": "Hogwarts Express Universal Orlando"
+  },
+  {
+   "id": "anden",
+   "buscar": "Platform 9 3/4 King's Cross trolley"
+  },
+  {
+   "id": "callejon1",
+   "buscar": "Diagon Alley Warner Bros Studio Tour"
+  },
+  {
+   "id": "callejon2",
+   "buscar": "Diagon Alley Gringotts dragon Universal Orlando"
+  },
+  {
+   "id": "comedor",
+   "buscar": "Great Hall Warner Bros Studio Tour London Harry Potter"
+  },
+  {
+   "id": "radcliffe1",
+   "buscar": "Daniel Radcliffe 2009"
+  },
+  {
+   "id": "radcliffe2",
+   "buscar": "Daniel Radcliffe premiere Harry Potter"
+  },
+  {
+   "id": "watson1",
+   "buscar": "Emma Watson 2010 premiere Harry Potter"
+  },
+  {
+   "id": "grint1",
+   "buscar": "Rupert Grint 2011"
+  },
+  {
+   "id": "trio",
+   "buscar": "Daniel Radcliffe Emma Watson Rupert Grint"
+  },
+  {
+   "id": "varita1",
+   "buscar": "Harry Potter wand"
+  },
+  {
+   "id": "varita2",
+   "buscar": "Elder wand Harry Potter studio tour"
+  },
+  {
+   "id": "espejo",
+   "buscar": "Mirror of Erised"
+  },
+  {
+   "id": "quidditch1",
+   "buscar": "Quidditch Harry Potter studio tour broomsticks Nimbus"
+  },
+  {
+   "id": "quidditch2",
+   "buscar": "quidditch match muggle"
+  },
+  {
+   "id": "giratiempo",
+   "buscar": "Time-Turner Harry Potter"
+  },
+  {
+   "id": "snitch",
+   "buscar": "Golden Snitch"
+  },
+  {
+   "id": "privet",
+   "buscar": "Privet Drive Harry Potter studio"
+  },
+  {
+   "id": "carta",
+   "buscar": "Hogwarts acceptance letter Harry Potter"
+  },
+  {
+   "id": "dementor",
+   "buscar": "Dementor Harry Potter"
+  },
+  {
+   "id": "diario",
+   "buscar": "Tom Riddle diary Harry Potter"
+  },
+  {
+   "id": "horrocrux",
+   "buscar": "Horcrux Harry Potter studio tour"
+  },
+  {
+   "id": "cuaron",
+   "buscar": "Alfonso Cuarón"
+  },
+  {
+   "id": "lithgow",
+   "buscar": "John Lithgow"
+  },
+  {
+   "id": "zimmer",
+   "buscar": "Hans Zimmer concert"
+  },
+  {
+   "id": "buho",
+   "buscar": "snowy owl portrait"
+  },
+  {
+   "id": "rata",
+   "buscar": "brown rat pet"
+  },
+  {
+   "id": "henderson",
+   "buscar": "Shirley Henderson"
+  },
+  {
+   "id": "rowling",
+   "buscar": "J. K. Rowling 2010"
+  },
+  {
+   "id": "libros",
+   "buscar": "Harry Potter books"
+  },
+  {
+   "id": "hugo",
+   "buscar": "Hugo Award trophy"
+  },
+  {
+   "id": "buckbeak",
+   "buscar": "Buckbeak Harry Potter studio tour"
+  },
+  {
+   "id": "aragog",
+   "buscar": "Aragog Harry Potter studio tour"
+  },
+  {
+   "id": "cabana",
+   "buscar": "Hagrid's hut Harry Potter"
+  },
+  {
+   "id": "puerta",
+   "buscar": "old wooden door lock castle"
+  },
+  {
+   "id": "disfraces",
+   "buscar": "Gryffindor uniform costumes Harry Potter exhibition"
+  },
+  {
+   "id": "voldemort",
+   "buscar": "Voldemort Harry Potter exhibition"
+  },
+  {
+   "id": "mapa",
+   "buscar": "Marauder's Map"
+  },
+  {
+   "id": "copa",
+   "buscar": "Triwizard Cup Goblet of Fire studio tour"
   }
  ]
 }

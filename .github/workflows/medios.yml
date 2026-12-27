@@ -73,15 +73,18 @@ jobs:
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
           pip install -q "opencv-python-headless<4.13" numpy
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${PRIVADO_TOKEN}@github.com/tommycass/content-platform" principal
-          git -C principal sparse-checkout set trivia/peliculas_fotos recursos/modelos && git -C principal checkout -q
+          git -C principal sparse-checkout set trivia/peliculas_fotos recursos/modelos laboratorio && git -C principal checkout -q
           git -C principal show HEAD:trivia/fotos_peliculas.py > principal/trivia/fotos_peliculas.py
           mkdir -p escenas && for f in canciones/videos/*.mp4.000; do id=$(basename "$f" .mp4.000); cat canciones/videos/$id.mp4.* > escenas/$id.mp4; done
           python3 principal/trivia/fotos_peliculas.py escenas indice.json
+          python3 principal/trivia/fotos_peliculas.py --candidatos escenas indice.json candidatas/$PEDIDO
           cd principal && rm trivia/fotos_peliculas.py && git config user.name claude && git config user.email noreply@anthropic.com
           git add --sparse trivia/peliculas_fotos
-          git diff --cached --quiet && { echo "sin fotos nuevas"; exit 0; }
-          git commit -qm "Fotos de películas (pedido $PEDIDO) [skip ci]"
-          for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          if ! git diff --cached --quiet; then
+            git commit -qm "Fotos de películas (pedido $PEDIDO) [skip ci]"
+            for i in 1 2 3 4; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          fi
+          cd .. && GH_TOKEN="$PRIVADO_TOKEN" REPO_DESTINO=tommycass/content-platform bash principal/laboratorio/entregar.sh fotos-candidatas candidatas "Candidatas $PEDIDO" || true
       - name: Subir a la rama privada medios-${{ env.MEDIO }}
         if: env.MEDIO != 'escenas'
         run: |

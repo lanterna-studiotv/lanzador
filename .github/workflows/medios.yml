@@ -76,7 +76,7 @@ jobs:
           fi
           mkdir -p "$PEDIDO" && cp -r ../canciones/videos ../canciones/audios "$PEDIDO"/ 2>/dev/null || true
           cp ../indice.json "$PEDIDO"/indice.json
-          git add "$PEDIDO" && git commit -qm "Medios de $MEDIO (pedido $PEDIDO)" && git push -q origin "HEAD:$rama"
+          git add --sparse "$PEDIDO" && git commit -qm "Medios de $MEDIO (pedido $PEDIDO)" && git push -q origin "HEAD:$rama"
       - name: Avisar
         if: always()
         working-directory: codigo

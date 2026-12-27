@@ -1,155 +1,54 @@
 {
- "lote": "quizzario_banderas02",
+ "lote": "quizzario_cine01",
  "imagenes": [
   {
-   "id": "q01",
-   "titulo": "File:Flag of the United States.svg",
-   "buscar": "intitle:\"Flag of the United States\" svg"
+   "id": "q01a",
+   "buscar": "UH-1D helicopters Vietnam 1966",
+   "titulo": "File:UH-1D helicopters in Vietnam 1966.jpg"
   },
   {
-   "id": "q02",
-   "titulo": "File:Flag of Mexico.svg",
-   "buscar": "intitle:\"Flag of Mexico\" svg"
+   "id": "q01b",
+   "buscar": "UH-1 Iroquois helicopters formation Vietnam 1967"
   },
   {
-   "id": "q03",
-   "titulo": "File:Flag of France.svg",
-   "buscar": "intitle:\"Flag of France\" svg"
+   "id": "q02a",
+   "buscar": "Swan Lake ballet corps de ballet stage"
   },
   {
-   "id": "q04",
-   "titulo": "File:Flag of Spain.svg",
-   "buscar": "intitle:\"Flag of Spain\" svg"
+   "id": "q02b",
+   "buscar": "\"Swan Lake\" Odile Odette performance dancer"
   },
   {
-   "id": "q05",
-   "titulo": "File:Flag of the People's Republic of China.svg",
-   "buscar": "intitle:\"Flag of the People's Republic of China\" svg"
+   "id": "q03a",
+   "buscar": "\"Forks\" Washington Twilight welcome sign"
   },
   {
-   "id": "q06",
-   "titulo": "File:Flag of Switzerland.svg",
-   "buscar": "intitle:\"Flag of Switzerland\" svg"
+   "id": "q03b",
+   "buscar": "Hoh Rain Forest moss trees"
   },
   {
-   "id": "q07",
-   "titulo": "File:Flag of Israel.svg",
-   "buscar": "intitle:\"Flag of Israel\" svg"
+   "id": "q03c",
+   "buscar": "Robert Pattinson Kristen Stewart Twilight 2008"
   },
   {
-   "id": "q08",
-   "titulo": "File:Flag of the Netherlands.svg",
-   "buscar": "intitle:\"Flag of the Netherlands\" svg"
+   "id": "q04a",
+   "buscar": "\"Fox Plaza\" Los Angeles Nakatomi"
   },
   {
-   "id": "q09",
-   "titulo": "File:Flag of Colombia.svg",
-   "buscar": "intitle:\"Flag of Colombia\" svg"
+   "id": "q04b",
+   "buscar": "\"Fox Plaza\" \"Century City\""
   },
   {
-   "id": "q10",
-   "titulo": "File:Flag of Denmark.svg",
-   "buscar": "intitle:\"Flag of Denmark\" svg"
+   "id": "q05a",
+   "buscar": "\"2001: A Space Odyssey\" Kubrick exhibition model"
   },
   {
-   "id": "q11",
-   "titulo": "File:Flag of Russia.svg",
-   "buscar": "intitle:\"Flag of Russia\" svg"
+   "id": "q05b",
+   "buscar": "\"2001\" Kubrick exhibition spacesuit"
   },
   {
-   "id": "q12",
-   "titulo": "File:Flag of Thailand.svg",
-   "buscar": "intitle:\"Flag of Thailand\" svg"
-  },
-  {
-   "id": "q13",
-   "titulo": "File:Flag of New Zealand.svg",
-   "buscar": "intitle:\"Flag of New Zealand\" svg"
-  },
-  {
-   "id": "q14",
-   "titulo": "File:Flag of Finland.svg",
-   "buscar": "intitle:\"Flag of Finland\" svg"
-  },
-  {
-   "id": "q15",
-   "titulo": "File:Flag of Peru.svg",
-   "buscar": "intitle:\"Flag of Peru\" svg"
-  },
-  {
-   "id": "q16",
-   "titulo": "File:Flag of Lebanon.svg",
-   "buscar": "intitle:\"Flag of Lebanon\" svg"
-  },
-  {
-   "id": "q17",
-   "titulo": "File:Flag of Cambodia.svg",
-   "buscar": "intitle:\"Flag of Cambodia\" svg"
-  },
-  {
-   "id": "q18",
-   "titulo": "File:Flag of Indonesia.svg",
-   "buscar": "intitle:\"Flag of Indonesia\" svg"
-  },
-  {
-   "id": "q19",
-   "titulo": "File:Flag of Saudi Arabia.svg",
-   "buscar": "intitle:\"Flag of Saudi Arabia\" svg"
-  },
-  {
-   "id": "q20",
-   "titulo": "File:Flag of Bangladesh.svg",
-   "buscar": "intitle:\"Flag of Bangladesh\" svg"
-  },
-  {
-   "id": "q21",
-   "titulo": "File:Flag of Austria.svg",
-   "buscar": "intitle:\"Flag of Austria\" svg"
-  },
-  {
-   "id": "q22",
-   "titulo": "File:Flag of Iceland.svg",
-   "buscar": "intitle:\"Flag of Iceland\" svg"
-  },
-  {
-   "id": "q23",
-   "titulo": "File:Flag of Ukraine.svg",
-   "buscar": "intitle:\"Flag of Ukraine\" svg"
-  },
-  {
-   "id": "q24",
-   "titulo": "File:Flag of Belgium (civil).svg",
-   "buscar": "intitle:\"Flag of Belgium (civil)\" svg"
-  },
-  {
-   "id": "q25",
-   "titulo": "File:Flag of Vietnam.svg",
-   "buscar": "intitle:\"Flag of Vietnam\" svg"
-  },
-  {
-   "id": "q26",
-   "titulo": "File:Flag of Dominica.svg",
-   "buscar": "intitle:\"Flag of Dominica\" svg"
-  },
-  {
-   "id": "q27",
-   "titulo": "File:Flag of Eswatini.svg",
-   "buscar": "intitle:\"Flag of Eswatini\" svg"
-  },
-  {
-   "id": "q28",
-   "titulo": "File:Flag of Mongolia.svg",
-   "buscar": "intitle:\"Flag of Mongolia\" svg"
-  },
-  {
-   "id": "q29",
-   "titulo": "File:Flag of Seychelles.svg",
-   "buscar": "intitle:\"Flag of Seychelles\" svg"
-  },
-  {
-   "id": "q30",
-   "titulo": "File:Flag of Kyrgyzstan.svg",
-   "buscar": "intitle:\"Flag of Kyrgyzstan\" svg"
+   "id": "q05c",
+   "buscar": "HAL 9000 Kubrick exhibition"
   }
  ]
 }

@@ -1,0 +1,47 @@
+name: Prueba letra
+# Prueba única: ¿Whisper detecta que el recorte canta el título? (rama temporal)
+on:
+  push:
+    branches: [prueba-descarga]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", ref: canciones-idioma-letra, path: privado, sparse-checkout: trivia}
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: aprobaciones
+          path: aprob
+          sparse-checkout: |
+            publicacion/canciones/156.mp3
+            publicacion/canciones/157.mp3
+            publicacion/canciones/151.mp3
+            publicacion/canciones/148.mp3
+            publicacion/canciones/149.mp3
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null && python -m pip install -q numpy faster-whisper
+      - name: Letra
+        run: |
+          cd privado/trivia && python3 - <<'PY'
+          import canciones as c
+          from pathlib import Path
+          A = Path("../../aprob/publicacion/canciones")
+          prueba = [("156", "The Cure", "Boys Don't Cry", "en", 80.85), ("157", "a-ha", "Take On Me", "en", None),
+                    ("151", "Shakira", "Hips Don't Lie", "en", None), ("148", "The Weeknd", "Blinding Lights", "en", None),
+                    ("149", "Dua Lipa", "Levitating", "en", None)]
+          for mid, art, tit, idi, viejo in prueba:
+              f = A / f"{mid}.mp3"
+              if viejo is not None:
+                  t = c.letra(f, viejo, 6, idi); print(f"{tit} desde {viejo} (el del video): «{t}» revela={c.revela(t, tit)}")
+              d = {"artista": art, "titulo": tit, "idioma": idi}
+              r = c.elegir_desde(f, d, "titulo"); print(f"{tit}: elegido {r}")
+              if r: print("   se oye:", c.letra(f, r[0], 6, idi))
+          PY

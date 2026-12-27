@@ -1,91 +1,53 @@
 {
- "lote": "quizzario_virales02",
+ "lote": "quizzario_fiestas01",
  "imagenes": [
   {
-   "id": "m4",
-   "buscar": "molasses 1919 Boston firehouse damage"
+   "id": "q01a",
+   "buscar": "fireworks new year celebration night sky"
   },
   {
-   "id": "m5",
-   "buscar": "\"molasses\" 1919 Boston Globe front page"
+   "id": "q01b",
+   "buscar": "New Year fireworks Sydney"
   },
   {
-   "id": "m6",
-   "buscar": "molasses disaster 1919 aftermath police"
+   "id": "q01c",
+   "buscar": "fireworks display crowd"
   },
   {
-   "id": "m7",
-   "buscar": "molasses 1919 Commercial Street Boston tank"
+   "id": "q02a",
+   "buscar": "broken plates pile"
   },
   {
-   "id": "m8",
-   "buscar": "Boston molasses 1919 harbor view"
+   "id": "q02b",
+   "buscar": "broken plate shards ceramic"
   },
   {
-   "id": "m9",
-   "buscar": "\"Boston molasses\" -intitle:BostonMolassesDisaster -intitle:train"
+   "id": "q02c",
+   "buscar": "smashed plates"
   },
   {
-   "id": "tierra",
-   "titulo": "File:The Earth seen from Apollo 17.jpg"
+   "id": "q03a",
+   "buscar": "Adoration of the Magi Bartolomé Esteban Murillo"
   },
   {
-   "id": "luna",
-   "titulo": "File:FullMoon2010.jpg"
+   "id": "q03b",
+   "buscar": "Adoration of the Magi painting Rubens"
   },
   {
-   "id": "mercurio",
-   "titulo": "File:Mercury in true color.jpg",
-   "buscar": "MESSENGER Mercury globe true color"
+   "id": "q03c",
+   "buscar": "Magi mosaic Ravenna Sant'Apollinare Nuovo"
   },
   {
-   "id": "venus",
-   "titulo": "File:Venus-real color.jpg",
-   "buscar": "Venus real color Mariner 10 globe"
+   "id": "q04a",
+   "buscar": "Rosca de Reyes Mexico"
   },
   {
-   "id": "marte",
-   "titulo": "File:OSIRIS Mars true color.jpg",
-   "buscar": "Mars true color globe OSIRIS"
+   "id": "q04b",
+   "buscar": "Rosca de Reyes"
   },
   {
-   "id": "jupiter",
-   "titulo": "File:Jupiter and its shrunken Great Red Spot.jpg",
-   "buscar": "Jupiter full disk Hubble"
-  },
-  {
-   "id": "saturno",
-   "titulo": "File:Saturn during Equinox.jpg",
-   "buscar": "Saturn during Equinox Cassini"
-  },
-  {
-   "id": "urano",
-   "titulo": "File:Uranus2.jpg",
-   "buscar": "Uranus Voyager 2 globe"
-  },
-  {
-   "id": "neptuno",
-   "titulo": "File:Neptune Full.jpg",
-   "buscar": "Neptune full Voyager 2 globe"
-  },
-  {
-   "id": "iss",
-   "titulo": "File:International Space Station after undocking of STS-132.jpg",
-   "buscar": "International Space Station after undocking STS-132"
-  },
-  {
-   "id": "everest",
-   "titulo": "File:Mt. Everest from Gokyo Ri November 5, 2012.jpg",
-   "buscar": "Mount Everest seen from Gokyo Ri"
-  },
-  {
-   "id": "borde",
-   "titulo": "File:Top of Atmosphere.jpg",
-   "buscar": "atmosphere edge of space Earth limb ISS photograph"
-  },
-  {
-   "id": "avion",
-   "buscar": "airliner cruising contrail from above clouds"
+   "id": "q04c",
+   "buscar": "roscón de reyes"
   }
  ]
 }

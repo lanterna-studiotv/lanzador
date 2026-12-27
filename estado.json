@@ -219,12 +219,7 @@
    "cuando": "2026-12-27T18:01:31Z"
   }
  },
- "avisos": [
-  {
-   "texto": "⚠️ Falló «Producir trivia» (quizzario-banderas02) en el paso «¿Ya se mandó a aprobar tal cual?». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52146729422",
-   "fecha": "2026-12-27T17:46:48Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

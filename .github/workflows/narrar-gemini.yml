@@ -1,14 +1,14 @@
 name: Narrar video narrado (voz cómica, Gemini)
 # Narra cada parte <ep>/voz/*.txt de un video «cine» con Gemini TTS (laboratorio/narrar_gemini.py, cuota gratis de la API de
 # Gemini; decisión del dueño, 27/12/2026) y deja <parte>.wav y .json en la rama de voces. Con «muestras» (voces separadas por
-# coma) narra solo la primera parte con cada voz (<parte>_<voz>.wav), para elegir. Todo en una máquina y en orden: la cuota
-# gratis tiene pocos pedidos por minuto.
+# coma) narra solo la primera parte con cada voz (<parte>_<voz>.wav), para elegir. Sin muestras, narra todo el video en UN pedido
+# (misma toma) y lo corta en partes. Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
 on:
   workflow_dispatch:
     inputs:
       ep: {description: "Carpeta del video (trivia/...)", required: true}
       rama: {description: "Rama de voces (voces-...)", required: true}
-      voz: {description: "Voz de Gemini (Puck, Fenrir, Sadachbia…)", required: false, default: "Puck"}
+      voz: {description: "Voz de Gemini (Sadachbia es la elegida por el dueño)", required: false, default: "Sadachbia"}
       muestras: {description: "Voces a probar con la primera parte (opcional, separadas por coma)", required: false, default: ""}
 permissions:
   contents: read
@@ -32,7 +32,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Instalar
-        run: python -m pip install -q faster-whisper
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q faster-whisper
       - name: Narrar
         working-directory: privado
         run: |
@@ -42,7 +44,7 @@ jobs:
             p=$(echo "$partes" | head -1); n=$(basename "$p" .txt)
             for v in ${MUESTRAS//,/ }; do python laboratorio/narrar_gemini.py "$p" salida/voz "${n}_${v}" "$v"; sleep 8; done
           else
-            for p in $partes; do python laboratorio/narrar_gemini.py "$p" salida/voz "$(basename "$p" .txt)" "$VOZ"; sleep 8; done
+            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # una sola toma: la voz no cambia entre partes
           fi
       - name: Entregar
         if: always()

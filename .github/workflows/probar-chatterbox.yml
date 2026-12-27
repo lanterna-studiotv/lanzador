@@ -1,0 +1,36 @@
+name: Probar voz Chatterbox
+# Prueba de Chatterbox Multilingual (local, licencia MIT, sin cuota) con la voz de la casa: deja dos versiones del mismo texto
+# en la rama de voces indicada, para compararlas con Gemini. Solo prueba: no se usa en producción hasta que el dueño la apruebe.
+on:
+  workflow_dispatch:
+    inputs:
+      rama: {description: "Rama de voces (voces-...)", required: true, default: "voces-prueba-chatterbox"}
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      RAMA: ${{ inputs.rama }}
+    steps:
+      - name: Validar
+        run: '[[ "$RAMA" =~ ^voces-[a-z0-9-]+$ ]] || { echo "pedido inválido"; exit 1; }'
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "laboratorio\nestudio/voces"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Instalar
+        run: |
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q chatterbox-tts soundfile
+      - name: Narrar
+        working-directory: privado
+        run: python laboratorio/probar_chatterbox.py laboratorio/chatterbox_prueba.txt salida/voz
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: bash laboratorio/entregar.sh "$RAMA" salida/voz "Prueba Chatterbox"

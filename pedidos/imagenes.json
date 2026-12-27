@@ -2,52 +2,32 @@
  "lote": "quizzario_fiestas01",
  "imagenes": [
   {
-   "id": "q01a",
-   "buscar": "fireworks new year celebration night sky"
+   "id": "q01d",
+   "buscar": "fireworks"
   },
   {
-   "id": "q01b",
-   "buscar": "New Year fireworks Sydney"
+   "id": "q01e",
+   "buscar": "New Year's Eve fireworks"
   },
   {
-   "id": "q01c",
-   "buscar": "fireworks display crowd"
+   "id": "q01f",
+   "buscar": "fireworks 2020 night"
   },
   {
-   "id": "q02a",
-   "buscar": "broken plates pile"
+   "id": "q02d",
+   "buscar": "broken plate"
   },
   {
-   "id": "q02b",
-   "buscar": "broken plate shards ceramic"
+   "id": "q02e",
+   "buscar": "broken crockery"
   },
   {
-   "id": "q02c",
-   "buscar": "smashed plates"
+   "id": "q02f",
+   "buscar": "broken dishes"
   },
   {
-   "id": "q03a",
-   "buscar": "Adoration of the Magi Bartolomé Esteban Murillo"
-  },
-  {
-   "id": "q03b",
-   "buscar": "Adoration of the Magi painting Rubens"
-  },
-  {
-   "id": "q03c",
-   "buscar": "Magi mosaic Ravenna Sant'Apollinare Nuovo"
-  },
-  {
-   "id": "q04a",
-   "buscar": "Rosca de Reyes Mexico"
-  },
-  {
-   "id": "q04b",
-   "buscar": "Rosca de Reyes"
-  },
-  {
-   "id": "q04c",
-   "buscar": "roscón de reyes"
+   "id": "q02g",
+   "buscar": "broken china porcelain shards"
   }
  ]
 }

@@ -1,0 +1,70 @@
+name: Buscar y traer videos libres
+# Pedido: pedidos/videos.json {"lote": "...", "buscar": ["..."]} deja un catálogo de videos libres de Wikimedia Commons (título, licencia,
+# tamaño, duración y una miniatura); {"lote": "...", "traer": [{"id", "titulo", "desde", "dura"}]} baja esos tramos en 1080p, sin audio.
+on:
+  push:
+    paths: ["pedidos/videos.json"]
+permissions:
+  contents: read
+concurrency: {group: "videos-${{ github.ref }}", cancel-in-progress: false}
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lanzador }
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+      - name: Commons
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.parse, urllib.request
+          P = json.load(open("lanzador/pedidos/videos.json")); out = f"out/{P['lote']}"; os.makedirs(out, exist_ok=True)
+          UA = {"User-Agent": "Quizzario/1.0 (canal educativo de trivia)"}
+          LIBRES = re.compile(r"(public domain|^pd\b|cc0|cc[- ]by(-sa)?[- ]\d)", re.I)
+          def bajar(u, t=180): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+          def api(**p):
+              for k in range(4):
+                  try: return json.loads(bajar("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(p, format="json")), 60))
+                  except Exception as e: print("reintento", e); time.sleep(5 * (k + 1))
+              return {}
+          def ficha(titulos):
+              r = api(action="query", titles="|".join(titulos), prop="videoinfo", viprop="url|extmetadata|size|mime|derivatives", viurlwidth=400, viextmetadatafilter="LicenseShortName|Artist")
+              for p in r.get("query", {}).get("pages", {}).values():
+                  if "videoinfo" not in p: continue
+                  v = p["videoinfo"][0]; md = v.get("extmetadata", {})
+                  yield {"titulo": p["title"], "licencia": md.get("LicenseShortName", {}).get("value", ""), "autor": re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip(),
+                         "ancho": v.get("width", 0), "alto": v.get("height", 0), "dura": round(v.get("duration", 0), 1), "pagina": v.get("descriptionurl"), "mini": v.get("thumburl"), "url": v["url"], "der": v.get("derivatives", [])}
+          cat, vistos = [], set()
+          for q in P.get("buscar", []):
+              hay = []
+              for _ in range(3):
+                  hay = [x["title"] for x in api(action="query", list="search", srnamespace=6, srlimit=12, srsearch=q + " filetype:video").get("query", {}).get("search", [])]
+                  if hay: break
+                  time.sleep(3)
+              hay = [h for h in hay if h not in vistos]; vistos.update(hay); n = 0
+              for v in (ficha(hay) if hay else []):
+                  if not LIBRES.search(v["licencia"]) or v["ancho"] < 1200 or v["ancho"] < v["alto"] or v["dura"] < 3: continue
+                  v["q"] = q; v.pop("der"); v.pop("url"); n += 1; v["n"] = len(cat)
+                  try: open(f"{out}/{len(cat):03d}.jpg", "wb").write(bajar(v["mini"], 60))
+                  except Exception as e: print("sin miniatura", v["titulo"], e)
+                  cat.append(v)
+              print(q, len(hay), "candidatos,", n, "sirven"); time.sleep(1)
+          if P.get("buscar"): json.dump(cat, open(f"{out}/catalogo.json", "w"), ensure_ascii=False, indent=1)
+          for it in P.get("traer", []):
+              try:
+                  v = next(ficha([it["titulo"]])); assert LIBRES.search(v["licencia"]), v["licencia"]
+                  op = [d for d in v["der"] if d.get("width") and 1200 <= d["width"] <= 1920] or [{"src": v["url"], "width": v["ancho"]}]
+                  src = max(op, key=lambda d: d["width"])["src"]; data = bajar(src, 600); open("t.bin", "wb").write(data)
+                  subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(it.get("desde", 0)), "-t", str(it.get("dura", 8)), "-i", "t.bin", "-an", "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30",
+                                  "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", f"{out}/{it['id']}.mp4"], check=True)
+                  json.dump({k: v[k] for k in ("titulo", "licencia", "autor", "pagina")}, open(f"{out}/{it['id']}.json", "w"), ensure_ascii=False, indent=1); print("ok", it["id"], v["ancho"])
+              except Exception as e: print("FALLA", it["id"], repr(e))
+          PY
+      - name: Entregar
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+        run: |
+          git clone -q --depth 1 -b imagenes-libres "https://x-access-token:${GH_TOKEN}@github.com/tommycass/content-platform.git" privado
+          cp -r out/* privado/ && cd privado && git config user.name lanzador && git config user.email lanzador@users.noreply.github.com
+          git add -A && git commit -qm "Videos libres" && for i in 1 2 3; do git push -q origin imagenes-libres && break; git pull -q --rebase origin imagenes-libres; done

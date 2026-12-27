@@ -18,7 +18,7 @@ jobs:
       - name: Commons
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, time, urllib.parse, urllib.request
+          import json, os, re, socket, subprocess, time, urllib.parse, urllib.request
           P = json.load(open("lanzador/pedidos/videos.json")); out = f"out/{P['lote']}"; os.makedirs(out, exist_ok=True)
           UA = {"User-Agent": "Quizzario/1.0 (canal educativo de trivia)"}
           LIBRES = re.compile(r"(public domain|^pd\b|cc0|cc[- ]by(-sa)?[- ]\d)", re.I)
@@ -35,9 +35,10 @@ jobs:
                   v = p["videoinfo"][0]; md = v.get("extmetadata", {})
                   yield {"titulo": p["title"], "licencia": md.get("LicenseShortName", {}).get("value", ""), "autor": re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip(),
                          "ancho": v.get("width", 0), "alto": v.get("height", 0), "dura": round(v.get("duration", 0), 1), "pagina": v.get("descriptionurl"), "mini": v.get("thumburl"), "url": v["url"], "der": v.get("derivatives", [])}
-          cat, vistos = [], set()
+          cat, vistos, inicio = [], set(), time.time()
           for q in P.get("buscar", []):
               hay = []
+              if time.time() - inicio > 480: print("sin tiempo para", q); continue
               for _ in range(3):
                   hay = [x["title"] for x in api(action="query", list="search", srnamespace=6, srlimit=12, srsearch=q + " filetype:video").get("query", {}).get("search", [])]
                   if hay: break
@@ -46,10 +47,10 @@ jobs:
               for v in (ficha(hay) if hay else []):
                   if not LIBRES.search(v["licencia"]) or v["ancho"] < 1200 or v["ancho"] < v["alto"] or v["dura"] < 3: continue
                   v["q"] = q; v.pop("der"); v.pop("url"); n += 1; v["n"] = len(cat)
-                  try: open(f"{out}/{len(cat):03d}.jpg", "wb").write(bajar(v["mini"], 60))
+                  try: open(f"{out}/{len(cat):03d}.jpg", "wb").write(bajar(v["mini"], 12))
                   except Exception as e: print("sin miniatura", v["titulo"], e)
                   cat.append(v)
-              print(q, len(hay), "candidatos,", n, "sirven"); time.sleep(1)
+              print(round(time.time() - inicio), q, len(hay), "candidatos,", n, "sirven", flush=True); time.sleep(1)
           if P.get("buscar"): json.dump(cat, open(f"{out}/catalogo.json", "w"), ensure_ascii=False, indent=1)
           for it in P.get("traer", []):
               try:

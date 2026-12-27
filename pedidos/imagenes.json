@@ -2,188 +2,164 @@
  "lote": "quizzario_harry01",
  "imagenes": [
   {
-   "id": "castillo1",
-   "buscar": "Hogwarts Castle Universal Islands of Adventure"
+   "id": "castillo6",
+   "buscar": "Hogwarts Castle"
   },
   {
-   "id": "castillo2",
-   "buscar": "Hogwarts castle Universal Studios Japan"
+   "id": "castillo7",
+   "buscar": "Hogwarts Castle Orlando"
   },
   {
-   "id": "castillo3",
-   "buscar": "Hogwarts model Warner Bros Studio Tour London"
+   "id": "castillo8",
+   "buscar": "Hogwarts Osaka"
   },
   {
-   "id": "castillo4",
-   "buscar": "Hogwarts castle night Wizarding World"
+   "id": "castillo9",
+   "buscar": "Hogwarts studio tour"
   },
   {
-   "id": "castillo5",
-   "buscar": "Hogwarts Castle Universal Studios Hollywood"
+   "id": "tren4",
+   "buscar": "Hogwarts Express"
   },
   {
-   "id": "tren1",
-   "buscar": "Hogwarts Express Warner Bros Studio Tour"
+   "id": "anden2",
+   "buscar": "Platform 9¾"
   },
   {
-   "id": "tren2",
-   "buscar": "Hogwarts Express 5972 Olton Hall"
+   "id": "callejon3",
+   "buscar": "Diagon Alley studio tour"
   },
   {
-   "id": "tren3",
-   "buscar": "Hogwarts Express Universal Orlando"
+   "id": "callejon4",
+   "buscar": "Diagon Alley Orlando"
   },
   {
-   "id": "anden",
-   "buscar": "Platform 9 3/4 King's Cross trolley"
+   "id": "dragon",
+   "buscar": "Gringotts dragon"
   },
   {
-   "id": "callejon1",
-   "buscar": "Diagon Alley Warner Bros Studio Tour"
+   "id": "radcliffe3",
+   "buscar": "Daniel Radcliffe"
   },
   {
-   "id": "callejon2",
-   "buscar": "Diagon Alley Gringotts dragon Universal Orlando"
+   "id": "radcliffe4",
+   "buscar": "Daniel Radcliffe Comic-Con"
   },
   {
-   "id": "comedor",
-   "buscar": "Great Hall Warner Bros Studio Tour London Harry Potter"
+   "id": "watson2",
+   "buscar": "Emma Watson"
   },
   {
-   "id": "radcliffe1",
-   "buscar": "Daniel Radcliffe 2009"
+   "id": "grint2",
+   "buscar": "Rupert Grint"
   },
   {
-   "id": "radcliffe2",
-   "buscar": "Daniel Radcliffe premiere Harry Potter"
+   "id": "potter",
+   "buscar": "Harry Potter studio tour"
   },
   {
-   "id": "watson1",
-   "buscar": "Emma Watson 2010 premiere Harry Potter"
+   "id": "potter2",
+   "buscar": "Harry Potter exhibition costumes"
   },
   {
-   "id": "grint1",
-   "buscar": "Rupert Grint 2011"
+   "id": "potter3",
+   "buscar": "Harry Potter cosplay"
   },
   {
-   "id": "trio",
-   "buscar": "Daniel Radcliffe Emma Watson Rupert Grint"
+   "id": "varita3",
+   "buscar": "Harry Potter wands"
   },
   {
-   "id": "varita1",
-   "buscar": "Harry Potter wand"
+   "id": "quidditch3",
+   "buscar": "Quidditch"
   },
   {
-   "id": "varita2",
-   "buscar": "Elder wand Harry Potter studio tour"
+   "id": "snitch2",
+   "buscar": "Quidditch snitch"
   },
   {
-   "id": "espejo",
-   "buscar": "Mirror of Erised"
+   "id": "escoba",
+   "buscar": "Nimbus 2000"
   },
   {
-   "id": "quidditch1",
-   "buscar": "Quidditch Harry Potter studio tour broomsticks Nimbus"
+   "id": "cuaron2",
+   "buscar": "Alfonso Cuaron"
   },
   {
-   "id": "quidditch2",
-   "buscar": "quidditch match muggle"
+   "id": "zimmer2",
+   "buscar": "Hans Zimmer"
   },
   {
-   "id": "giratiempo",
-   "buscar": "Time-Turner Harry Potter"
+   "id": "buho2",
+   "buscar": "Bubo scandiacus"
   },
   {
-   "id": "snitch",
-   "buscar": "Golden Snitch"
+   "id": "rata2",
+   "buscar": "Rattus norvegicus pet"
   },
   {
-   "id": "privet",
-   "buscar": "Privet Drive Harry Potter studio"
+   "id": "henderson2",
+   "buscar": "Shirley Henderson actress"
   },
   {
-   "id": "carta",
-   "buscar": "Hogwarts acceptance letter Harry Potter"
+   "id": "rowling2",
+   "buscar": "J. K. Rowling"
   },
   {
-   "id": "dementor",
-   "buscar": "Dementor Harry Potter"
+   "id": "libros2",
+   "buscar": "Harry Potter book"
   },
   {
-   "id": "diario",
-   "buscar": "Tom Riddle diary Harry Potter"
+   "id": "libros3",
+   "buscar": "Harry Potter novels shelf"
   },
   {
-   "id": "horrocrux",
-   "buscar": "Horcrux Harry Potter studio tour"
+   "id": "hipogrifo",
+   "buscar": "Buckbeak"
   },
   {
-   "id": "cuaron",
-   "buscar": "Alfonso Cuarón"
+   "id": "voldemort2",
+   "buscar": "Voldemort"
   },
   {
-   "id": "lithgow",
-   "buscar": "John Lithgow"
+   "id": "sauco",
+   "buscar": "Elder Wand"
   },
   {
-   "id": "zimmer",
-   "buscar": "Hans Zimmer concert"
+   "id": "dementor2",
+   "buscar": "Dementor"
   },
   {
-   "id": "buho",
-   "buscar": "snowy owl portrait"
+   "id": "avion",
+   "buscar": "airplane window wing clouds"
   },
   {
-   "id": "rata",
-   "buscar": "brown rat pet"
+   "id": "espejo2",
+   "buscar": "antique mirror ornate frame"
   },
   {
-   "id": "henderson",
-   "buscar": "Shirley Henderson"
+   "id": "reloj",
+   "buscar": "hourglass sand"
   },
   {
-   "id": "rowling",
-   "buscar": "J. K. Rowling 2010"
+   "id": "diario2",
+   "buscar": "old leather diary"
   },
   {
-   "id": "libros",
-   "buscar": "Harry Potter books"
+   "id": "fenix",
+   "buscar": "Fawkes phoenix Harry Potter"
   },
   {
-   "id": "hugo",
-   "buscar": "Hugo Award trophy"
+   "id": "maquillaje",
+   "buscar": "makeup artist brush film set"
   },
   {
-   "id": "buckbeak",
-   "buscar": "Buckbeak Harry Potter studio tour"
+   "id": "pelicula",
+   "buscar": "35mm film reel projector"
   },
   {
-   "id": "aragog",
-   "buscar": "Aragog Harry Potter studio tour"
-  },
-  {
-   "id": "cabana",
-   "buscar": "Hagrid's hut Harry Potter"
-  },
-  {
-   "id": "puerta",
-   "buscar": "old wooden door lock castle"
-  },
-  {
-   "id": "disfraces",
-   "buscar": "Gryffindor uniform costumes Harry Potter exhibition"
-  },
-  {
-   "id": "voldemort",
-   "buscar": "Voldemort Harry Potter exhibition"
-  },
-  {
-   "id": "mapa",
-   "buscar": "Marauder's Map"
-  },
-  {
-   "id": "copa",
-   "buscar": "Triwizard Cup Goblet of Fire studio tour"
+   "id": "sobre",
+   "buscar": "wax seal letter envelope"
   }
  ]
 }

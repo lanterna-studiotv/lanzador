@@ -203,9 +203,21 @@
    "visto": "2026-12-27T16:40:19Z",
    "flujo": "aprobacion.yml",
    "que": "cancelada"
+  },
+  "52146729422.1": {
+   "visto": "2026-12-27T17:43:44Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 52146729422,
+   "cuando": "2026-12-27T17:45:30Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia» (quizzario-banderas02) en el paso «¿Ya se mandó a aprobar tal cual?». Lo reintento solo (intento 2 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52146729422",
+   "fecha": "2026-12-27T17:43:45Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

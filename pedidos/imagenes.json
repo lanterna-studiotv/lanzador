@@ -1,141 +1,205 @@
 {
- "lote": "quizzario_harry01",
+ "lote": "quizzario_juegos01",
  "imagenes": [
   {
-   "id": "castillo6",
-   "buscar": "Hogwarts castle filetype:bitmap filew:>1200"
+   "id": "arcade",
+   "buscar": "arcade hall video games neon filetype:bitmap filew:>1200"
   },
   {
-   "id": "castillo7",
-   "buscar": "Hogwarts castle night filetype:bitmap filew:>1200"
+   "id": "arcade2",
+   "buscar": "arcade cabinets row filetype:bitmap filew:>1200"
   },
   {
-   "id": "castillo9",
-   "buscar": "Hogwarts model studio tour filetype:bitmap filew:>1200"
+   "id": "snes",
+   "buscar": "Super Nintendo console controller filetype:bitmap filew:>1200"
   },
   {
-   "id": "tren4",
-   "buscar": "Hogwarts Express locomotive filetype:bitmap filew:>1200"
+   "id": "nes",
+   "buscar": "Nintendo Entertainment System console filetype:bitmap filew:>1200"
   },
   {
-   "id": "anden2",
-   "buscar": "King's Cross Platform 9 3/4 filetype:bitmap filew:>1200"
+   "id": "gameboy",
+   "buscar": "Game Boy Tetris filetype:bitmap filew:>1200"
   },
   {
-   "id": "callejon3",
-   "buscar": "Diagon Alley studio tour filetype:bitmap filew:>1200"
+   "id": "pacman",
+   "buscar": "Pac-Man arcade machine filetype:bitmap filew:>1200"
   },
   {
-   "id": "dragon",
-   "buscar": "Gringotts dragon filetype:bitmap filew:>1200"
+   "id": "dk",
+   "buscar": "Donkey Kong arcade cabinet filetype:bitmap filew:>1200"
   },
   {
-   "id": "watson2",
-   "buscar": "Emma Watson filetype:bitmap filew:>1200"
+   "id": "et",
+   "buscar": "Atari E.T. Alamogordo cartridges excavation filetype:bitmap filew:>1200"
   },
   {
-   "id": "watson3",
-   "buscar": "Emma Watson 2012 filetype:bitmap filew:>1200"
+   "id": "et2",
+   "buscar": "Atari video game burial filetype:bitmap filew:>1200"
   },
   {
-   "id": "grint2",
-   "buscar": "Rupert Grint filetype:bitmap filew:>1200"
+   "id": "ps1",
+   "buscar": "PlayStation SCPH-1000 console filetype:bitmap filew:>1200"
   },
   {
-   "id": "radcliffe4",
-   "buscar": "Daniel Radcliffe 2012 filetype:bitmap filew:>1200"
+   "id": "ps3",
+   "buscar": "PlayStation 3 cluster supercomputer filetype:bitmap filew:>1200"
   },
   {
-   "id": "potter2",
-   "buscar": "Harry Potter exhibition costume filetype:bitmap filew:>1200"
+   "id": "ps3b",
+   "buscar": "PlayStation 3 console filetype:bitmap filew:>1200"
   },
   {
-   "id": "quidditch3",
-   "buscar": "quidditch tournament filetype:bitmap filew:>1200"
+   "id": "nintendohq",
+   "buscar": "Nintendo headquarters Kyoto 1889 filetype:bitmap filew:>1200"
   },
   {
-   "id": "snitch2",
-   "buscar": "golden snitch filetype:bitmap filew:>1200"
+   "id": "hanafuda",
+   "buscar": "Nintendo hanafuda cards filetype:bitmap filew:>1200"
   },
   {
-   "id": "escoba",
-   "buscar": "Nimbus 2000 broom filetype:bitmap filew:>1200"
+   "id": "miami",
+   "buscar": "Miami Ocean Drive night neon filetype:bitmap filew:>1200"
   },
   {
-   "id": "cuaron2",
-   "buscar": "Alfonso Cuarón filetype:bitmap filew:>1200"
+   "id": "miami2",
+   "buscar": "Miami Beach skyline sunset filetype:bitmap filew:>1200"
   },
   {
-   "id": "buho2",
-   "buscar": "Bubo scandiacus filetype:bitmap filew:>1200"
+   "id": "fortnite",
+   "buscar": "Fortnite World Cup stadium filetype:bitmap filew:>1200"
   },
   {
-   "id": "rata2",
-   "buscar": "pet rat filetype:bitmap filew:>1200"
+   "id": "esports",
+   "buscar": "esports arena crowd stage filetype:bitmap filew:>1200"
   },
   {
-   "id": "rowling2",
-   "buscar": "J. K. Rowling filetype:bitmap filew:>1200"
+   "id": "minecon",
+   "buscar": "Minecon crowd filetype:bitmap filew:>1200"
   },
   {
-   "id": "libros2",
-   "buscar": "Harry Potter books filetype:bitmap filew:>1200"
+   "id": "minecraft",
+   "buscar": "Minecraft creeper statue filetype:bitmap filew:>1200"
   },
   {
-   "id": "hipogrifo",
-   "buscar": "Buckbeak filetype:bitmap filew:>1200"
+   "id": "lego",
+   "buscar": "Minecraft exhibition filetype:bitmap filew:>1200"
   },
   {
-   "id": "voldemort2",
-   "buscar": "Voldemort filetype:bitmap filew:>1200"
+   "id": "sonic",
+   "buscar": "Sonic the Hedgehog statue filetype:bitmap filew:>1200"
   },
   {
-   "id": "avion",
-   "buscar": "airplane window wing filetype:bitmap filew:>1200"
+   "id": "mario",
+   "buscar": "Super Mario statue Nintendo filetype:bitmap filew:>1200"
   },
   {
-   "id": "espejo2",
-   "buscar": "antique mirror frame filetype:bitmap filew:>1200"
+   "id": "supernw",
+   "buscar": "Super Nintendo World Universal Studios filetype:bitmap filew:>1200"
   },
   {
-   "id": "reloj",
-   "buscar": "hourglass filetype:bitmap filew:>1200"
+   "id": "pokemon",
+   "buscar": "Pokemon Center store Pikachu filetype:bitmap filew:>1200"
   },
   {
-   "id": "diario2",
-   "buscar": "old diary book filetype:bitmap filew:>1200"
+   "id": "pikachu",
+   "buscar": "Pikachu parade Yokohama filetype:bitmap filew:>1200"
   },
   {
-   "id": "fenix",
-   "buscar": "Fawkes Harry Potter filetype:bitmap filew:>1200"
+   "id": "genesis",
+   "buscar": "Sega Mega Drive console filetype:bitmap filew:>1200"
   },
   {
-   "id": "maquillaje",
-   "buscar": "makeup artist film filetype:bitmap filew:>1200"
+   "id": "mir",
+   "buscar": "Mir space station filetype:bitmap filew:>1200"
   },
   {
-   "id": "sobre",
-   "buscar": "wax seal envelope filetype:bitmap filew:>1200"
+   "id": "gameboy2",
+   "buscar": "Game Boy console filetype:bitmap filew:>1200"
   },
   {
-   "id": "comedor2",
-   "buscar": "Great Hall Harry Potter studio filetype:bitmap filew:>1200"
+   "id": "copen",
+   "buscar": "Copenhagen Nyhavn aerial filetype:bitmap filew:>1200"
   },
   {
-   "id": "bano",
-   "buscar": "Harry Potter studio tour bathroom filetype:bitmap filew:>1200"
+   "id": "phone",
+   "buscar": "playing mobile game smartphone filetype:bitmap filew:>1200"
   },
   {
-   "id": "giratiempo2",
-   "buscar": "Time-Turner filetype:bitmap filew:>1200"
+   "id": "guia",
+   "buscar": "telephone directory book open filetype:bitmap filew:>1200"
   },
   {
-   "id": "espada",
-   "buscar": "sword of Gryffindor filetype:bitmap filew:>1200"
+   "id": "lara",
+   "buscar": "Tomb Raider Lara Croft cosplay filetype:bitmap filew:>1200"
   },
   {
-   "id": "robert",
-   "buscar": "Warner Bros Studio Tour London Harry Potter filetype:bitmap filew:>1200"
+   "id": "assassin",
+   "buscar": "Assassin's Creed cosplay filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "gamer",
+   "buscar": "gaming keyboard RGB computer filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "ardilla",
+   "buscar": "red squirrel close filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "erizo",
+   "buscar": "hedgehog close up filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "conejo",
+   "buscar": "rabbit close up filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "gato",
+   "buscar": "cat meowing close up filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "cartas",
+   "buscar": "money dollars bills pile filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "miyamoto",
+   "buscar": "Shigeru Miyamoto filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "kart",
+   "buscar": "Mario Kart arcade filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "controller",
+   "buscar": "video game controller hands playing filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "gamescom",
+   "buscar": "Gamescom crowd filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "roblox",
+   "buscar": "Roblox filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "gta",
+   "buscar": "Grand Theft Auto filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "universidad",
+   "buscar": "university graduation caps filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "policia",
+   "buscar": "police car night lights filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "carpintero",
+   "buscar": "construction site steel girders filetype:bitmap filew:>1200"
+  },
+  {
+   "id": "cerdo",
+   "buscar": "pig face close up filetype:bitmap filew:>1200"
   }
  ]
 }

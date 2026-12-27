@@ -242,6 +242,11 @@
    "visto": "2026-12-27T20:48:28Z",
    "flujo": "medios.yml",
    "que": "avisada"
+  },
+  "52139115020.1": {
+   "visto": "2026-12-27T21:00:37Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

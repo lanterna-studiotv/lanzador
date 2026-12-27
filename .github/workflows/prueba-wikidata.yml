@@ -1,0 +1,33 @@
+name: Prueba wikidata
+# Prueba única: años de canciones desde Wikidata (rama temporal)
+on:
+  push:
+    branches: [prueba-descarga]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: canciones-auto
+          path: privado
+          sparse-checkout: trivia
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -q numpy
+      - name: Años
+        run: |
+          cd privado/trivia && python3 - <<'PY'
+          import json, canciones as c
+          cat = json.load(open("canciones_catalogo.json"))["canciones"][:40]
+          ok = 0
+          for x in cat:
+              r = c.anio_wikidata(x["artista"], x["titulo"]); ok += bool(r)
+              print(f"{x['artista']} - {x['titulo']}: {r}  (catálogo: {x.get('anio')})")
+          print("con año:", ok, "de", len(cat))
+          PY

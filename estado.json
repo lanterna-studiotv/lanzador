@@ -237,9 +237,19 @@
    "visto": "2026-12-27T20:38:28Z",
    "flujo": "medios.yml",
    "que": "avisada"
+  },
+  "52168169146.1": {
+   "visto": "2026-12-27T20:48:28Z",
+   "flujo": "medios.yml",
+   "que": "avisada"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Medios para videos narrados» en el paso «Fotos de películas (medio «escenas»): el mejor cuadro de cada tráiler, a main». Este no lo reintento solo. Para relanzarlo, abrí la corrida y tocá «Re-run failed jobs».\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52168169146",
+   "fecha": "2026-12-27T20:48:29Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-27"

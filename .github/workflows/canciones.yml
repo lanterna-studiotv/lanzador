@@ -1,0 +1,101 @@
+name: Canciones de Telegram
+# Lo lanza la escucha de Telegram (estudio/canciones.py del privado) cuando el dueño toca «🎬 Armar episodio».
+# Arma trivia/canciones_<lote>/ con las canciones guardadas en la rama privada 'aprobaciones' (trivia/canciones.py: elige
+# la parte más reconocible de cada una y arma las rondas), lo sube a main del privado y lanza "Producir trivia", que narra,
+# renderiza y manda el video a Telegram para aprobar. Los audios nunca se guardan en este repo público: los mandados por
+# Telegram están en la rama privada 'aprobaciones' y los que bajó la PC del dueño, en el repo privado quizzario-canciones.
+on:
+  workflow_dispatch:
+    inputs:
+      lote: {description: "Lote de canciones (AAAAMMDD-HHMMSS)", required: true}
+permissions:
+  contents: read
+  actions: write
+concurrency: {group: "canciones-${{ inputs.lote }}", cancel-in-progress: false}
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+      LOTE: ${{ inputs.lote }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          path: privado
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          ref: aprobaciones
+          path: aprob
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q numpy pillow mido requests
+      - name: Traer los audios que bajó la PC (repo de canciones; solo los de este lote)
+        env:
+          CANCIONES_TOKEN: ${{ secrets.CANCIONES_TOKEN }}
+        run: |
+          [[ "$LOTE" =~ ^[0-9]{8}-[0-9]{6}$ ]] || { echo "lote inválido"; exit 1; }
+          for i in 1 2 3 4 5 6; do [ -f "aprob/publicacion/canciones/lote_$LOTE.json" ] && break; sleep 20; git -C aprob pull -q origin aprobaciones || true; done
+          python3 - > faltan.txt <<'PY'
+          import json, os, pathlib
+          c = pathlib.Path("aprob/publicacion/canciones"); L = json.loads((c / f"lote_{os.environ['LOTE']}.json").read_text())
+          for m in L["canciones"]:
+              d = json.loads((c / f"{m}.json").read_text())
+              if not (c / d["archivo"]).is_file(): print(f"audios/{d['archivo']}")
+          PY
+          if [ -s faltan.txt ]; then
+            [ -n "$CANCIONES_TOKEN" ] || { echo "falta el secreto CANCIONES_TOKEN"; exit 1; }
+            git clone -q --depth 1 --filter=blob:none --no-checkout "https://x-access-token:${CANCIONES_TOKEN}@github.com/tommycass/quizzario-canciones" canciones
+            git -C canciones sparse-checkout set --no-cone $(cat faltan.txt) && git -C canciones checkout -q
+            echo "CANCIONES_AUDIOS=$PWD/canciones/audios" >> "$GITHUB_ENV"
+          fi
+      - name: Elegir estribillos y armar las rondas
+        run: |
+          python privado/trivia/canciones.py aprob/publicacion/canciones "$LOTE" privado | tee armado.txt
+          grep -E '^(EP|SLUG)=' armado.txt >> "$GITHUB_ENV"
+      - name: Subir el episodio al privado
+        working-directory: privado
+        run: |
+          git config user.name claude; git config user.email noreply@anthropic.com
+          for f in "$EP"/img/*_melodia.wav; do               # el clip va comprimido (Opus 192k: ~10 veces menos); el render lo descomprime
+            ffmpeg -v error -y -i "$f" -c:a libopus -b:a 192k "${f%.wav}.ogg" && rm "$f"
+          done
+          git add "$EP" && git commit -qm "Canciones por Telegram: ${EP#trivia/}"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main || true; done
+          exit 1
+      - name: Marcar el lote como armado
+        working-directory: aprob
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          f = pathlib.Path(f"publicacion/canciones/lote_{os.environ['LOTE']}.json"); d = json.loads(f.read_text())
+          d.update(estado="armado", ep=os.environ["EP"], slug=os.environ["SLUG"]); f.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+          for mid in d["canciones"]:
+              g = pathlib.Path(f"publicacion/canciones/{mid}.json"); c = json.loads(g.read_text()); c["estado"] = "usada"
+              g.write_text(json.dumps(c, ensure_ascii=False, indent=1))
+          PY
+          git config user.name claude; git config user.email noreply@anthropic.com
+          git add publicacion/canciones && git commit -qm "Canciones: lote $LOTE armado"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:aprobaciones && exit 0; git pull -q --rebase origin aprobaciones || true; done
+          exit 1
+      - name: Producir (narrar, renderizar y mandar a aprobar)
+        run: gh workflow run producir-trivia.yml -R "${{ github.repository }}" -f ep="$EP" -f slug="$SLUG"
+      - name: Avisar si algo falló
+        if: failure()
+        working-directory: privado
+        run: |
+          python3 - <<'PY'
+          import os
+          from estudio import telegram as tg
+          tg.enviar(f"⚠️ No pude armar el episodio de canciones ({os.environ['LOTE']}). Lo reviso; las canciones siguen guardadas.\n"
+                    f"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+          PY

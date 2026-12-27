@@ -1,0 +1,68 @@
+name: Traer grabaciones libres
+# Baja grabaciones de Wikimedia Commons (solo dominio público o licencias libres) con autor, fecha y licencia, y las
+# deja en la rama sonidos-libres del repositorio privado. Pedido: {"lote", "sonidos": [{"id", "titulo" | "buscar", "max"}]}
+# Con "listar": true solo muestra los candidatos en el registro. Pocas descargas por pedido y espaciadas: Commons corta a quien abusa.
+on:
+  push:
+    paths: [pedidos/sonidos.json]
+  workflow_dispatch:
+concurrency: { group: traer-sonidos, cancel-in-progress: false }
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lanzador }
+      - name: Bajar de Wikimedia Commons
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.error, urllib.parse, urllib.request
+          P = json.load(open("lanzador/pedidos/sonidos.json")); lote = P["lote"]
+          os.makedirs(f"out/{lote}", exist_ok=True)
+          UA = {"User-Agent": "Quizzario/1.0 (canal educativo de trivia)"}
+          def abrir(url):
+              for intento in range(3):
+                  try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+                  except urllib.error.HTTPError as e:
+                      if e.code != 429 or intento == 2: raise
+                      espera = int(e.headers.get("Retry-After") or 0) if (e.headers.get("Retry-After") or "0").isdigit() else 0
+                      print("Commons pide esperar", espera or 120); time.sleep(min(max(espera, 120), 300))
+          def api(params): return json.loads(abrir("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(params, format="json"))))
+          LIBRES = re.compile(r"(public domain|^pd\b|cc0|cc[- ]by(-sa)?[- ]\d)", re.I)
+          limpio = lambda md, c: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", md.get(c, {}).get("value", ""))).strip()[:300]
+          for it in P["sonidos"]:
+              cands = [it["titulo"]] if it.get("titulo") else []
+              if it.get("buscar"):
+                  r = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": 15, "srsearch": it["buscar"] + " filetype:audio"})
+                  cands += [x["title"] for x in r.get("query", {}).get("search", [])]
+              n = 0
+              for t in cands:
+                  r = api({"action": "query", "titles": t, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
+                           "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription"})
+                  pg = next(iter(r["query"]["pages"].values()))
+                  if "imageinfo" not in pg: continue
+                  ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = limpio(md, "LicenseShortName")
+                  if not LIBRES.search(lic) or ii["size"] > 25e6: print("no sirve", t, "|", lic, "|", ii["size"]); continue
+                  if P.get("listar"):
+                      print("hay", it["id"], "|", t, "|", lic, "|", limpio(md, "DateTimeOriginal")[:30], "|", limpio(md, "Artist")[:60], "|", limpio(md, "ImageDescription")[:110]); n += 1; continue
+                  base = f"out/{lote}/{it['id']}_{n}"
+                  open(base + os.path.splitext(urllib.parse.urlparse(ii["url"]).path)[1].lower(), "wb").write(abrir(ii["url"]))
+                  json.dump({"titulo": t, "licencia": lic, "autor": limpio(md, "Artist"), "fecha": limpio(md, "DateTimeOriginal"),
+                             "descripcion": limpio(md, "ImageDescription"), "pagina": ii.get("descriptionurl")}, open(base + ".json", "w"), ensure_ascii=False, indent=1)
+                  print("ok", it["id"], "|", t, "|", lic); n += 1; time.sleep(20)
+                  if n >= it.get("max", 1): break
+              if not n: print("SIN SONIDO", it["id"])
+          PY
+      - name: Entregar
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+        run: |
+          [ -n "$(find out -type f 2>/dev/null)" ] || exit 0
+          R="https://x-access-token:${GH_TOKEN}@github.com/tommycass/content-platform.git"
+          if git clone -q --depth 1 -b sonidos-libres "$R" privado; then :; else
+            git clone -q --depth 1 "$R" privado && cd privado && git checkout -q --orphan sonidos-libres && git rm -rqf . && cd ..; fi
+          cp -r out/* privado/
+          cd privado && git config user.name lanzador && git config user.email lanzador@users.noreply.github.com
+          git add -A && git commit -qm "Grabaciones libres" && for i in 1 2 3; do git push -q origin sonidos-libres && break; git pull -q --rebase origin sonidos-libres; done

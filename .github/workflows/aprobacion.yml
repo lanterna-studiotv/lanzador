@@ -20,6 +20,8 @@ jobs:
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       GH_TOKEN: ${{ github.token }}
+      CANCIONES_TOKEN: ${{ secrets.CANCIONES_TOKEN }}
+      CANCIONES_DIR: ${{ github.workspace }}/canciones
     steps:
       - uses: actions/checkout@v4
         with: {path: lanzador}
@@ -34,6 +36,16 @@ jobs:
           token: ${{ secrets.PRIVADO_TOKEN }}
           ref: aprobaciones
           path: aprob
+      - uses: actions/checkout@v4                 # canciones que baja la PC del dueño (estudio/canciones.py, estudio/bajador.py)
+        continue-on-error: true                    # sin ese repo o sin su token, lo demás de la escucha sigue igual
+        with:
+          repository: tommycass/quizzario-canciones
+          token: ${{ secrets.CANCIONES_TOKEN }}
+          path: canciones
+          filter: blob:none
+          sparse-checkout: |
+            pedidos
+            estado
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: python -m pip install -q requests
@@ -49,9 +61,11 @@ jobs:
             while [ $(date +%s) -lt $fin ]; do
               git pull -q origin main 2>/dev/null || true                      # el código nuevo entra sin reiniciar
               (cd ../aprob && git pull -q --rebase origin aprobaciones 2>/dev/null) || true   # videos nuevos para mandar
+              [ -d ../canciones/.git ] && (cd ../canciones && git pull -q --rebase origin HEAD 2>/dev/null) || true   # lo que bajó la PC
               python -m estudio.aprobacion revisar ../aprob/publicacion > /tmp/rev.txt 2>&1 || true; r=$(tail -1 /tmp/rev.txt); echo "$(date -u +%H:%M:%S) $r"
+              [ -d ../canciones/.git ] && (cd ../canciones && git add -A pedidos && ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Pedidos de canciones" && (git push -q origin HEAD || (git pull -q --rebase origin HEAD && git push -q origin HEAD))) || true
               grep -v "^pendientes$\|^sin_pendientes$" /tmp/rev.txt | tail -20 >> ../aprob/publicacion/escucha.log || true
-              (cd ../aprob && for f in publicacion/*/estado.json publicacion/correcciones.json publicacion/imagenes publicacion/escucha.log; do [ -e "$f" ] && git add "$f"; done; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
+              (cd ../aprob && for f in publicacion/*/estado.json publicacion/correcciones.json publicacion/imagenes publicacion/canciones publicacion/escucha.log; do [ -e "$f" ] && git add "$f"; done; ! git diff --cached --quiet && git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Aprobación: respuesta" && (git push -q origin HEAD:aprobaciones || (git pull -q --rebase origin aprobaciones && git push -q origin HEAD:aprobaciones))) || true
               # lo aprobado se publica en el momento: el cron de publicar.yml se atrasa horas. Se relanza si aparece
               # otra aprobación y, mientras algo siga sin terminar (cupo de YouTube, portadas de Shorts), una vez por hora.
               aprobados=$(grep -lE '"estado": "aprobado"|"portadas_pendientes": true' ../aprob/publicacion/*/estado.json 2>/dev/null | tr '\n' ' ' || true)

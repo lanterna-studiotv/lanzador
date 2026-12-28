@@ -1,10 +1,97 @@
 {
- "lote": "piedra01_comico",
+ "lote": "artistas01",
  "imagenes": [
-  {"id": "flamel_lapida", "buscar": "Nicolas Flamel tombstone Cluny"},
-  {"id": "flamel_casa", "buscar": "Maison de Nicolas Flamel rue de Montmorency"},
-  {"id": "flamel_grabado", "buscar": "Nicolas Flamel portrait engraving"},
-  {"id": "huevos", "buscar": "eggs carton dozen"},
-  {"id": "lechero", "buscar": "milkman delivering milk bottles England"}
+  {
+   "id": "adele",
+   "buscar": "intitle:\"Adele\" performing OR portrait OR concert"
+  },
+  {
+   "id": "amy_winehouse",
+   "buscar": "intitle:\"Amy Winehouse\" performing OR portrait OR concert"
+  },
+  {
+   "id": "bad_bunny",
+   "buscar": "intitle:\"Bad Bunny\" performing OR portrait OR concert"
+  },
+  {
+   "id": "britney_spears",
+   "buscar": "intitle:\"Britney Spears\" performing OR portrait OR concert"
+  },
+  {
+   "id": "dua_lipa",
+   "buscar": "intitle:\"Dua Lipa\" performing OR portrait OR concert"
+  },
+  {
+   "id": "ed_sheeran",
+   "buscar": "intitle:\"Ed Sheeran\" performing OR portrait OR concert"
+  },
+  {
+   "id": "lady_gaga",
+   "buscar": "intitle:\"Lady Gaga\" performing OR portrait OR concert"
+  },
+  {
+   "id": "madonna",
+   "buscar": "intitle:\"Madonna\" performing OR portrait OR concert"
+  },
+  {
+   "id": "michael_jackson",
+   "buscar": "intitle:\"Michael Jackson\" performing OR portrait OR concert"
+  },
+  {
+   "id": "rosalia",
+   "buscar": "intitle:\"Rosalía\" performing OR portrait OR concert"
+  },
+  {
+   "id": "shakira",
+   "buscar": "intitle:\"Shakira\" performing OR portrait OR concert"
+  },
+  {
+   "id": "taylor_swift",
+   "buscar": "intitle:\"Taylor Swift\" performing OR portrait OR concert"
+  },
+  {
+   "id": "the_weeknd",
+   "buscar": "intitle:\"The Weeknd\" performing OR portrait OR concert"
+  },
+  {
+   "id": "whitney_houston",
+   "buscar": "intitle:\"Whitney Houston\" performing OR portrait OR concert"
+  },
+  {
+   "id": "bruno_mars",
+   "buscar": "intitle:\"Bruno Mars\" performing OR portrait OR concert"
+  },
+  {
+   "id": "queen",
+   "buscar": "intitle:\"Freddie Mercury\" performing OR portrait OR concert"
+  },
+  {
+   "id": "nirvana",
+   "buscar": "intitle:\"Kurt Cobain\" performing OR portrait OR concert"
+  },
+  {
+   "id": "bon_jovi",
+   "buscar": "intitle:\"Jon Bon Jovi\" performing OR portrait OR concert"
+  },
+  {
+   "id": "cyndi_lauper",
+   "buscar": "intitle:\"Cyndi Lauper\" performing OR portrait OR concert"
+  },
+  {
+   "id": "gustavo_cerati",
+   "buscar": "intitle:\"Gustavo Cerati\" performing OR portrait OR concert"
+  },
+  {
+   "id": "selena",
+   "buscar": "intitle:\"Selena Quintanilla\" performing OR portrait OR concert"
+  },
+  {
+   "id": "luis_fonsi",
+   "buscar": "intitle:\"Luis Fonsi\" performing OR portrait OR concert"
+  },
+  {
+   "id": "gloria_gaynor",
+   "buscar": "intitle:\"Gloria Gaynor\" performing OR portrait OR concert"
+  }
  ]
 }

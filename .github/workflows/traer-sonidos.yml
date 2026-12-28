@@ -14,7 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: lanzador }
+      # sin pedido (lanzado a mano sin pedidos/sonidos.json) no hay nada que traer: termina bien, sin falla ni reintentos
+      - name: ¿Hay pedido?
+        id: hay
+        run: |
+          if [ -f lanzador/pedidos/sonidos.json ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "No hay pedidos/sonidos.json, nada que traer."; fi
       - name: Bajar de Wikimedia Commons
+        if: steps.hay.outputs.si == 'true'
         run: |
           python3 - <<'PY'
           import json, os, re, time, urllib.error, urllib.parse, urllib.request
@@ -55,7 +61,7 @@ jobs:
               if not n: print("SIN SONIDO", it["id"])
           PY
       - name: Entregar
-        if: always()
+        if: always() && steps.hay.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
         run: |

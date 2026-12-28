@@ -252,6 +252,11 @@
    "visto": "2026-12-27T23:02:51Z",
    "flujo": "narrar-gemini.yml",
    "que": "avisada"
+  },
+  "52170692564.1": {
+   "visto": "2026-12-28T00:57:19Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

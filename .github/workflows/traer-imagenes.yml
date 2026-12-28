@@ -26,6 +26,11 @@ jobs:
           LIBRES = re.compile(r"(public domain|^pd\b|cc0|cc[- ]by(-sa)?[- ]\d)", re.I)
           for it in P["imagenes"]:
               cands = [it["titulo"]] if it.get("titulo") else []
+              if it.get("wiki"):                          # la foto principal del artículo de Wikipedia (suele ser un buen retrato libre)
+                  for lang in ("en", "es"):
+                      q = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "prop": "pageimages", "piprop": "name", "redirects": 1, "titles": it["wiki"], "format": "json"})
+                      pg = next(iter(json.load(urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=60))["query"]["pages"].values()))
+                      if pg.get("pageimage"): cands.append("File:" + pg["pageimage"])
               if it.get("buscar"):
                   r = api({"action": "query", "list": "search", "srnamespace": 6, "srlimit": 10, "srsearch": it["buscar"]})
                   cands += [x["title"] for x in r.get("query", {}).get("search", [])]

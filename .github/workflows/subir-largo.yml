@@ -16,7 +16,7 @@ concurrency: {group: subir-largo, cancel-in-progress: false}
 jobs:
   subir:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}      # si no, su credencial le gana al token del repo privado
@@ -41,6 +41,22 @@ jobs:
           cat largo/partes/completo.mp4.* > completo.mp4
           echo "$(cat largo/partes/completo.sha256 | cut -d' ' -f1)  completo.mp4" | sha256sum -c -
           gh release view "$S" -R tommycass/content-platform > /dev/null 2>&1 || gh release create "$S" -R tommycass/content-platform --title "$S" --notes "Calidad final para publicar"
-          gh release upload "$S" completo.mp4 -R tommycass/content-platform --clobber
+          # subida directa por la API (gh release upload se colgó 30 min con 227 MB): con límite de tiempo y reintentos
+          ID=$(gh api "repos/tommycass/content-platform/releases/tags/$S" --jq .id)
+          for viejo in $(gh api "repos/tommycass/content-platform/releases/$ID/assets" --jq '.[] | select(.name=="completo.mp4") | .id'); do
+            gh api -X DELETE "repos/tommycass/content-platform/releases/assets/$viejo"
+          done
+          ok=""
+          for i in 1 2 3; do
+            if curl -sS --fail --max-time 900 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: video/mp4" \
+                 --data-binary @completo.mp4 "https://uploads.github.com/repos/tommycass/content-platform/releases/$ID/assets?name=completo.mp4" \
+                 -o subida.json -w "HTTP %{http_code} · %{size_upload} bytes · %{time_total} s\n"; then ok=1; break; fi
+            sleep 20
+            for viejo in $(gh api "repos/tommycass/content-platform/releases/$ID/assets" --jq '.[] | select(.name=="completo.mp4") | .id'); do
+              gh api -X DELETE "repos/tommycass/content-platform/releases/assets/$viejo"
+            done
+          done
+          [ -n "$ok" ] || { echo "no se pudo subir"; exit 1; }
+          jq '{name, size, state}' subida.json
           git -C largo push -q origin --delete "$R"
           echo "subido $S"

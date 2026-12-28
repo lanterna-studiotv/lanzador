@@ -3,95 +3,123 @@
  "imagenes": [
   {
    "id": "adele",
-   "buscar": "intitle:\"Adele\" performing OR portrait OR concert"
+   "wiki": "Adele"
   },
   {
    "id": "amy_winehouse",
-   "buscar": "intitle:\"Amy Winehouse\" performing OR portrait OR concert"
+   "wiki": "Amy Winehouse"
   },
   {
    "id": "bad_bunny",
-   "buscar": "intitle:\"Bad Bunny\" performing OR portrait OR concert"
+   "wiki": "Bad Bunny"
   },
   {
    "id": "britney_spears",
-   "buscar": "intitle:\"Britney Spears\" performing OR portrait OR concert"
+   "wiki": "Britney Spears"
   },
   {
    "id": "dua_lipa",
-   "buscar": "intitle:\"Dua Lipa\" performing OR portrait OR concert"
+   "wiki": "Dua Lipa"
   },
   {
    "id": "ed_sheeran",
-   "buscar": "intitle:\"Ed Sheeran\" performing OR portrait OR concert"
+   "wiki": "Ed Sheeran"
   },
   {
    "id": "lady_gaga",
-   "buscar": "intitle:\"Lady Gaga\" performing OR portrait OR concert"
+   "wiki": "Lady Gaga"
   },
   {
    "id": "madonna",
-   "buscar": "intitle:\"Madonna\" performing OR portrait OR concert"
+   "wiki": "Madonna"
   },
   {
    "id": "michael_jackson",
-   "buscar": "intitle:\"Michael Jackson\" performing OR portrait OR concert"
+   "wiki": "Michael Jackson"
   },
   {
    "id": "rosalia",
-   "buscar": "intitle:\"Rosalía\" performing OR portrait OR concert"
+   "wiki": "Rosalía (singer)"
   },
   {
    "id": "shakira",
-   "buscar": "intitle:\"Shakira\" performing OR portrait OR concert"
+   "wiki": "Shakira"
   },
   {
    "id": "taylor_swift",
-   "buscar": "intitle:\"Taylor Swift\" performing OR portrait OR concert"
+   "wiki": "Taylor Swift"
   },
   {
    "id": "the_weeknd",
-   "buscar": "intitle:\"The Weeknd\" performing OR portrait OR concert"
+   "wiki": "The Weeknd"
   },
   {
    "id": "whitney_houston",
-   "buscar": "intitle:\"Whitney Houston\" performing OR portrait OR concert"
+   "wiki": "Whitney Houston"
   },
   {
    "id": "bruno_mars",
-   "buscar": "intitle:\"Bruno Mars\" performing OR portrait OR concert"
+   "wiki": "Bruno Mars"
   },
   {
    "id": "queen",
-   "buscar": "intitle:\"Freddie Mercury\" performing OR portrait OR concert"
+   "wiki": "Freddie Mercury"
   },
   {
    "id": "nirvana",
-   "buscar": "intitle:\"Kurt Cobain\" performing OR portrait OR concert"
+   "wiki": "Kurt Cobain"
   },
   {
    "id": "bon_jovi",
-   "buscar": "intitle:\"Jon Bon Jovi\" performing OR portrait OR concert"
+   "wiki": "Jon Bon Jovi"
   },
   {
    "id": "cyndi_lauper",
-   "buscar": "intitle:\"Cyndi Lauper\" performing OR portrait OR concert"
+   "wiki": "Cyndi Lauper"
   },
   {
    "id": "gustavo_cerati",
-   "buscar": "intitle:\"Gustavo Cerati\" performing OR portrait OR concert"
+   "wiki": "Gustavo Cerati"
   },
   {
    "id": "selena",
-   "buscar": "intitle:\"Selena Quintanilla\" performing OR portrait OR concert"
+   "wiki": "Selena (singer)"
   },
   {
    "id": "luis_fonsi",
-   "buscar": "intitle:\"Luis Fonsi\" performing OR portrait OR concert"
+   "wiki": "Luis Fonsi"
   },
   {
    "id": "gloria_gaynor",
-   "buscar": "intitle:\"Gloria Gaynor\" performing OR portrait OR concert"
+   "wiki": "Gloria Gaynor"
+  },
+  {
+   "id": "coldplay",
+   "wiki": "Chris Martin"
+  },
+  {
+   "id": "u2",
+   "wiki": "Bono"
+  },
+  {
+   "id": "the_killers",
+   "wiki": "Brandon Flowers"
+  },
+  {
+   "id": "spice_girls",
+   "wiki": "Spice Girls"
+  },
+  {
+   "id": "the_cure",
+   "wiki": "Robert Smith (musician)"
+  },
+  {
+   "id": "soda_stereo",
+   "wiki": "Soda Stereo"
+  },
+  {
+   "id": "a_ha",
+   "wiki": "Morten Harket"
   }
  ]
 }

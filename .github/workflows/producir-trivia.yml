@@ -1,7 +1,7 @@
 name: Producir trivia
 run-name: ${{ inputs.slug && format('Producir trivia · {0}', inputs.slug) || '' }}      # vigia.py lee el slug de acá
 # Pedido: pedidos/trivia.json {"ep": "trivia/ep02", "slug": "quizzario-ep02"}
-# Narra las partes que falten (voz fija es_quiz_nativa), renderiza el episodio y sus Shorts, sube la calidad
+# Narra las partes que falten, renderiza el episodio y sus Shorts, sube la calidad
 # final a un release del repo privado y deja el paquete de aprobación en la rama aprobaciones (Telegram lo
 # manda solo). Todo idempotente: lo ya hecho no se repite, y un episodio que no cambió desde que se mandó a aprobar no
 # se vuelve a renderizar ni a mandar (trivia/huella.py). {"forzar": true} en el pedido lo rehace igual.
@@ -12,6 +12,9 @@ on:
     inputs:      # opcional: lo usa canciones.yml; sin datos se lee pedidos/trivia.json como siempre
       ep: {description: "Carpeta del episodio (trivia/...)", required: false, default: ""}
       slug: {description: "Slug (quizzario-...)", required: false, default: ""}
+# Voz: Sadachbia (Gemini), el episodio entero en un pedido (laboratorio/narrar_trivia_gemini.py); si se agotan sus dos modelos,
+# todo con la voz local es_quiz_nativa. Nunca se mezclan. Van directo con la local los que ya la tienen, canciones y películas por su música (casi no
+# se habla) y los que digan "voz": "local" en meta.json.
 permissions:
   contents: read
 # Un pedido por rama a la vez: así una producción larga no cancela ni frena la de otra rama
@@ -22,6 +25,8 @@ jobs:
     outputs:
       nuevo: ${{ steps.n.outputs.nuevo }}
       partes: ${{ steps.p.outputs.partes }}
+      todas: ${{ steps.p.outputs.todas }}
+      gemini: ${{ steps.p.outputs.gemini }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
@@ -79,21 +84,71 @@ jobs:
           hechos = set()
           r = subprocess.run(["git", "-C", "privado", "ls-tree", "--name-only", f"origin/{rama}"], capture_output=True, text=True)
           hechos = {x[:-4] for x in r.stdout.split() if x.endswith(".wav")}
-          partes = [{"guion": f"{ep}/voz/{f.name}", "idioma": "es", "nombre": pre + f.stem, "ref": "es_quiz_nativa", "temp": "0.85", "ritmo": "0.75"}
-                    for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt")) if pre + f.stem not in hechos]
+          todas = [{"guion": f"{ep}/voz/{f.name}", "idioma": "es", "nombre": pre + f.stem, "ref": "es_quiz_nativa", "temp": "0.85", "ritmo": "0.75"}
+                   for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt"))]
+          partes = [p for p in todas if p["nombre"] not in hechos]
+          # con qué voz está lo ya narrado: lo que falte va con la misma
+          de = {p["nombre"]: '"gemini:' in subprocess.run(["git", "-C", "privado", "show", f"origin/{rama}:{p['nombre']}.json"], capture_output=True, text=True).stdout
+                for p in todas if p["nombre"] in hechos}
+          if len(set(de.values())) > 1: partes = [p for p in todas if de.get(p["nombre"], True)]      # se cortó al pasar a la local: se termina con la local
+          poca_voz = m.get("voz") == "local" or ep.split("/")[1].startswith(("canciones_", "peliculas_"))
+          gemini = bool(partes) and (all(de.values()) if de else not poca_voz)
+          print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
           print("forzar=" + str(bool(ped.get("forzar"))).lower())
           PY
-  voz:
+  gemini:
     needs: plan
-    if: needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.partes != '[]'
+    if: needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.gemini == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      listo: ${{ steps.narrar.outputs.listo }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q faster-whisper num2words pyyaml numpy
+      - name: Narrar el episodio entero
+        id: narrar
+        working-directory: privado
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EP: ${{ needs.plan.outputs.ep }}
+          RAMA: ${{ needs.plan.outputs.rama }}
+        run: |
+          mkdir -p salida/voz; set -o pipefail
+          # lo que ya se narró (y las tomas ya pedidas) no se vuelve a pedir
+          git fetch -q --depth 1 origin "$RAMA" 2>/dev/null && git archive FETCH_HEAD | tar x -C salida/voz
+          r=0; python laboratorio/narrar_trivia_gemini.py "$EP" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?
+          [ $r = 0 ] && echo "listo=true" >> "$GITHUB_OUTPUT"
+          if [ $r = 3 ]; then echo "::warning::Se agotaron los dos modelos de Sadachbia: sigue la voz local"; echo "listo=false" >> "$GITHUB_OUTPUT"; r=0; fi
+          exit $r
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: |
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh "${{ needs.plan.outputs.rama }}" salida/voz "Voz Sadachbia" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1
+  voz:
+    needs: [plan, gemini]
+    # sin Gemini: lo que falte. Si Gemini falló: todas las partes, para que el video tenga una sola voz
+    if: always() && needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.partes != '[]' && (needs.gemini.result == 'skipped' || needs.gemini.outputs.listo == 'false') && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+        parte: ${{ fromJson(needs.plan.outputs.gemini == 'true' && needs.plan.outputs.todas || needs.plan.outputs.partes) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,8 +178,8 @@ jobs:
           for i in 1 2 3 4 5; do bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
           exit 1      # si no quedó guardada, que se note acá y no en el render
   render:
-    needs: [plan, voz]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.nuevo == 'true' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
+    needs: [plan, gemini, voz]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.gemini.result != 'failure' && needs.plan.outputs.nuevo == 'true' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

@@ -332,9 +332,19 @@
    "visto": "2026-12-29T18:15:47Z",
    "flujo": "producir-trivia.yml",
    "que": "cancelada"
+  },
+  "52583561296.1": {
+   "visto": "2026-12-29T18:18:35Z",
+   "flujo": "producir-trivia.yml",
+   "que": "agotada"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "✋ Un control frenó «Producir trivia» (quizzario-logica02) en el paso «¿Ya se mandó a aprobar tal cual?», antes de cambiar nada. Repetirlo daría lo mismo: lo mira Claude en la próxima revisión diaria.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52583561296",
+   "fecha": "2026-12-29T18:18:36Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-29"

@@ -1,101 +1,53 @@
 {
- "lote": "logica02_fotos2",
+ "lote": "logica02_fotos3",
  "imagenes": [
   {
-   "id": "reloj1",
-   "buscar": "intitle:\"clock face\""
+   "id": "c1",
+   "buscar": "intitle:\"marathon\" start"
   },
   {
-   "id": "reloj2",
-   "buscar": "intitle:\"pocket watch\""
+   "id": "c2",
+   "buscar": "intitle:\"800 metres\" final"
   },
   {
-   "id": "reloj3",
-   "buscar": "intitle:\"clocks\""
+   "id": "c3",
+   "buscar": "intitle:\"1500 metres\" race"
   },
   {
-   "id": "engranaje1",
-   "buscar": "intitle:\"gears\""
+   "id": "c4",
+   "buscar": "intitle:\"100 m\" final athletics sprint"
   },
   {
-   "id": "engranaje2",
-   "buscar": "intitle:\"cogwheels\""
+   "id": "c5",
+   "buscar": "intitle:\"hurdles\" final race"
   },
   {
-   "id": "engranaje3",
-   "buscar": "intitle:\"clockwork\""
+   "id": "c6",
+   "buscar": "intitle:\"cross country\" runners race"
   },
   {
-   "id": "sudoku",
-   "buscar": "intitle:\"sudoku\""
+   "id": "g1",
+   "buscar": "intitle:\"gears\" machine closeup"
   },
   {
-   "id": "pastel1",
-   "buscar": "intitle:\"chocolate cake\""
+   "id": "g2",
+   "buscar": "intitle:\"cog wheels\""
   },
   {
-   "id": "pastel2",
-   "buscar": "intitle:\"birthday cake\""
+   "id": "g3",
+   "buscar": "intitle:\"gear wheels\""
   },
   {
-   "id": "carrera1",
-   "buscar": "intitle:\"100 metres\""
+   "id": "s1",
+   "buscar": "intitle:\"sudoku\" newspaper"
   },
   {
-   "id": "carrera2",
-   "buscar": "intitle:\"sprint finish\""
+   "id": "k1",
+   "buscar": "intitle:\"ropes\" harbour"
   },
   {
-   "id": "carrera3",
-   "buscar": "intitle:\"runners\""
-  },
-  {
-   "id": "cuerda1",
-   "buscar": "intitle:\"ropes\""
-  },
-  {
-   "id": "cuerda2",
-   "buscar": "intitle:\"knot\" rope"
-  },
-  {
-   "id": "ajedrez",
-   "buscar": "intitle:\"chess pieces\""
-  },
-  {
-   "id": "domino",
-   "buscar": "intitle:\"dominoes\""
-  },
-  {
-   "id": "tangram",
-   "buscar": "intitle:\"tangram\""
-  },
-  {
-   "id": "abaco",
-   "buscar": "intitle:\"abacus\""
-  },
-  {
-   "id": "calendario",
-   "buscar": "intitle:\"calendar\" 2026"
-  },
-  {
-   "id": "candado",
-   "buscar": "intitle:\"padlock\""
-  },
-  {
-   "id": "brujula",
-   "buscar": "intitle:\"compass\""
-  },
-  {
-   "id": "giza",
-   "buscar": "intitle:\"pyramids of Giza\""
-  },
-  {
-   "id": "cubos",
-   "buscar": "intitle:\"cubes\" wooden"
-  },
-  {
-   "id": "rompecabezas",
-   "buscar": "intitle:\"jigsaw puzzle\""
+   "id": "k2",
+   "buscar": "intitle:\"mooring ropes\""
   }
  ]
 }

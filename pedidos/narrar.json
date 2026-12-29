@@ -1,45 +1,13 @@
 {
  "partes": [
   {
-   "guion": "trivia/pruebas_voz/r_corta.txt",
+   "guion": "trivia/virales03/voz/pozo.txt",
    "idioma": "es",
-   "nombre": "pv1_r_corta",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/r_numero.txt",
-   "idioma": "es",
-   "nombre": "pv1_r_numero",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/p_corta.txt",
-   "idioma": "es",
-   "nombre": "pv1_p_corta",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/r_signos.txt",
-   "idioma": "es",
-   "nombre": "pv1_r_signos",
-   "ref": "es_quiz_nativa",
-   "temp": "0.85",
-   "ritmo": "0.75"
-  },
-  {
-   "guion": "trivia/pruebas_voz/p_letras.txt",
-   "idioma": "es",
-   "nombre": "pv1_p_letras",
+   "nombre": "vi03_pozo",
    "ref": "es_quiz_nativa",
    "temp": "0.85",
    "ritmo": "0.75"
   }
  ],
- "rama": "voces-quizzario-prueba"
+ "rama": "voces-quizzario-virales03"
 }

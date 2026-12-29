@@ -1,125 +1,41 @@
 {
- "lote": "artistas01",
+ "lote": "quizzario_virales03",
  "imagenes": [
   {
-   "id": "adele",
-   "wiki": "Adele"
+   "id": "tapa",
+   "titulo": "File:Kolskaya-sverhglubokaya-026.jpg"
   },
   {
-   "id": "amy_winehouse",
-   "wiki": "Amy Winehouse"
+   "id": "tapa_lejos",
+   "titulo": "File:Kolskaya-sverhglubokaya-025.jpg"
   },
   {
-   "id": "bad_bunny",
-   "wiki": "Bad Bunny"
+   "id": "ruinas",
+   "titulo": "File:Kolskaya-sverhglubokaya-002.jpg"
   },
   {
-   "id": "britney_spears",
-   "wiki": "Britney Spears"
+   "id": "torre",
+   "titulo": "File:Кольская сверхглубокая скважина.jpg"
   },
   {
-   "id": "dua_lipa",
-   "wiki": "Dua Lipa"
+   "id": "capsula",
+   "titulo": "File:Fenix2.jpg"
   },
   {
-   "id": "ed_sheeran",
-   "wiki": "Ed Sheeran"
+   "id": "rescate",
+   "titulo": "File:Mina San José - Mario Gómez Rescue - Gobierno de Chile.jpg"
   },
   {
-   "id": "lady_gaga",
-   "wiki": "Lady Gaga"
+   "id": "rescate2",
+   "titulo": "File:Jimmy Sanchez (5077271635).jpg"
   },
   {
-   "id": "madonna",
-   "wiki": "Madonna"
+   "id": "canon",
+   "buscar": "Grand Canyon Colorado River Toroweap"
   },
   {
-   "id": "michael_jackson",
-   "wiki": "Michael Jackson"
-  },
-  {
-   "id": "rosalia",
-   "wiki": "Rosalía (singer)"
-  },
-  {
-   "id": "shakira",
-   "wiki": "Shakira"
-  },
-  {
-   "id": "taylor_swift",
-   "wiki": "Taylor Swift"
-  },
-  {
-   "id": "the_weeknd",
-   "wiki": "The Weeknd"
-  },
-  {
-   "id": "whitney_houston",
-   "wiki": "Whitney Houston"
-  },
-  {
-   "id": "bruno_mars",
-   "wiki": "Bruno Mars"
-  },
-  {
-   "id": "queen",
-   "wiki": "Freddie Mercury"
-  },
-  {
-   "id": "nirvana",
-   "wiki": "Kurt Cobain"
-  },
-  {
-   "id": "bon_jovi",
-   "wiki": "Jon Bon Jovi"
-  },
-  {
-   "id": "cyndi_lauper",
-   "wiki": "Cyndi Lauper"
-  },
-  {
-   "id": "gustavo_cerati",
-   "wiki": "Gustavo Cerati"
-  },
-  {
-   "id": "selena",
-   "wiki": "Selena (singer)"
-  },
-  {
-   "id": "luis_fonsi",
-   "wiki": "Luis Fonsi"
-  },
-  {
-   "id": "gloria_gaynor",
-   "wiki": "Gloria Gaynor"
-  },
-  {
-   "id": "coldplay",
-   "wiki": "Chris Martin"
-  },
-  {
-   "id": "u2",
-   "wiki": "Bono"
-  },
-  {
-   "id": "the_killers",
-   "wiki": "Brandon Flowers"
-  },
-  {
-   "id": "spice_girls",
-   "wiki": "Spice Girls"
-  },
-  {
-   "id": "the_cure",
-   "wiki": "Robert Smith (musician)"
-  },
-  {
-   "id": "soda_stereo",
-   "wiki": "Soda Stereo"
-  },
-  {
-   "id": "a_ha",
-   "wiki": "Morten Harket"
+   "id": "canon2",
+   "wiki": "Grand Canyon"
   }
  ]
 }

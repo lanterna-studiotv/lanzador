@@ -1,110 +1,101 @@
 {
- "lote": "logica02_fotos",
+ "lote": "logica02_fotos2",
  "imagenes": [
   {
-   "id": "relojes",
-   "titulo": "relojes",
-   "buscar": "clocks wall antique shop"
+   "id": "reloj1",
+   "buscar": "intitle:\"clock face\""
   },
   {
-   "id": "engranajes",
-   "titulo": "engranajes",
-   "buscar": "gears clockwork closeup"
+   "id": "reloj2",
+   "buscar": "intitle:\"pocket watch\""
   },
   {
-   "id": "rubik",
-   "titulo": "rubik",
-   "buscar": "Rubik's cube scrambled"
+   "id": "reloj3",
+   "buscar": "intitle:\"clocks\""
   },
   {
-   "id": "balanza",
-   "titulo": "balanza",
-   "buscar": "balance scale antique brass"
+   "id": "engranaje1",
+   "buscar": "intitle:\"gears\""
   },
   {
-   "id": "ovejas",
-   "titulo": "ovejas",
-   "buscar": "flock of sheep meadow"
+   "id": "engranaje2",
+   "buscar": "intitle:\"cogwheels\""
+  },
+  {
+   "id": "engranaje3",
+   "buscar": "intitle:\"clockwork\""
   },
   {
    "id": "sudoku",
-   "titulo": "sudoku",
-   "buscar": "sudoku puzzle pencil"
+   "buscar": "intitle:\"sudoku\""
   },
   {
-   "id": "pastel",
-   "titulo": "pastel",
-   "buscar": "chocolate cake slice"
+   "id": "pastel1",
+   "buscar": "intitle:\"chocolate cake\""
   },
   {
-   "id": "carrera",
-   "titulo": "carrera",
-   "buscar": "runners race track finish line"
+   "id": "pastel2",
+   "buscar": "intitle:\"birthday cake\""
   },
   {
-   "id": "cuerdas",
-   "titulo": "cuerdas",
-   "buscar": "ropes knot colorful"
+   "id": "carrera1",
+   "buscar": "intitle:\"100 metres\""
   },
   {
-   "id": "dados",
-   "titulo": "dados",
-   "buscar": "dice closeup"
+   "id": "carrera2",
+   "buscar": "intitle:\"sprint finish\""
+  },
+  {
+   "id": "carrera3",
+   "buscar": "intitle:\"runners\""
+  },
+  {
+   "id": "cuerda1",
+   "buscar": "intitle:\"ropes\""
+  },
+  {
+   "id": "cuerda2",
+   "buscar": "intitle:\"knot\" rope"
   },
   {
    "id": "ajedrez",
-   "titulo": "ajedrez",
-   "buscar": "chess board pieces closeup"
-  },
-  {
-   "id": "piramide",
-   "titulo": "piramide",
-   "buscar": "Great Pyramid of Giza"
-  },
-  {
-   "id": "enigma",
-   "titulo": "enigma",
-   "buscar": "Enigma machine"
-  },
-  {
-   "id": "laberinto",
-   "titulo": "laberinto",
-   "buscar": "hedge maze aerial"
+   "buscar": "intitle:\"chess pieces\""
   },
   {
    "id": "domino",
-   "titulo": "domino",
-   "buscar": "dominoes tiles"
+   "buscar": "intitle:\"dominoes\""
   },
   {
    "id": "tangram",
-   "titulo": "tangram",
-   "buscar": "tangram wooden"
+   "buscar": "intitle:\"tangram\""
   },
   {
    "id": "abaco",
-   "titulo": "abaco",
-   "buscar": "abacus beads"
+   "buscar": "intitle:\"abacus\""
   },
   {
    "id": "calendario",
-   "titulo": "calendario",
-   "buscar": "calendar page closeup"
+   "buscar": "intitle:\"calendar\" 2026"
   },
   {
    "id": "candado",
-   "titulo": "candado",
-   "buscar": "combination lock closeup"
+   "buscar": "intitle:\"padlock\""
   },
   {
    "id": "brujula",
-   "titulo": "brujula",
-   "buscar": "compass direction closeup"
+   "buscar": "intitle:\"compass\""
+  },
+  {
+   "id": "giza",
+   "buscar": "intitle:\"pyramids of Giza\""
   },
   {
    "id": "cubos",
-   "titulo": "cubos",
-   "buscar": "wooden cubes blocks"
+   "buscar": "intitle:\"cubes\" wooden"
+  },
+  {
+   "id": "rompecabezas",
+   "buscar": "intitle:\"jigsaw puzzle\""
   }
  ]
 }

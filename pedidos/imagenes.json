@@ -1,125 +1,110 @@
 {
- "lote": "artistas01",
+ "lote": "logica02_fotos",
  "imagenes": [
   {
-   "id": "adele",
-   "wiki": "Adele"
+   "id": "relojes",
+   "titulo": "relojes",
+   "buscar": "clocks wall antique shop"
   },
   {
-   "id": "amy_winehouse",
-   "wiki": "Amy Winehouse"
+   "id": "engranajes",
+   "titulo": "engranajes",
+   "buscar": "gears clockwork closeup"
   },
   {
-   "id": "bad_bunny",
-   "wiki": "Bad Bunny"
+   "id": "rubik",
+   "titulo": "rubik",
+   "buscar": "Rubik's cube scrambled"
   },
   {
-   "id": "britney_spears",
-   "wiki": "Britney Spears"
+   "id": "balanza",
+   "titulo": "balanza",
+   "buscar": "balance scale antique brass"
   },
   {
-   "id": "dua_lipa",
-   "wiki": "Dua Lipa"
+   "id": "ovejas",
+   "titulo": "ovejas",
+   "buscar": "flock of sheep meadow"
   },
   {
-   "id": "ed_sheeran",
-   "wiki": "Ed Sheeran"
+   "id": "sudoku",
+   "titulo": "sudoku",
+   "buscar": "sudoku puzzle pencil"
   },
   {
-   "id": "lady_gaga",
-   "wiki": "Lady Gaga"
+   "id": "pastel",
+   "titulo": "pastel",
+   "buscar": "chocolate cake slice"
   },
   {
-   "id": "madonna",
-   "wiki": "Madonna"
+   "id": "carrera",
+   "titulo": "carrera",
+   "buscar": "runners race track finish line"
   },
   {
-   "id": "michael_jackson",
-   "wiki": "Michael Jackson"
+   "id": "cuerdas",
+   "titulo": "cuerdas",
+   "buscar": "ropes knot colorful"
   },
   {
-   "id": "rosalia",
-   "wiki": "Rosalía (singer)"
+   "id": "dados",
+   "titulo": "dados",
+   "buscar": "dice closeup"
   },
   {
-   "id": "shakira",
-   "wiki": "Shakira"
+   "id": "ajedrez",
+   "titulo": "ajedrez",
+   "buscar": "chess board pieces closeup"
   },
   {
-   "id": "taylor_swift",
-   "wiki": "Taylor Swift"
+   "id": "piramide",
+   "titulo": "piramide",
+   "buscar": "Great Pyramid of Giza"
   },
   {
-   "id": "the_weeknd",
-   "wiki": "The Weeknd"
+   "id": "enigma",
+   "titulo": "enigma",
+   "buscar": "Enigma machine"
   },
   {
-   "id": "whitney_houston",
-   "wiki": "Whitney Houston"
+   "id": "laberinto",
+   "titulo": "laberinto",
+   "buscar": "hedge maze aerial"
   },
   {
-   "id": "bruno_mars",
-   "wiki": "Bruno Mars"
+   "id": "domino",
+   "titulo": "domino",
+   "buscar": "dominoes tiles"
   },
   {
-   "id": "queen",
-   "wiki": "Freddie Mercury"
+   "id": "tangram",
+   "titulo": "tangram",
+   "buscar": "tangram wooden"
   },
   {
-   "id": "nirvana",
-   "wiki": "Kurt Cobain"
+   "id": "abaco",
+   "titulo": "abaco",
+   "buscar": "abacus beads"
   },
   {
-   "id": "bon_jovi",
-   "wiki": "Jon Bon Jovi"
+   "id": "calendario",
+   "titulo": "calendario",
+   "buscar": "calendar page closeup"
   },
   {
-   "id": "cyndi_lauper",
-   "wiki": "Cyndi Lauper"
+   "id": "candado",
+   "titulo": "candado",
+   "buscar": "combination lock closeup"
   },
   {
-   "id": "gustavo_cerati",
-   "wiki": "Gustavo Cerati"
+   "id": "brujula",
+   "titulo": "brujula",
+   "buscar": "compass direction closeup"
   },
   {
-   "id": "selena",
-   "wiki": "Selena (singer)"
-  },
-  {
-   "id": "luis_fonsi",
-   "wiki": "Luis Fonsi"
-  },
-  {
-   "id": "gloria_gaynor",
-   "wiki": "Gloria Gaynor"
-  },
-  {
-   "id": "coldplay",
-   "wiki": "Chris Martin"
-  },
-  {
-   "id": "u2",
-   "wiki": "Bono"
-  },
-  {
-   "id": "the_killers",
-   "wiki": "Brandon Flowers"
-  },
-  {
-   "id": "spice_girls",
-   "wiki": "Spice Girls"
-  },
-  {
-   "id": "the_cure",
-   "wiki": "Robert Smith (musician)"
-  },
-  {
-   "id": "soda_stereo",
-   "wiki": "Soda Stereo"
-  },
-  {
-   "id": "a_ha",
-   "wiki": "Morten Harket"
+   "id": "cubos",
+   "titulo": "cubos",
+   "buscar": "wooden cubes blocks"
   }
  ]
 }

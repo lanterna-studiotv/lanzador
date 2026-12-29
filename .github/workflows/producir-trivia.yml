@@ -27,6 +27,7 @@ jobs:
       partes: ${{ steps.p.outputs.partes }}
       todas: ${{ steps.p.outputs.todas }}
       gemini: ${{ steps.p.outputs.gemini }}
+      tomas_de: ${{ steps.p.outputs.tomas_de }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
@@ -77,7 +78,7 @@ jobs:
         if: steps.n.outputs.nuevo == 'true'
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
-          import json, subprocess, pathlib
+          import json, re, subprocess, pathlib
           ped = json.load(open("pedidos/trivia.json"))
           ep = ped["ep"]; m = json.load(open(f"privado/{ep}/meta.json"))
           rama = m["rama_voz"]; pre = m["prefijo"]
@@ -93,7 +94,9 @@ jobs:
           if len(set(de.values())) > 1: partes = [p for p in todas if de.get(p["nombre"], True)]      # se cortó al pasar a la local: se termina con la local
           poca_voz = m.get("voz") == "local" or ep.split("/")[1].startswith(("canciones_", "peliculas_"))
           gemini = bool(partes) and (all(de.values()) if de else not poca_voz)
-          print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
+          tomas_de = ped.get("tomas_de", "")      # rama con tomas de Sadachbia ya pedidas, para volver a cortarlas sin gastar cuota
+          assert re.fullmatch(r"(voces-[a-z0-9-]+)?", tomas_de), "tomas_de inválido"
+          print("tomas_de=" + tomas_de); print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
           print("forzar=" + str(bool(ped.get("forzar"))).lower())
@@ -122,8 +125,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EP: ${{ needs.plan.outputs.ep }}
           RAMA: ${{ needs.plan.outputs.rama }}
+          TOMAS_DE: ${{ needs.plan.outputs.tomas_de }}
         run: |
           mkdir -p salida/voz; set -o pipefail
+          [ -z "$TOMAS_DE" ] || { git fetch -q --depth 1 origin "$TOMAS_DE" && git archive FETCH_HEAD | tar x -C salida/voz --wildcards '_toma*'; }
           # lo que ya se narró (y las tomas ya pedidas) no se vuelve a pedir
           git fetch -q --depth 1 origin "$RAMA" 2>/dev/null && git archive FETCH_HEAD | tar x -C salida/voz
           r=0; python laboratorio/narrar_trivia_gemini.py "$EP" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?

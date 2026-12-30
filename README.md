@@ -30,7 +30,7 @@ Los demás (`voz-*`, `narrar-episodio`, `render-episodio`, `video-cpu`, `profund
 ## Fallas
 
 `vigia.py` mira todas las corridas. Los flujos en uso se reintentan solos hasta dos veces (a los 2 y a los 15 minutos), siempre con aviso; los
-de prueba y los episodios de canciones solo se avisan, con el link para relanzarlos. Un aviso que Telegram no acepta queda en cola, abre
+de prueba y los episodios de canciones solo se avisan, con el link para relanzarlos. Si se agotó la cuota diaria de la voz no es una falla: avisa que queda en pausa y sigue solo después de las 5:00 (Argentina). Un aviso que Telegram no acepta queda en cola, abre
 un issue acá y sale apenas el bot vuelve. El estado vive en la rama `vigia-estado`. Pruebas: `python3 -m unittest test_vigia`.
 
 ## Secretos

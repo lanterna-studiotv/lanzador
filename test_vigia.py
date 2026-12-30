@@ -6,7 +6,7 @@ import vigia as v
 
 class Github:
     def __init__(self):
-        self.estado = self.sha = None; self.runs = []; self.acciones = []; self.pedido = {"ep": "trivia/ep02", "slug": "quizzario-ep02"}; self.anotacion = ""; self.paso = "Render"
+        self.estado = self.sha = None; self.runs = []; self.acciones = []; self.pedido = {"ep": "trivia/ep02", "slug": "quizzario-ep02"}; self.anotacion = ""; self.paso = "Render"; self.fin = "cancelled"
 
     def api(self, ruta, datos=None, metodo=None, token=None):
         r = ruta.split(v.REPO + "/")[-1]
@@ -17,7 +17,7 @@ class Github:
             return (200, b64(self.estado), {}) if self.estado is not None else (404, {}, {})
         if r.startswith("contents/pedidos"): return 200, b64(self.pedido), {}
         if r.startswith("actions/runs?"): return 200, {"workflow_runs": self.runs}, {}
-        if "/jobs" in r: return 200, {"jobs": [{"id": 1, "conclusion": "cancelled", "steps": [{"name": self.paso, "conclusion": "failure"}]}]}, {}
+        if "/jobs" in r: return 200, {"jobs": [{"id": 1, "conclusion": self.fin, "steps": [{"name": self.paso, "conclusion": "failure"}]}]}, {}
         if "annotations" in r: return 200, [{"message": self.anotacion}], {}
         if datos is not None or metodo: self.acciones.append((r, datos)); return 201 if "rerun" in r or r == "issues" or "comments" in r else (200 if metodo == "PATCH" else 204), {"number": 4}, {}
         return 200, {"object": {"sha": "m"}}, {}
@@ -53,6 +53,25 @@ class Vigia(unittest.TestCase):
         self.g.paso = "¿Ya se mandó a aprobar tal cual?"
         for _ in range(3): self.pasar(corrida())
         self.assertEqual((self.rerun(), len(self.salio)), ([], 1))
+
+    def test_sin_cuota_espera_a_las_5_sin_gastar_reintentos(self):
+        self.g.fin = "failure"; self.g.anotacion = v.SIN_CUOTA + ": sigue mañana"
+        for _ in range(3): self.assertEqual(self.pasar(corrida(hace=0)) in (0, v.DURACION), True)
+        self.assertEqual((self.rerun(), len(self.salio)), ([], 1)); self.assertIn("en pausa", self.salio[0]); self.assertNotIn("Falló", self.salio[0])
+        f = self.g.estado["corridas"]["1.1"]; self.assertEqual(f["cuando"][11:16], "08:05"); self.assertGreater(f["cuando"], v.iso(v.ahora()))
+        f["cuando"] = v.iso(v.ahora() - dt.timedelta(minutes=1)); self.assertTrue(v.hay()); self.pasar(corrida(hace=0)); self.assertEqual(len(self.rerun()), 1)
+        self.g.anotacion = ""                     # después de la espera, una falla de verdad conserva sus dos reintentos
+        for n in (2, 3, 4): self.pasar(corrida(intento=n))
+        self.assertEqual(len(self.rerun()), 3); self.assertIn("intento 2 de 3", self.salio[1]); self.assertIn("falló 3 veces", self.salio[-1])
+
+    def test_sin_cuota_dos_dias_seguidos_ya_es_falla(self):
+        self.g.fin = "failure"; self.g.anotacion = v.SIN_CUOTA
+        for n in (1, 2, 3): self.pasar(corrida(intento=n))
+        self.assertEqual(["en pausa" in s for s in self.salio], [True, True, False])
+
+    def test_cuota_nueva(self):
+        self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T01:33:00Z"))), "2026-12-30T08:05:00Z")
+        self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T21:00:00Z"))), "2026-12-31T08:05:00Z")
 
     def test_se_recupera(self):
         self.pasar(corrida()); self.pasar(corrida(intento=2, fin="success")); self.pasar(corrida(intento=2, fin="success"))

@@ -54,24 +54,26 @@ class Vigia(unittest.TestCase):
         for _ in range(3): self.pasar(corrida())
         self.assertEqual((self.rerun(), len(self.salio)), ([], 1))
 
-    def test_sin_cuota_espera_a_las_5_sin_gastar_reintentos(self):
+    def test_sin_cuota_espera_sin_gastar_reintentos(self):
         self.g.fin = "failure"; self.g.anotacion = v.SIN_CUOTA + ": sigue mañana"
         for _ in range(3): self.assertEqual(self.pasar(corrida(hace=0)) in (0, v.DURACION), True)
         self.assertEqual((self.rerun(), len(self.salio)), ([], 1)); self.assertIn("en pausa", self.salio[0]); self.assertNotIn("Falló", self.salio[0])
-        f = self.g.estado["corridas"]["1.1"]; self.assertEqual(f["cuando"][11:16], "08:05"); self.assertGreater(f["cuando"], v.iso(v.ahora()))
+        f = self.g.estado["corridas"]["1.1"]; self.assertGreater(f["cuando"], v.iso(v.ahora()))
         f["cuando"] = v.iso(v.ahora() - dt.timedelta(minutes=1)); self.assertTrue(v.hay()); self.pasar(corrida(hace=0)); self.assertEqual(len(self.rerun()), 1)
         self.g.anotacion = ""                     # después de la espera, una falla de verdad conserva sus dos reintentos
         for n in (2, 3, 4): self.pasar(corrida(intento=n))
         self.assertEqual(len(self.rerun()), 3); self.assertIn("intento 2 de 3", self.salio[1]); self.assertIn("falló 3 veces", self.salio[-1])
 
-    def test_sin_cuota_dos_dias_seguidos_ya_es_falla(self):
+    def test_sin_cuota_muchas_veces_avisa_una_y_al_final_ya_es_falla(self):
         self.g.fin = "failure"; self.g.anotacion = v.SIN_CUOTA
-        for n in (1, 2, 3): self.pasar(corrida(intento=n))
-        self.assertEqual(["en pausa" in s for s in self.salio], [True, True, False])
+        for n in (1, 2, 3, 4, 5): self.pasar(corrida(intento=n))
+        self.assertEqual(["en pausa" in s for s in self.salio], [True, False]); self.assertIn("Falló", self.salio[1])
 
     def test_cuota_nueva(self):
         self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T01:33:00Z"))), "2026-12-30T08:05:00Z")
         self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T21:00:00Z"))), "2026-12-31T08:05:00Z")
+        self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T01:33:00Z"), 0)), "2026-12-30T02:33:00Z")
+        self.assertEqual(v.iso(v.cuota_nueva(v.fecha("2026-12-30T07:33:00Z"), 1)), "2026-12-30T08:05:00Z")
 
     def test_se_recupera(self):
         self.pasar(corrida()); self.pasar(corrida(intento=2, fin="success")); self.pasar(corrida(intento=2, fin="success"))

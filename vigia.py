@@ -5,8 +5,8 @@
 
 Qué hace en cada vuelta:
   1. Corridas que fallaron o se pasaron de tiempo: avisa con el link y, si el flujo está en REINTENTOS, repite solo los
-     trabajos que fallaron. Si lo que faltó es la cuota diaria de la voz, no es una falla: avisa que queda en pausa, sigue
-     después de las 5:00 (hora argentina) y no gasta reintentos. Un episodio de canciones nunca se reintenta solo: se avisa y lo relanza el dueño.
+     trabajos que fallaron. Si lo que faltó es la cuota diaria de la voz, no es una falla: avisa una vez que queda
+     en pausa, prueba de nuevo a la hora, a las tres horas y después de las 5:00 (hora argentina), y no gasta reintentos. Un episodio de canciones nunca se reintenta solo: se avisa y lo relanza el dueño.
   2. Escucha de Telegram: si no está encendida, la vuelve a encender (cada vez más espaciado si sigue cayéndose).
   3. Flujos diarios que GitHub no corrió: los lanza.
   4. PRIVADO_TOKEN: avisa 15 días antes de que venza.
@@ -41,7 +41,8 @@ REINTENTOS = {"producir-trivia.yml", "publicar.yml", "comentarios.yml", "estadis
 CONTROLES = {"¿Ya se mandó a aprobar tal cual?", "Revisar textos y reparto de respuestas"}      # frenan a propósito: repetirlos da lo mismo
 SIN_CUOTA = "Cuota diaria de la voz agotada"      # anotación que deja producir-trivia.yml
 CUOTA_NUEVA = (8, 5)                              # hora UTC: Google la renueva a las 8:00 (5:00 en Argentina)
-ESPERAS_CUOTA = 2                                 # días seguidos que se espera la cuota: después se trata como una falla
+ESPERAS_CUOTA = (60, 180)                         # minutos antes de las dos primeras pruebas (el 29/12 volvió a haber a los 18 minutos);
+TOPE_CUOTA = 4                                    # las otras, con la cuota nueva. Después de tantas esperas se trata como una falla
 ESCUCHA = "aprobacion.yml"
 PROPIO = "vigia.yml"
 DIARIOS = {"estadisticas.yml": 30}                # horas máximas sin una corrida
@@ -234,9 +235,11 @@ def se_paso_de_tiempo(run: dict) -> bool:
     return anotado(run, "exceeded the maximum execution time", ("cancelled", "timed_out"))
 
 
-def cuota_nueva(desde: dt.datetime) -> dt.datetime:
+def cuota_nueva(desde: dt.datetime, esperas: int = len(ESPERAS_CUOTA)) -> dt.datetime:
+    """Cuándo probar de nuevo, según cuántas veces ya se esperó: nunca más tarde que la próxima renovación."""
     t = desde.replace(hour=CUOTA_NUEVA[0], minute=CUOTA_NUEVA[1], second=0, microsecond=0)
-    return t if t > desde else t + dt.timedelta(days=1)
+    t = t if t > desde else t + dt.timedelta(days=1)
+    return min(t, desde + dt.timedelta(minutes=ESPERAS_CUOTA[esperas])) if esperas < len(ESPERAS_CUOTA) else t
 
 
 def episodio(run: dict) -> str | None:
@@ -302,10 +305,11 @@ def atender(e: Estado, run: dict) -> None:
             ficha["que"] = "agotada"
             avisar(e, f"✋ Un control frenó {nombre(run)}{donde}, antes de cambiar nada. Repetirlo daría lo mismo: lo mira Claude en la "
                       f"próxima revisión diaria.\n{link}")
-        elif solo and esperas < ESPERAS_CUOTA and run["conclusion"] == "failure" and anotado(run, SIN_CUOTA, ("failure",)):
-            ficha.update(que="reintentar", cuota=True, id=run["id"], cuando=iso(cuota_nueva(fecha(run["updated_at"]))))
-            avisar(e, f"⏸️ {nombre(run)} queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está "
-                      f"guardado y sigue solo después de las 5:00; no hace falta hacer nada.")
+        elif solo and esperas < TOPE_CUOTA and run["conclusion"] == "failure" and anotado(run, SIN_CUOTA, ("failure",)):
+            ficha.update(que="reintentar", cuota=True, id=run["id"], cuando=iso(cuota_nueva(fecha(run["updated_at"]), esperas)))
+            if not esperas:                       # un solo aviso, aunque siga esperando
+                avisar(e, f"⏸️ {nombre(run)} queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está "
+                          f"guardado y sigue solo apenas haya más, a más tardar después de las 5:00; no hace falta hacer nada.")
         elif solo and n <= len(ESPERAS):
             ficha.update(que="reintentar", id=run["id"], cuando=iso(fecha(run["updated_at"]) + dt.timedelta(minutes=ESPERAS[n - 1])))
             avisar(e, f"⚠️ Falló {nombre(run)}{donde}. Lo reintento solo (intento {n + 1} de {len(ESPERAS) + 1}).\n{link}")

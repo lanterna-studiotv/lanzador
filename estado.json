@@ -493,12 +493,7 @@
    "que": "bien"
   }
  },
- "avisos": [
-  {
-   "texto": "✅ «Producir trivia · quizzario-banderas02-v2» (quizzario-banderas02-v2) salió bien en el intento 6.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52669377061",
-   "fecha": "2026-12-30T09:29:34Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

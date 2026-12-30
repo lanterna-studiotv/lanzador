@@ -1,43 +1,4 @@
 {
-<<<<<<< HEAD
- "lote": "quizzario_piedra02",
- "imagenes": [
-  {
-   "id": "gloucester",
-   "buscar": "Gloucester Cathedral cloisters"
-  },
-  {
-   "id": "gloucester2",
-   "buscar": "Gloucester Cathedral cloister"
-  },
-  {
-   "id": "gloucester3",
-   "buscar": "Gloucester Cathedral interior"
-  },
-  {
-   "id": "claustro",
-   "buscar": "Durham Cathedral cloister"
-  },
-  {
-   "id": "bosque",
-   "buscar": "foggy forest"
-  },
-  {
-   "id": "bosque2",
-   "buscar": "forest mist"
-  },
-  {
-   "id": "bosque4",
-   "buscar": "dark woods"
-  },
-  {
-   "id": "fiesta",
-   "buscar": "Great Hall Hogwarts studio"
-  },
-  {
-   "id": "quirrell",
-   "buscar": "purple turban"
-=======
  "lote": "artistas01",
  "imagenes": [
   {
@@ -159,7 +120,6 @@
   {
    "id": "a_ha",
    "wiki": "Morten Harket"
->>>>>>> origin/main
   }
  ]
 }

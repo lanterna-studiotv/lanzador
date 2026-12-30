@@ -140,7 +140,7 @@ jobs:
           [ $r = 0 ] && echo "listo=true" >> "$GITHUB_OUTPUT"
           if [ $r = 3 ]; then echo "::warning::Se agotaron los dos modelos de Sadachbia: sigue la voz local"; echo "listo=false" >> "$GITHUB_OUTPUT"; r=0; fi
           # vigia.py busca este texto: lo deja en pausa hasta la cuota nueva, sin tratarlo como una falla
-          if [ $r != 0 ] && grep -q "cuota del día agotada" salida/voz/_gemini.log; then echo "::error::Cuota diaria de la voz agotada: sigue mañana desde las tomas guardadas"; fi
+          if [ $r != 0 ] && grep -q "cuota del día agotada" salida/voz/_gemini.log; then echo "::error::Cuota diaria de la voz agotada: sigue más tarde desde las tomas guardadas"; fi
           exit $r
       - name: Entregar
         if: always()

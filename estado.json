@@ -378,9 +378,21 @@
    "que": "reintentar",
    "id": 52654024536,
    "cuando": "2026-12-30T01:40:44Z"
+  },
+  "52652276637.1": {
+   "visto": "2026-12-30T01:26:52Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 52652276637,
+   "cuando": "2026-12-30T01:28:04Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia» (quizzario-logica02-v2) en el paso «Narrar el episodio entero». Lo reintento solo (intento 2 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52652276637",
+   "fecha": "2026-12-30T01:26:52Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

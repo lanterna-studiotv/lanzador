@@ -66,7 +66,7 @@ class Vigia(unittest.TestCase):
 
     def test_sin_cuota_muchas_veces_avisa_una_y_al_final_ya_es_falla(self):
         self.g.fin = "failure"; self.g.anotacion = v.SIN_CUOTA
-        for n in (1, 2, 3, 4, 5): self.pasar(corrida(intento=n))
+        for n in range(1, v.TOPE_CUOTA + 2): self.pasar(corrida(intento=n))
         self.assertEqual(["en pausa" in s for s in self.salio], [True, False]); self.assertIn("Falló", self.salio[1])
 
     def test_cuota_nueva(self):

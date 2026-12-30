@@ -2,7 +2,7 @@ name: Narrar video narrado (voz cómica, Gemini)
 # Narra cada parte <ep>/voz/*.txt de un video «cine» con Gemini TTS (laboratorio/narrar_gemini.py, cuota gratis de la API de
 # Gemini; decisión del dueño, 27/12/2026) y deja <parte>.wav y .json en la rama de voces. Con «muestras» (voces separadas por
 # coma) narra solo la primera parte con cada voz (<parte>_<voz>.wav), para elegir. Sin muestras, narra todo el video con un solo
-# modelo (gemini-2.5, la voz del canal) en una sola toma, la limpia (laboratorio/tramos.py) y la corta en partes. Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
+# modelo (gemini-2.5, la voz del canal) en tramos de menos de un minuto con la misma semilla (laboratorio/tramos.py), si es su turno (gestion/turnos_voz.json). Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
 on:
   workflow_dispatch:
     inputs:
@@ -32,7 +32,7 @@ jobs:
           [[ "$EP" =~ ^trivia/[a-z0-9_/-]+$ && "$RAMA" =~ ^voces-[a-z0-9-]+$ && "$VOZ" =~ ^[A-Za-z]+$ && "$MUESTRAS" =~ ^[A-Za-z,]*$ && "$GEMINI_TTS_MODELO" =~ ^[a-z0-9.-]*$ ]] || { echo "pedido inválido"; exit 1; }
           [ -n "$GEMINI_API_KEY" ] || { echo "falta el secreto GEMINI_API_KEY en lanzador"; exit 1; }
       - uses: actions/checkout@v4
-        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "trivia\nlaboratorio"}
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "trivia\nlaboratorio\ngestion"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Instalar
@@ -50,7 +50,7 @@ jobs:
             p=$(echo "$partes" | head -1); n=$(basename "$p" .txt)
             for v in ${MUESTRAS//,/ }; do python laboratorio/narrar_gemini.py "$p" salida/voz "${n}_${v}" "$v"; sleep 8; done
           else
-            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # un solo modelo, una sola toma
+            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # un solo modelo, en tramos cortos
           fi
       - name: Entregar
         if: always()

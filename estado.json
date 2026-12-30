@@ -503,9 +503,21 @@
    "visto": "2026-12-30T10:40:20Z",
    "flujo": "aprobacion.yml",
    "que": "cancelada"
+  },
+  "52725761286.2": {
+   "visto": "2026-12-30T10:57:35Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 52725761286,
+   "cuando": "2026-12-30T11:12:21Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia · quizzario-juegos01-v2» (quizzario-juegos01-v2) en el paso «Renderizar episodio, Shorts y miniatura». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52725761286",
+   "fecha": "2026-12-30T10:57:36Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

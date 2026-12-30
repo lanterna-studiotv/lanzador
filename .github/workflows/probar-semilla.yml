@@ -1,5 +1,5 @@
 name: Probar semilla de Gemini TTS
-# Prueba (30/12/2026): ¿con semilla y temperatura fijas, la voz Sadachbia suena igual entre pedidos cortos? Gasta 5 pedidos por
+# Prueba (30/12/2026): ¿con semilla y temperatura fijas, la voz Sadachbia suena igual entre pedidos cortos? Gasta 3 pedidos por
 # modelo. Deja los audios y resultado.json en la rama voces-prueba-semilla. Solo prueba.
 on:
   workflow_dispatch:

@@ -575,9 +575,22 @@
    "cuota": true,
    "id": 52758800511,
    "cuando": "2026-12-30T15:21:36Z"
+  },
+  "52758752636.2": {
+   "visto": "2026-12-30T14:26:44Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "cuota": true,
+   "id": 52758752636,
+   "cuando": "2026-12-30T15:26:27Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⏸️ «Producir trivia» (quizzario-juegos01-v2) queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está guardado y sigue solo apenas haya más, a más tardar después de las 5:00; no hace falta hacer nada.",
+   "fecha": "2026-12-30T14:26:45Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

@@ -1,125 +1,175 @@
 {
- "lote": "artistas01",
+ "lote": "quizzario_lugares01",
  "imagenes": [
   {
-   "id": "adele",
-   "wiki": "Adele"
+   "id": "q01",
+   "wiki": "Eiffel Tower",
+   "buscar": "Eiffel Tower"
   },
   {
-   "id": "amy_winehouse",
-   "wiki": "Amy Winehouse"
+   "id": "q02",
+   "wiki": "Christ the Redeemer (statue)",
+   "buscar": "Christ the Redeemer"
   },
   {
-   "id": "bad_bunny",
-   "wiki": "Bad Bunny"
+   "id": "q03",
+   "wiki": "Machu Picchu",
+   "buscar": "Machu Picchu"
   },
   {
-   "id": "britney_spears",
-   "wiki": "Britney Spears"
+   "id": "q04",
+   "wiki": "Statue of Liberty",
+   "buscar": "Statue of Liberty"
   },
   {
-   "id": "dua_lipa",
-   "wiki": "Dua Lipa"
+   "id": "q05",
+   "wiki": "Taj Mahal",
+   "buscar": "Taj Mahal"
   },
   {
-   "id": "ed_sheeran",
-   "wiki": "Ed Sheeran"
+   "id": "q06",
+   "wiki": "Colosseum",
+   "buscar": "Colosseum"
   },
   {
-   "id": "lady_gaga",
-   "wiki": "Lady Gaga"
+   "id": "q07",
+   "wiki": "Great Pyramid of Giza",
+   "buscar": "Great Pyramid of Giza"
   },
   {
-   "id": "madonna",
-   "wiki": "Madonna"
+   "id": "q08",
+   "wiki": "Big Ben",
+   "buscar": "Big Ben"
   },
   {
-   "id": "michael_jackson",
-   "wiki": "Michael Jackson"
+   "id": "q09",
+   "wiki": "Sydney Opera House",
+   "buscar": "Sydney Opera House"
   },
   {
-   "id": "rosalia",
-   "wiki": "Rosalía (singer)"
+   "id": "q10",
+   "wiki": "Great Wall of China",
+   "buscar": "Great Wall of China"
   },
   {
-   "id": "shakira",
-   "wiki": "Shakira"
+   "id": "q11",
+   "wiki": "Brandenburg Gate",
+   "buscar": "Brandenburg Gate"
   },
   {
-   "id": "taylor_swift",
-   "wiki": "Taylor Swift"
+   "id": "q12",
+   "wiki": "Leaning Tower of Pisa",
+   "buscar": "Leaning Tower of Pisa"
   },
   {
-   "id": "the_weeknd",
-   "wiki": "The Weeknd"
+   "id": "q13",
+   "wiki": "Obelisco de Buenos Aires",
+   "buscar": "Obelisco de Buenos Aires"
   },
   {
-   "id": "whitney_houston",
-   "wiki": "Whitney Houston"
+   "id": "q14",
+   "wiki": "Petra",
+   "buscar": "Petra"
   },
   {
-   "id": "bruno_mars",
-   "wiki": "Bruno Mars"
+   "id": "q15",
+   "wiki": "Mount Fuji",
+   "buscar": "Mount Fuji"
   },
   {
-   "id": "queen",
-   "wiki": "Freddie Mercury"
+   "id": "q16",
+   "wiki": "Iguazu Falls",
+   "buscar": "Iguazu Falls"
   },
   {
-   "id": "nirvana",
-   "wiki": "Kurt Cobain"
+   "id": "q17",
+   "wiki": "Moai",
+   "buscar": "Moai"
   },
   {
-   "id": "bon_jovi",
-   "wiki": "Jon Bon Jovi"
+   "id": "q18",
+   "wiki": "Angel Falls",
+   "buscar": "Angel Falls"
   },
   {
-   "id": "cyndi_lauper",
-   "wiki": "Cyndi Lauper"
+   "id": "q19",
+   "wiki": "Burj Khalifa",
+   "buscar": "Burj Khalifa"
   },
   {
-   "id": "gustavo_cerati",
-   "wiki": "Gustavo Cerati"
+   "id": "q20",
+   "wiki": "Stonehenge",
+   "buscar": "Stonehenge"
   },
   {
-   "id": "selena",
-   "wiki": "Selena (singer)"
+   "id": "q21",
+   "wiki": "Saint Basil's Cathedral",
+   "buscar": "Saint Basil's Cathedral"
   },
   {
-   "id": "luis_fonsi",
-   "wiki": "Luis Fonsi"
+   "id": "q22",
+   "wiki": "Golden Gate Bridge",
+   "buscar": "Golden Gate Bridge"
   },
   {
-   "id": "gloria_gaynor",
-   "wiki": "Gloria Gaynor"
+   "id": "q23",
+   "wiki": "Parthenon",
+   "buscar": "Parthenon"
   },
   {
-   "id": "coldplay",
-   "wiki": "Chris Martin"
+   "id": "q24",
+   "wiki": "Alhambra",
+   "buscar": "Alhambra"
   },
   {
-   "id": "u2",
-   "wiki": "Bono"
+   "id": "q25",
+   "wiki": "Neuschwanstein Castle",
+   "buscar": "Neuschwanstein Castle"
   },
   {
-   "id": "the_killers",
-   "wiki": "Brandon Flowers"
+   "id": "q26",
+   "wiki": "Hagia Sophia",
+   "buscar": "Hagia Sophia"
   },
   {
-   "id": "spice_girls",
-   "wiki": "Spice Girls"
+   "id": "q27",
+   "wiki": "Salar de Uyuni",
+   "buscar": "Salar de Uyuni"
   },
   {
-   "id": "the_cure",
-   "wiki": "Robert Smith (musician)"
+   "id": "q28",
+   "wiki": "Mount Everest",
+   "buscar": "Mount Everest"
   },
   {
-   "id": "soda_stereo",
-   "wiki": "Soda Stereo"
+   "id": "q29",
+   "wiki": "Sagrada Família",
+   "buscar": "Sagrada Família"
   },
   {
-   "id": "a_ha",
-   "wiki": "Morten Harket"
+   "id": "q30",
+   "wiki": "Grand Canal (Venice)",
+   "buscar": "Grand Canal"
+  },
+  {
+   "id": "q31",
+   "wiki": "Uluru",
+   "buscar": "Uluru"
+  },
+  {
+   "id": "q32",
+   "wiki": "El Castillo, Chichen Itza",
+   "buscar": "El Castillo, Chichen Itza"
+  },
+  {
+   "id": "q33",
+   "wiki": "Lake Baikal",
+   "buscar": "Lake Baikal"
+  },
+  {
+   "id": "q34",
+   "wiki": "Bagan",
+   "buscar": "Bagan"
   }
  ]
 }

@@ -548,9 +548,19 @@
    "que": "reintentada",
    "id": 52758800511,
    "cuando": "2026-12-30T13:47:52Z"
+  },
+  "52738994675.3": {
+   "visto": "2026-12-30T13:49:11Z",
+   "flujo": "producir-trivia.yml",
+   "que": "bien"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "✅ «Producir trivia» (quizzario-banderas02-v2) salió bien en el intento 3.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52738994675",
+   "fecha": "2026-12-30T13:49:12Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

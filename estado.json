@@ -392,6 +392,11 @@
    "que": "reintentar",
    "id": 52652276637,
    "cuando": "2026-12-30T01:48:00Z"
+  },
+  "52652276637.3": {
+   "visto": "2026-12-30T01:37:25Z",
+   "flujo": "producir-trivia.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

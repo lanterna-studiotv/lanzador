@@ -473,12 +473,7 @@
    "cuando": "2026-12-30T08:19:39Z"
   }
  },
- "avisos": [
-  {
-   "texto": "⚠️ Falló «Producir trivia · quizzario-banderas02-v2» (quizzario-banderas02-v2) en el paso «Narrar el episodio entero». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52669377061",
-   "fecha": "2026-12-30T08:04:55Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

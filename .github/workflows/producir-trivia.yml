@@ -13,7 +13,7 @@ on:
     inputs:      # opcional: lo usa canciones.yml; sin datos se lee pedidos/trivia.json como siempre
       ep: {description: "Carpeta del episodio (trivia/...)", required: false, default: ""}
       slug: {description: "Slug (quizzario-...)", required: false, default: ""}
-# Voz: Sadachbia (gemini-2.5), el episodio entero en una toma que después se limpia (laboratorio/narrar_trivia_gemini.py). Si falta cuota se espera
+# Voz: Sadachbia en tramos de menos de un minuto con un solo modelo y semilla fija, sin limpiezas (laboratorio/narrar_trivia_gemini.py; regla del 30/12). Si falta cuota se espera
 # (dueño, 29/12: la voz del canal no se cambia). Solo un video que tiene que salir HOY, con {"urgente": true} en el pedido, puede pasar a gemini-3.1 y,
 # si también se agota, a la local es_quiz_nativa. Nunca se mezclan. {"limpiar_de": "voces-…"}: rehace la voz desde una toma entera ya pedida, sin gastar
 # cuota (laboratorio/limpiar_trivia.py). Van directo con la local los que ya la tienen, canciones y películas por su música (casi no

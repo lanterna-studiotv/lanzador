@@ -625,6 +625,11 @@
    "visto": "2026-12-30T19:21:54Z",
    "flujo": "publicar.yml",
    "que": "cancelada"
+  },
+  "52807813973.1": {
+   "visto": "2026-12-30T23:20:44Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

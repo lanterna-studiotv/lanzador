@@ -5,7 +5,8 @@
 
 Qué hace en cada vuelta:
   1. Corridas que fallaron o se pasaron de tiempo: avisa con el link y, si el flujo está en REINTENTOS, repite solo los
-     trabajos que fallaron. Un episodio de canciones nunca se reintenta solo: se avisa y lo relanza el dueño.
+     trabajos que fallaron. Si lo que faltó es la cuota diaria de la voz, no es una falla: avisa que queda en pausa, sigue
+     después de las 5:00 (hora argentina) y no gasta reintentos. Un episodio de canciones nunca se reintenta solo: se avisa y lo relanza el dueño.
   2. Escucha de Telegram: si no está encendida, la vuelve a encender (cada vez más espaciado si sigue cayéndose).
   3. Flujos diarios que GitHub no corrió: los lanza.
   4. PRIVADO_TOKEN: avisa 15 días antes de que venza.
@@ -38,6 +39,9 @@ ESPERAS = (2, 15)                                 # minutos antes de cada reinte
 REINTENTOS = {"producir-trivia.yml", "publicar.yml", "comentarios.yml", "estadisticas.yml", "traer-imagenes.yml",
               "traer-sonidos.yml", "diseno-cpu.yml", "narrar-episodio.yml", "transcribir.yml"}
 CONTROLES = {"¿Ya se mandó a aprobar tal cual?", "Revisar textos y reparto de respuestas"}      # frenan a propósito: repetirlos da lo mismo
+SIN_CUOTA = "Cuota diaria de la voz agotada"      # anotación que deja producir-trivia.yml
+CUOTA_NUEVA = (8, 5)                              # hora UTC: Google la renueva a las 8:00 (5:00 en Argentina)
+ESPERAS_CUOTA = 2                                 # días seguidos que se espera la cuota: después se trata como una falla
 ESCUCHA = "aprobacion.yml"
 PROPIO = "vigia.yml"
 DIARIOS = {"estadisticas.yml": 30}                # horas máximas sin una corrida
@@ -215,14 +219,24 @@ def trabajos(run: dict) -> list[dict]:
     return leer(f"repos/{REPO}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")["jobs"]
 
 
-def se_paso_de_tiempo(run: dict) -> bool:
-    """GitHub marca como «cancelled» lo que supera timeout-minutes; la diferencia está en la anotación del trabajo."""
+def anotado(run: dict, texto: str, fines: tuple) -> bool:
+    """True si un trabajo que terminó así dejó una anotación con ese texto."""
     for j in trabajos(run):
-        if j["conclusion"] in ("cancelled", "timed_out"):
+        if j["conclusion"] in fines:
             c, r, _ = api(f"repos/{REPO}/check-runs/{j['id']}/annotations")
-            if c == 200 and any("exceeded the maximum execution time" in (a.get("message") or "") for a in r):
+            if c == 200 and any(texto in (a.get("message") or "") for a in r):
                 return True
     return False
+
+
+def se_paso_de_tiempo(run: dict) -> bool:
+    """GitHub marca como «cancelled» lo que supera timeout-minutes; la diferencia está en la anotación del trabajo."""
+    return anotado(run, "exceeded the maximum execution time", ("cancelled", "timed_out"))
+
+
+def cuota_nueva(desde: dt.datetime) -> dt.datetime:
+    t = desde.replace(hour=CUOTA_NUEVA[0], minute=CUOTA_NUEVA[1], second=0, microsecond=0)
+    return t if t > desde else t + dt.timedelta(days=1)
 
 
 def episodio(run: dict) -> str | None:
@@ -282,10 +296,16 @@ def atender(e: Estado, run: dict) -> None:
         pasos = [s["name"] for j in trabajos(run) for s in j.get("steps") or [] if s.get("conclusion") == "failure"]
         donde = f" en el paso «{html.escape(pasos[0])}»" if pasos else ""
         solo = reintentable(run)
+        esperas = sum(bool(x.get("cuota")) for k, x in e.d["corridas"].items() if k.startswith(f"{run['id']}."))
+        n -= esperas                              # las esperas de cuota no gastan reintentos
         if solo and pasos and pasos[0] in CONTROLES:
             ficha["que"] = "agotada"
             avisar(e, f"✋ Un control frenó {nombre(run)}{donde}, antes de cambiar nada. Repetirlo daría lo mismo: lo mira Claude en la "
                       f"próxima revisión diaria.\n{link}")
+        elif solo and esperas < ESPERAS_CUOTA and run["conclusion"] == "failure" and anotado(run, SIN_CUOTA, ("failure",)):
+            ficha.update(que="reintentar", cuota=True, id=run["id"], cuando=iso(cuota_nueva(fecha(run["updated_at"]))))
+            avisar(e, f"⏸️ {nombre(run)} queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está "
+                      f"guardado y sigue solo después de las 5:00; no hace falta hacer nada.")
         elif solo and n <= len(ESPERAS):
             ficha.update(que="reintentar", id=run["id"], cuando=iso(fecha(run["updated_at"]) + dt.timedelta(minutes=ESPERAS[n - 1])))
             avisar(e, f"⚠️ Falló {nombre(run)}{donde}. Lo reintento solo (intento {n + 1} de {len(ESPERAS) + 1}).\n{link}")
@@ -386,7 +406,9 @@ def vuelta() -> int:
     e.guardar()
     if e.d["avisos"]:
         return SIN_TELEGRAM
-    return DURACION if not encendida or any(f["que"] == "reintentar" for f in e.d["corridas"].values()) else 0
+    # lo que espera hasta mañana no deja esto prendido toda la noche: a su hora lo despierta la escucha (hay) o el cron
+    cerca = iso(ahora() + dt.timedelta(seconds=DURACION))
+    return DURACION if not encendida or any(f["que"] == "reintentar" and f["cuando"] <= cerca for f in e.d["corridas"].values()) else 0
 
 
 def hay() -> bool:

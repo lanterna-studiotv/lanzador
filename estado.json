@@ -560,9 +560,21 @@
    "que": "reintentada",
    "id": 52758752636,
    "cuando": "2026-12-30T14:00:27Z"
+  },
+  "52758800511.2": {
+   "visto": "2026-12-30T14:04:37Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 52758800511,
+   "cuando": "2026-12-30T14:19:20Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia · quizzario-animales01-v3» (quizzario-animales01-v3) en el paso «Narrar el episodio entero». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52758800511",
+   "fecha": "2026-12-30T14:04:39Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

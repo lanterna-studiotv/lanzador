@@ -13,8 +13,10 @@ on:
     inputs:      # opcional: lo usa canciones.yml; sin datos se lee pedidos/trivia.json como siempre
       ep: {description: "Carpeta del episodio (trivia/...)", required: false, default: ""}
       slug: {description: "Slug (quizzario-...)", required: false, default: ""}
-# Voz: Sadachbia (Gemini), el episodio entero en un pedido (laboratorio/narrar_trivia_gemini.py); si se agotan sus dos modelos,
-# todo con la voz local es_quiz_nativa. Nunca se mezclan. Van directo con la local los que ya la tienen, canciones y películas por su música (casi no
+# Voz: Sadachbia (gemini-2.5), el episodio entero en una toma que después se limpia (laboratorio/narrar_trivia_gemini.py). Si falta cuota se espera
+# (dueño, 29/12: la voz del canal no se cambia). Solo un video que tiene que salir HOY, con {"urgente": true} en el pedido, puede pasar a gemini-3.1 y,
+# si también se agota, a la local es_quiz_nativa. Nunca se mezclan. {"limpiar_de": "voces-…"}: rehace la voz desde una toma entera ya pedida, sin gastar
+# cuota (laboratorio/limpiar_trivia.py). Van directo con la local los que ya la tienen, canciones y películas por su música (casi no
 # se habla) y los que digan "voz": "local" en meta.json.
 permissions:
   contents: read
@@ -30,6 +32,8 @@ jobs:
       gemini: ${{ steps.p.outputs.gemini }}
       tomas_de: ${{ steps.p.outputs.tomas_de }}
       modelo: ${{ steps.p.outputs.modelo }}
+      urgente: ${{ steps.p.outputs.urgente }}
+      limpiar_de: ${{ steps.p.outputs.limpiar_de }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
@@ -100,6 +104,9 @@ jobs:
           assert re.fullmatch(r"(voces-[a-z0-9-]+)?", tomas_de), "tomas_de inválido"
           modelo = ped.get("modelo", "")      # opcional: narrar solo con ese modelo de Gemini, sin tocar la cuota del otro
           assert re.fullmatch(r"(gemini-[a-z0-9.-]+)?", modelo), "modelo inválido"
+          limpiar_de = ped.get("limpiar_de", "")
+          assert re.fullmatch(r"(voces-[a-z0-9-]+)?", limpiar_de), "limpiar_de inválido"
+          print("limpiar_de=" + limpiar_de); print("urgente=" + str(ped.get("urgente") is True).lower())
           print("modelo=" + modelo); print("tomas_de=" + tomas_de); print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
@@ -120,7 +127,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q faster-whisper num2words pyyaml numpy sherpa-onnx
+          python -m pip install -q faster-whisper num2words pyyaml numpy scipy sherpa-onnx
       - name: Narrar el episodio entero
         id: narrar
         working-directory: privado
@@ -131,12 +138,21 @@ jobs:
           RAMA: ${{ needs.plan.outputs.rama }}
           TOMAS_DE: ${{ needs.plan.outputs.tomas_de }}
           GEMINI_TTS_MODELO: ${{ needs.plan.outputs.modelo }}
+          VOZ_URGENTE: ${{ needs.plan.outputs.urgente }}
+          LIMPIAR_DE: ${{ needs.plan.outputs.limpiar_de }}
         run: |
           mkdir -p salida/voz; set -o pipefail
           [ -z "$TOMAS_DE" ] || { git fetch -q --depth 1 origin "$TOMAS_DE" && git archive FETCH_HEAD | tar x -C salida/voz --wildcards '_toma*'; }
           # lo que ya se narró (y las tomas ya pedidas) no se vuelve a pedir
           git fetch -q --depth 1 origin "$RAMA" 2>/dev/null && git archive FETCH_HEAD | tar x -C salida/voz
-          r=0; python laboratorio/narrar_trivia_gemini.py "$EP" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?
+          r=0
+          if [ -n "$LIMPIAR_DE" ]; then
+            mkdir -p "$RUNNER_TEMP/origen"; git fetch -q --depth 1 origin "$LIMPIAR_DE"; git archive FETCH_HEAD | tar x -C "$RUNNER_TEMP/origen"
+            python laboratorio/limpiar_trivia.py "$EP" "$RUNNER_TEMP/origen" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?
+            [ $r = 0 ] || rm -f salida/voz/*.wav      # algo no quedó bien: no se entrega como si estuviera listo
+          else
+            python laboratorio/narrar_trivia_gemini.py "$EP" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?
+          fi
           [ $r = 0 ] && echo "listo=true" >> "$GITHUB_OUTPUT"
           if [ $r = 3 ]; then echo "::warning::Se agotaron los dos modelos de Sadachbia: sigue la voz local"; echo "listo=false" >> "$GITHUB_OUTPUT"; r=0; fi
           # vigia.py busca este texto: lo deja en pausa hasta la cuota nueva, sin tratarlo como una falla

@@ -2,7 +2,7 @@ name: Narrar video narrado (voz cómica, Gemini)
 # Narra cada parte <ep>/voz/*.txt de un video «cine» con Gemini TTS (laboratorio/narrar_gemini.py, cuota gratis de la API de
 # Gemini; decisión del dueño, 27/12/2026) y deja <parte>.wav y .json en la rama de voces. Con «muestras» (voces separadas por
 # coma) narra solo la primera parte con cada voz (<parte>_<voz>.wav), para elegir. Sin muestras, narra todo el video con un solo
-# modelo, en tramos de un minuto (laboratorio/tramos.py), y lo corta en partes. Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
+# modelo (gemini-2.5, la voz del canal) en una sola toma, la limpia (laboratorio/tramos.py) y la corta en partes. Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,8 @@ on:
       rama: {description: "Rama de voces (voces-...)", required: true}
       voz: {description: "Voz de Gemini (Sadachbia es la elegida por el dueño)", required: false, default: "Sadachbia"}
       muestras: {description: "Voces a probar con la primera parte (opcional, separadas por coma)", required: false, default: ""}
-      modelo: {description: "Narrar solo con este modelo de voz (opcional; vacío = el principal y, si no alcanza, el de respaldo)", required: false, default: ""}
+      modelo: {description: "Narrar solo con este modelo de voz (opcional; vacío = el principal)", required: false, default: ""}
+      urgente: {description: "Solo si el video sale HOY y no hay cuota: permite la voz de respaldo", type: boolean, required: false, default: false}
 permissions:
   contents: read
 jobs:
@@ -23,6 +24,7 @@ jobs:
       VOZ: ${{ inputs.voz }}
       MUESTRAS: ${{ inputs.muestras }}
       GEMINI_TTS_MODELO: ${{ inputs.modelo }}
+      VOZ_URGENTE: ${{ inputs.urgente }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - name: Validar
@@ -36,7 +38,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q faster-whisper sherpa-onnx
+          python -m pip install -q faster-whisper sherpa-onnx scipy
       - name: Narrar
         working-directory: privado
         run: |
@@ -48,7 +50,7 @@ jobs:
             p=$(echo "$partes" | head -1); n=$(basename "$p" .txt)
             for v in ${MUESTRAS//,/ }; do python laboratorio/narrar_gemini.py "$p" salida/voz "${n}_${v}" "$v"; sleep 8; done
           else
-            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # un solo modelo, en tramos parejos
+            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # un solo modelo, una sola toma
           fi
       - name: Entregar
         if: always()

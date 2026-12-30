@@ -402,9 +402,19 @@
    "visto": "2026-12-30T01:40:35Z",
    "flujo": "estadisticas.yml",
    "que": "cancelada"
+  },
+  "52654024536.3": {
+   "visto": "2026-12-30T01:42:43Z",
+   "flujo": "traer-imagenes.yml",
+   "que": "agotada"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "❌ «Traer imágenes libres» falló 3 veces en el paso «Bajar de Wikimedia Commons». Ya no insisto: lo mira Claude en la próxima revisión diaria.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52654024536",
+   "fecha": "2026-12-30T01:42:43Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

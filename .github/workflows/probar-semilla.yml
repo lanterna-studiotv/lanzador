@@ -1,10 +1,10 @@
-name: Probar semilla de la voz (Gemini)
-# Prueba del 30/12/2026: ¿con semilla y temperatura fijas, Gemini TTS da la misma voz en pedidos cortos? (laboratorio/probar_semilla.py).
-# Gasta hasta 5 pedidos por modelo. Deja los audios y resultado.json en la rama voces-prueba-semilla.
+name: Probar semilla de Gemini TTS
+# Prueba (30/12/2026): ¿con semilla y temperatura fijas, la voz Sadachbia suena igual entre pedidos cortos? Gasta 5 pedidos por
+# modelo. Deja los audios y resultado.json en la rama voces-prueba-semilla. Solo prueba.
 on:
   workflow_dispatch:
     inputs:
-      modelos: {description: "Modelos a probar, separados por espacio", required: false, default: "gemini-3.1-flash-tts-preview gemini-2.5-flash-preview-tts"}
+      modelos: {description: "Modelos separados por espacio", required: true, default: "gemini-3.1-flash-tts-preview gemini-2.5-flash-preview-tts"}
 permissions:
   contents: read
 jobs:
@@ -12,19 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      MODELOS: ${{ inputs.modelos }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODELOS: ${{ inputs.modelos }}
     steps:
       - name: Validar
         run: '[[ "$MODELOS" =~ ^[a-z0-9.\ -]+$ ]] || { echo "pedido inválido"; exit 1; }'
       - uses: actions/checkout@v4
-        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "trivia\nlaboratorio"}
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "trivia/serie_hp01\nlaboratorio\nestudio"}
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with: {python-version: "3.11"}
       - name: Instalar
-        run: |
-          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q numpy sherpa-onnx scipy faster-whisper num2words
+        run: python -m pip install -q numpy sherpa-onnx
       - name: Probar
         working-directory: privado
         run: python laboratorio/probar_semilla.py salida/voz $MODELOS
@@ -34,6 +32,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
-        run: |
-          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh voces-prueba-semilla salida/voz "Prueba de semilla" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
-          exit 1
+        run: bash laboratorio/entregar.sh voces-prueba-semilla salida/voz "Prueba de semilla"

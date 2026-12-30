@@ -428,12 +428,7 @@
    "que": "bien"
   }
  },
- "avisos": [
-  {
-   "texto": "✅ «Estadísticas diarias de Quizzario» salió bien en el intento 2.\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52655864891",
-   "fecha": "2026-12-30T01:46:04Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

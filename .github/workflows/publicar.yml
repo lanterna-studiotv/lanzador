@@ -19,6 +19,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # Instagram y TikTok (estudio/redes.py); sin la clave no hace nada
       GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
     steps:
       - uses: actions/checkout@v4

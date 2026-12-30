@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "lote": "quizzario_piedra02",
  "imagenes": [
   {
@@ -36,6 +37,129 @@
   {
    "id": "quirrell",
    "buscar": "purple turban"
+=======
+ "lote": "artistas01",
+ "imagenes": [
+  {
+   "id": "adele",
+   "wiki": "Adele"
+  },
+  {
+   "id": "amy_winehouse",
+   "wiki": "Amy Winehouse"
+  },
+  {
+   "id": "bad_bunny",
+   "wiki": "Bad Bunny"
+  },
+  {
+   "id": "britney_spears",
+   "wiki": "Britney Spears"
+  },
+  {
+   "id": "dua_lipa",
+   "wiki": "Dua Lipa"
+  },
+  {
+   "id": "ed_sheeran",
+   "wiki": "Ed Sheeran"
+  },
+  {
+   "id": "lady_gaga",
+   "wiki": "Lady Gaga"
+  },
+  {
+   "id": "madonna",
+   "wiki": "Madonna"
+  },
+  {
+   "id": "michael_jackson",
+   "wiki": "Michael Jackson"
+  },
+  {
+   "id": "rosalia",
+   "wiki": "Rosalía (singer)"
+  },
+  {
+   "id": "shakira",
+   "wiki": "Shakira"
+  },
+  {
+   "id": "taylor_swift",
+   "wiki": "Taylor Swift"
+  },
+  {
+   "id": "the_weeknd",
+   "wiki": "The Weeknd"
+  },
+  {
+   "id": "whitney_houston",
+   "wiki": "Whitney Houston"
+  },
+  {
+   "id": "bruno_mars",
+   "wiki": "Bruno Mars"
+  },
+  {
+   "id": "queen",
+   "wiki": "Freddie Mercury"
+  },
+  {
+   "id": "nirvana",
+   "wiki": "Kurt Cobain"
+  },
+  {
+   "id": "bon_jovi",
+   "wiki": "Jon Bon Jovi"
+  },
+  {
+   "id": "cyndi_lauper",
+   "wiki": "Cyndi Lauper"
+  },
+  {
+   "id": "gustavo_cerati",
+   "wiki": "Gustavo Cerati"
+  },
+  {
+   "id": "selena",
+   "wiki": "Selena (singer)"
+  },
+  {
+   "id": "luis_fonsi",
+   "wiki": "Luis Fonsi"
+  },
+  {
+   "id": "gloria_gaynor",
+   "wiki": "Gloria Gaynor"
+  },
+  {
+   "id": "coldplay",
+   "wiki": "Chris Martin"
+  },
+  {
+   "id": "u2",
+   "wiki": "Bono"
+  },
+  {
+   "id": "the_killers",
+   "wiki": "Brandon Flowers"
+  },
+  {
+   "id": "spice_girls",
+   "wiki": "Spice Girls"
+  },
+  {
+   "id": "the_cure",
+   "wiki": "Robert Smith (musician)"
+  },
+  {
+   "id": "soda_stereo",
+   "wiki": "Soda Stereo"
+  },
+  {
+   "id": "a_ha",
+   "wiki": "Morten Harket"
+>>>>>>> origin/main
   }
  ]
 }

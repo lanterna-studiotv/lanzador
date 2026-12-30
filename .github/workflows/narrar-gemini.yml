@@ -1,0 +1,61 @@
+name: Narrar video narrado (voz cómica, Gemini)
+# Narra cada parte <ep>/voz/*.txt de un video «cine» con Gemini TTS (laboratorio/narrar_gemini.py, cuota gratis de la API de
+# Gemini; decisión del dueño, 27/12/2026) y deja <parte>.wav y .json en la rama de voces. Con «muestras» (voces separadas por
+# coma) narra solo la primera parte con cada voz (<parte>_<voz>.wav), para elegir. Sin muestras, narra todo el video con un solo
+# modelo, en tramos de un minuto (laboratorio/tramos.py), y lo corta en partes. Cuota gratis por proyecto: 3 por minuto y 10 por día para cada modelo de voz.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "Carpeta del video (trivia/...)", required: true}
+      rama: {description: "Rama de voces (voces-...)", required: true}
+      voz: {description: "Voz de Gemini (Sadachbia es la elegida por el dueño)", required: false, default: "Sadachbia"}
+      muestras: {description: "Voces a probar con la primera parte (opcional, separadas por coma)", required: false, default: ""}
+      modelo: {description: "Narrar solo con este modelo de voz (opcional; vacío = el principal y, si no alcanza, el de respaldo)", required: false, default: ""}
+permissions:
+  contents: read
+jobs:
+  narrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EP: ${{ inputs.ep }}
+      RAMA: ${{ inputs.rama }}
+      VOZ: ${{ inputs.voz }}
+      MUESTRAS: ${{ inputs.muestras }}
+      GEMINI_TTS_MODELO: ${{ inputs.modelo }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Validar
+        run: |
+          [[ "$EP" =~ ^trivia/[a-z0-9_/-]+$ && "$RAMA" =~ ^voces-[a-z0-9-]+$ && "$VOZ" =~ ^[A-Za-z]+$ && "$MUESTRAS" =~ ^[A-Za-z,]*$ && "$GEMINI_TTS_MODELO" =~ ^[a-z0-9.-]*$ ]] || { echo "pedido inválido"; exit 1; }
+          [ -n "$GEMINI_API_KEY" ] || { echo "falta el secreto GEMINI_API_KEY en lanzador"; exit 1; }
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: "trivia\nlaboratorio"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q faster-whisper sherpa-onnx
+      - name: Narrar
+        working-directory: privado
+        run: |
+          mkdir -p salida/voz
+          partes=$(ls "$EP"/voz/*.txt | sort)
+          # las tomas ya pedidas de este video no se vuelven a pedir
+          git fetch -q --depth 1 origin "$RAMA" 2>/dev/null && git archive FETCH_HEAD | tar x -C salida/voz --wildcards '_toma*' 2>/dev/null || true
+          if [ -n "$MUESTRAS" ]; then
+            p=$(echo "$partes" | head -1); n=$(basename "$p" .txt)
+            for v in ${MUESTRAS//,/ }; do python laboratorio/narrar_gemini.py "$p" salida/voz "${n}_${v}" "$v"; sleep 8; done
+          else
+            python laboratorio/narrar_gemini.py --entero "$EP/voz" salida/voz "$VOZ"     # un solo modelo, en tramos parejos
+          fi
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: |
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh "$RAMA" salida/voz "Voz Gemini" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1

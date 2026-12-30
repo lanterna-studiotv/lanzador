@@ -1,0 +1,62 @@
+name: Subir largo al release
+run-name: ${{ format('Subir largo · {0}', github.sha) }}
+# Pedido: pedidos/largo.json {"slug": "quizzario-serie-hp01", "rama": "largo-quizzario-serie-hp01"}
+# Para videos armados fuera de producir-trivia (por ejemplo, los de trivia/cine.py): Claude deja el video final partido
+# en pedazos de menos de 100 MB en la rama <rama> del repo privado (partes/completo.mp4.000, .001, ...), y este flujo
+# los une, los sube al release <slug> (lo que publicar_api.py baja después de la aprobación) y borra la rama.
+# Idempotente: si el release ya tiene completo.mp4 con el mismo tamaño, no sube nada.
+on:
+  push:
+    branches: [main]
+    paths: ["pedidos/largo.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: subir-largo, cancel-in-progress: false}
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}      # si no, su credencial le gana al token del repo privado
+      - name: Leer el pedido
+        id: p
+        run: |
+          echo "slug=$(jq -r .slug pedidos/largo.json)" >> "$GITHUB_OUTPUT"
+          echo "rama=$(jq -r .rama pedidos/largo.json)" >> "$GITHUB_OUTPUT"
+      - name: Unir y subir al release privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          S: ${{ steps.p.outputs.slug }}
+          R: ${{ steps.p.outputs.rama }}
+        run: |
+          case "$S" in quizzario-*) ;; *) echo "slug inválido"; exit 1;; esac
+          case "$R" in largo-*) ;; *) echo "rama inválida"; exit 1;; esac
+          if ! git ls-remote --exit-code "https://x-access-token:${GH_TOKEN}@github.com/tommycass/content-platform.git" "refs/heads/$R" > /dev/null; then
+            gh release view "$S" -R tommycass/content-platform --json assets --jq '.assets[].name' | grep -qx completo.mp4 && { echo "ya estaba subido"; exit 0; }
+            echo "no está la rama $R"; exit 1
+          fi
+          git clone -q --depth 1 -b "$R" "https://x-access-token:${GH_TOKEN}@github.com/tommycass/content-platform.git" largo
+          cat largo/partes/completo.mp4.* > completo.mp4
+          echo "$(cat largo/partes/completo.sha256 | cut -d' ' -f1)  completo.mp4" | sha256sum -c -
+          gh release view "$S" -R tommycass/content-platform > /dev/null 2>&1 || gh release create "$S" -R tommycass/content-platform --title "$S" --notes "Calidad final para publicar"
+          # subida directa por la API (gh release upload se colgó 30 min con 227 MB): con límite de tiempo y reintentos
+          ID=$(gh api "repos/tommycass/content-platform/releases/tags/$S" --jq .id)
+          for viejo in $(gh api "repos/tommycass/content-platform/releases/$ID/assets" --jq '.[] | select(.name=="completo.mp4") | .id'); do
+            gh api -X DELETE "repos/tommycass/content-platform/releases/assets/$viejo"
+          done
+          ok=""
+          for i in 1 2 3; do
+            if curl -sS --fail --max-time 900 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: video/mp4" \
+                 --data-binary @completo.mp4 "https://uploads.github.com/repos/tommycass/content-platform/releases/$ID/assets?name=completo.mp4" \
+                 -o subida.json -w "HTTP %{http_code} · %{size_upload} bytes · %{time_total} s\n"; then ok=1; break; fi
+            sleep 20
+            for viejo in $(gh api "repos/tommycass/content-platform/releases/$ID/assets" --jq '.[] | select(.name=="completo.mp4") | .id'); do
+              gh api -X DELETE "repos/tommycass/content-platform/releases/assets/$viejo"
+            done
+          done
+          [ -n "$ok" ] || { echo "no se pudo subir"; exit 1; }
+          jq '{name, size, state}' subida.json
+          git -C largo push -q origin --delete "$R"
+          echo "subido $S"

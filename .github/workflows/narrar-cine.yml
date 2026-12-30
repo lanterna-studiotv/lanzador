@@ -1,0 +1,57 @@
+name: Narrar video narrado (cine)
+# Narra con la voz dirigida (laboratorio/narrar_emocion.py: «viva» y «intriga», la misma hablante aprobada) cada parte
+# <ep>/voz/*.txt de un video de formato «cine», una parte por máquina, y deja <nombre>.wav y .json en la rama de voces.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "Carpeta del video (trivia/...)", required: true}
+      rama: {description: "Rama de voces (voces-...)", required: true}
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado, sparse-checkout: trivia}
+      - id: p
+        env: {EP: "${{ inputs.ep }}", RAMA: "${{ inputs.rama }}"}
+        run: |
+          [[ "$EP" =~ ^trivia/[a-z0-9_/-]+$ && "$RAMA" =~ ^voces-[a-z0-9-]+$ ]] || { echo "pedido inválido"; exit 1; }
+          echo "partes=$(cd privado && python3 -c 'import json,glob,os,sys; print(json.dumps([os.path.basename(f)[:-4] for f in sorted(glob.glob(sys.argv[1] + "/voz/*.txt"))]))' "$EP")" >> "$GITHUB_OUTPUT"
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq sox ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile faster-whisper rapidfuzz librosa pyyaml num2words
+      - name: Narrar
+        working-directory: privado
+        shell: bash
+        run: |
+          mkdir -p salida/voz; set -o pipefail
+          python laboratorio/narrar_emocion.py "${{ inputs.ep }}/voz/${{ matrix.parte }}.txt" salida/voz "${{ matrix.parte }}" 2>&1 | grep -v Warning | tail -20
+          rm -rf salida/voz/_*
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: |
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh "${{ inputs.rama }}" salida/voz "Voz ${{ matrix.parte }}" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1

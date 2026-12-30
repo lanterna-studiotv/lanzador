@@ -1,8 +1,11 @@
 name: Producir trivia
+run-name: ${{ inputs.slug && format('Producir trivia · {0}', inputs.slug) || '' }}      # vigia.py lee el slug de acá
 # Pedido: pedidos/trivia.json {"ep": "trivia/ep02", "slug": "quizzario-ep02"}
-# Narra las partes que falten (voz fija es_quiz_nativa), renderiza el episodio y sus Shorts, sube la calidad
+# Slug quizzario-shorts-<episodio>: solo los Shorts, para reemplazar a los ya programados (ver trivia/producir.py)
+# Narra las partes que falten, renderiza el episodio y sus Shorts, sube la calidad
 # final a un release del repo privado y deja el paquete de aprobación en la rama aprobaciones (Telegram lo
-# manda solo). Todo idempotente: lo ya hecho no se repite.
+# manda solo). Todo idempotente: lo ya hecho no se repite, y un episodio que no cambió desde que se mandó a aprobar no
+# se vuelve a renderizar ni a mandar (trivia/huella.py). {"forzar": true} en el pedido lo rehace igual.
 on:
   push:
     paths: ["pedidos/trivia.json"]
@@ -10,23 +13,43 @@ on:
     inputs:      # opcional: lo usa canciones.yml; sin datos se lee pedidos/trivia.json como siempre
       ep: {description: "Carpeta del episodio (trivia/...)", required: false, default: ""}
       slug: {description: "Slug (quizzario-...)", required: false, default: ""}
+# Voz: Sadachbia (Gemini), el episodio entero en un pedido (laboratorio/narrar_trivia_gemini.py); si se agotan sus dos modelos,
+# todo con la voz local es_quiz_nativa. Nunca se mezclan. Van directo con la local los que ya la tienen, canciones y películas por su música (casi no
+# se habla) y los que digan "voz": "local" en meta.json.
 permissions:
   contents: read
 # Un pedido por rama a la vez: así una producción larga no cancela ni frena la de otra rama
-concurrency: {group: "producir-trivia-${{ github.ref }}${{ inputs.slug && format('-{0}', inputs.slug) || '' }}", cancel-in-progress: false}
+concurrency: {group: "producir-trivia-${{ github.ref }}${{ inputs.slug && format('-{0}', inputs.slug) || '' }}", cancel-in-progress: false, queue: max}      # sin queue, un pedido nuevo descarta al que esperaba
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
+      nuevo: ${{ steps.n.outputs.nuevo }}
       partes: ${{ steps.p.outputs.partes }}
+      todas: ${{ steps.p.outputs.todas }}
+      gemini: ${{ steps.p.outputs.gemini }}
+      tomas_de: ${{ steps.p.outputs.tomas_de }}
+      modelo: ${{ steps.p.outputs.modelo }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
       lote: ${{ steps.p.outputs.lote }}
       prueba: ${{ steps.p.outputs.prueba }}
+      forzar: ${{ steps.p.outputs.forzar }}
     steps:
       - uses: actions/checkout@v4
+      # al actualizar una rama vieja, GitHub ve «cambiado» un pedido que ya se hizo y que solo vino de main: no se repite
+      - name: ¿El pedido es nuevo?
+        id: n
+        run: |
+          nuevo=true
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            git fetch -q --depth 1 origin main
+            if git diff --quiet FETCH_HEAD HEAD -- pedidos/trivia.json; then nuevo=false; echo "Este pedido ya está en main: no hay nada nuevo para hacer."; fi
+          fi
+          echo "nuevo=$nuevo" >> "$GITHUB_OUTPUT"
       - name: Pedido (de canciones.yml o de pedidos/trivia.json)
+        if: steps.n.outputs.nuevo == 'true'
         env:
           EP_IN: ${{ inputs.ep }}
           SLUG_IN: ${{ inputs.slug }}
@@ -37,6 +60,7 @@ jobs:
           fi
           cat pedidos/trivia.json
       - uses: actions/checkout@v4
+        if: steps.n.outputs.nuevo == 'true'
         with:
           repository: tommycass/content-platform
           token: ${{ secrets.PRIVADO_TOKEN }}
@@ -44,6 +68,7 @@ jobs:
           fetch-depth: 0
       # Episodio nuevo (sin ninguna voz narrada): se frena acá si las respuestas o los textos están mal
       - name: Revisar textos y reparto de respuestas
+        if: steps.n.outputs.nuevo == 'true'
         run: |
           EP=$(python3 -c 'import json; print(json.load(open("pedidos/trivia.json"))["ep"])')
           RAMA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["rama_voz"])' "privado/$EP/meta.json")
@@ -52,29 +77,88 @@ jobs:
             python3 privado/trivia/preparar.py "privado/$EP" --revisar
           fi
       - id: p
+        if: steps.n.outputs.nuevo == 'true'
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
-          import json, subprocess, pathlib
+          import json, re, subprocess, pathlib
           ped = json.load(open("pedidos/trivia.json"))
           ep = ped["ep"]; m = json.load(open(f"privado/{ep}/meta.json"))
           rama = m["rama_voz"]; pre = m["prefijo"]
           hechos = set()
           r = subprocess.run(["git", "-C", "privado", "ls-tree", "--name-only", f"origin/{rama}"], capture_output=True, text=True)
           hechos = {x[:-4] for x in r.stdout.split() if x.endswith(".wav")}
-          partes = [{"guion": f"{ep}/voz/{f.name}", "idioma": "es", "nombre": pre + f.stem, "ref": "es_quiz_nativa", "temp": "0.85", "ritmo": "0.75"}
-                    for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt")) if pre + f.stem not in hechos]
+          todas = [{"guion": f"{ep}/voz/{f.name}", "idioma": "es", "nombre": pre + f.stem, "ref": "es_quiz_nativa", "temp": "0.85", "ritmo": "0.75"}
+                   for f in sorted(pathlib.Path(f"privado/{ep}/voz").glob("*.txt"))]
+          partes = [p for p in todas if p["nombre"] not in hechos]
+          # con qué voz está lo ya narrado: lo que falte va con la misma
+          de = {p["nombre"]: '"gemini:' in subprocess.run(["git", "-C", "privado", "show", f"origin/{rama}:{p['nombre']}.json"], capture_output=True, text=True).stdout
+                for p in todas if p["nombre"] in hechos}
+          if len(set(de.values())) > 1: partes = [p for p in todas if de.get(p["nombre"], True)]      # se cortó al pasar a la local: se termina con la local
+          poca_voz = m.get("voz") == "local" or ep.split("/")[1].startswith(("canciones_", "peliculas_"))
+          gemini = bool(partes) and (all(de.values()) if de else not poca_voz)
+          tomas_de = ped.get("tomas_de", "")      # rama con tomas de Sadachbia ya pedidas, para volver a cortarlas sin gastar cuota
+          assert re.fullmatch(r"(voces-[a-z0-9-]+)?", tomas_de), "tomas_de inválido"
+          modelo = ped.get("modelo", "")      # opcional: narrar solo con ese modelo de Gemini, sin tocar la cuota del otro
+          assert re.fullmatch(r"(gemini-[a-z0-9.-]+)?", modelo), "modelo inválido"
+          print("modelo=" + modelo); print("tomas_de=" + tomas_de); print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
+          print("forzar=" + str(bool(ped.get("forzar"))).lower())
           PY
-  voz:
+  gemini:
     needs: plan
-    if: needs.plan.outputs.partes != '[]'
+    if: needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.gemini == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      listo: ${{ steps.narrar.outputs.listo }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: tommycass/content-platform, token: "${{ secrets.PRIVADO_TOKEN }}", path: privado}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
+          python -m pip install -q faster-whisper num2words pyyaml numpy sherpa-onnx
+      - name: Narrar el episodio entero
+        id: narrar
+        working-directory: privado
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EP: ${{ needs.plan.outputs.ep }}
+          RAMA: ${{ needs.plan.outputs.rama }}
+          TOMAS_DE: ${{ needs.plan.outputs.tomas_de }}
+          GEMINI_TTS_MODELO: ${{ needs.plan.outputs.modelo }}
+        run: |
+          mkdir -p salida/voz; set -o pipefail
+          [ -z "$TOMAS_DE" ] || { git fetch -q --depth 1 origin "$TOMAS_DE" && git archive FETCH_HEAD | tar x -C salida/voz --wildcards '_toma*'; }
+          # lo que ya se narró (y las tomas ya pedidas) no se vuelve a pedir
+          git fetch -q --depth 1 origin "$RAMA" 2>/dev/null && git archive FETCH_HEAD | tar x -C salida/voz
+          r=0; python laboratorio/narrar_trivia_gemini.py "$EP" salida/voz 2>&1 | tee salida/voz/_gemini.log || r=$?
+          [ $r = 0 ] && echo "listo=true" >> "$GITHUB_OUTPUT"
+          if [ $r = 3 ]; then echo "::warning::Se agotaron los dos modelos de Sadachbia: sigue la voz local"; echo "listo=false" >> "$GITHUB_OUTPUT"; r=0; fi
+          exit $r
+      - name: Entregar
+        if: always()
+        working-directory: privado
+        env:
+          GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          REPO_DESTINO: tommycass/content-platform
+        run: |
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh "${{ needs.plan.outputs.rama }}" salida/voz "Voz Sadachbia" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1
+  voz:
+    needs: [plan, gemini]
+    # sin Gemini: lo que falte. Si Gemini falló: todas las partes, para que el video tenga una sola voz
+    if: always() && needs.plan.outputs.nuevo == 'true' && needs.plan.outputs.partes != '[]' && (needs.gemini.result == 'skipped' || needs.gemini.outputs.listo == 'false') && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJson(needs.plan.outputs.partes) }}
+        parte: ${{ fromJson(needs.plan.outputs.gemini == 'true' && needs.plan.outputs.todas || needs.plan.outputs.partes) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,10 +185,11 @@ jobs:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
           REPO_DESTINO: tommycass/content-platform
         run: |
-          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado && break; sleep $((RANDOM % 20 + 5)); done
+          for i in 1 2 3 4 5; do bash laboratorio/entregar.sh ${{ needs.plan.outputs.rama }} salida/voz "Voz ${{ matrix.parte.nombre }}" > /dev/null && echo Entregado && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1      # si no quedó guardada, que se note acá y no en el render
   render:
-    needs: [plan, voz]
-    if: always() && needs.plan.result == 'success' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
+    needs: [plan, gemini, voz]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.gemini.result != 'failure' && needs.plan.outputs.nuevo == 'true' && (needs.voz.result == 'success' || needs.voz.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -125,44 +210,61 @@ jobs:
           token: ${{ secrets.PRIVADO_TOKEN }}
           ref: imagenes-libres
           path: img
+      - name: ¿Ya se mandó a aprobar tal cual?
+        id: ya
+        shell: bash      # con pipefail
+        env:
+          TOKEN: ${{ secrets.PRIVADO_TOKEN }}
+          EP: ${{ needs.plan.outputs.ep }}
+          SLUG: ${{ needs.plan.outputs.slug }}
+        run: |
+          H=$(python3 privado/trivia/huella.py privado "$EP" voz img "${{ needs.plan.outputs.lote }}")
+          echo "huella=$H" >> "$GITHUB_OUTPUT"
+          [ "${{ needs.plan.outputs.prueba }}${{ needs.plan.outputs.forzar }}" = "falsefalse" ] || exit 0
+          git clone -q --depth 1 --filter=blob:none --no-checkout -b aprobaciones "https://x-access-token:$TOKEN@github.com/tommycass/content-platform.git" previo
+          python3 privado/trivia/huella.py --decidir previo "$SLUG" "$H" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.ya.outputs.listo != 'true'
         with: {python-version: "3.12"}
       - name: Instalar
+        if: steps.ya.outputs.listo != 'true'
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
           python -m pip install -q numpy opencv-python-headless pillow mido
       - name: Clips de canciones (se guardan comprimidos en el repo)
+        if: steps.ya.outputs.listo != 'true'
         run: |
           for f in privado/${{ needs.plan.outputs.ep }}/img/*_melodia.ogg; do
             [ -f "$f" ] && [ ! -f "${f%.ogg}.wav" ] && ffmpeg -v error -i "$f" -ar 44100 -ac 1 -c:a pcm_s16le "${f%.ogg}.wav"
           done; true
       - name: Renderizar episodio, Shorts y miniatura
+        if: steps.ya.outputs.listo != 'true'
         run: python privado/trivia/producir.py privado/${{ needs.plan.outputs.ep }} voz img/${{ needs.plan.outputs.lote }} salida ${{ needs.plan.outputs.slug }}
       - name: Muestra de la prueba (sin publicar ni mandar)
         if: needs.plan.outputs.prueba == 'true'
         run: ls -la salida salida/aprob && cat salida/aprob/meta.json | head -c 600
       - name: Calidad final al release privado
-        if: needs.plan.outputs.prueba != 'true'
+        if: needs.plan.outputs.prueba != 'true' && steps.ya.outputs.listo != 'true'
         env:
           GH_TOKEN: ${{ secrets.PRIVADO_TOKEN }}
         run: |
           S=${{ needs.plan.outputs.slug }}
           gh release view "$S" -R tommycass/content-platform > /dev/null 2>&1 || gh release create "$S" -R tommycass/content-platform --title "$S" --notes "Calidad final para publicar"
           shopt -s nullglob
-          gh release upload "$S" salida/completo.mp4 salida/short_*.mp4 -R tommycass/content-platform --clobber
+          gh release upload "$S" salida/complet[o].mp4 salida/short_*.mp4 -R tommycass/content-platform --clobber
       - name: Paquete de aprobación (Telegram lo manda solo)
-        if: needs.plan.outputs.prueba != 'true'
+        if: needs.plan.outputs.prueba != 'true' && steps.ya.outputs.listo != 'true'
         run: |
           S=${{ needs.plan.outputs.slug }}
           git clone -q --depth 1 -b aprobaciones "https://x-access-token:${{ secrets.PRIVADO_TOKEN }}@github.com/tommycass/content-platform.git" aprob
-          mkdir -p aprob/publicacion/$S && cp salida/aprob/* aprob/publicacion/$S/
+          mkdir -p aprob/publicacion/$S && cp salida/aprob/* aprob/publicacion/$S/ && echo "${{ steps.ya.outputs.huella }}" > aprob/publicacion/$S/huella.txt
           # rehecho antes de que el dueño lo apruebe: Telegram lo manda otra vez, como versión corregida
           python3 - "aprob/publicacion/$S/estado.json" <<'PY'
           import json, pathlib, sys
           f = pathlib.Path(sys.argv[1]); e = json.loads(f.read_text()) if f.exists() else {}
-          if e.get("estado") in ("pendiente", "corrigiendo"): f.write_text(json.dumps({"version": e.get("version", 1)}))
+          if e.get("estado") in ("pendiente", "corrigiendo", "error_envio"): f.write_text(json.dumps({"version": e.get("version", 1)}))
           PY
           cd aprob && git config user.name claude && git config user.email noreply@anthropic.com      # el rebase también las pide
           git add -f publicacion/$S && git commit -qm "Aprobación: $S"
-          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase || true; done
+          for i in 1 2 3 4 5 6 7 8; do git push -q && exit 0; git pull -q --rebase || git rebase --abort || true; sleep $((i * 3)); done
           exit 1

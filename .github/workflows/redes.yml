@@ -1,0 +1,21 @@
+name: "Redes: comprobar conexión"
+# Muestra qué redes (Instagram, TikTok) están conectadas en Buffer. No publica nada. Ver docs/REDES.md del privado.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tommycass/content-platform
+          token: ${{ secrets.PRIVADO_TOKEN }}
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          [ -n "$BUFFER_API_KEY" ] || { echo "Falta cargar el secreto BUFFER_API_KEY"; exit 1; }
+          pip install -q requests
+          python -m estudio.redes canales

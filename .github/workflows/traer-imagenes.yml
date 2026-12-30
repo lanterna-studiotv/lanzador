@@ -5,7 +5,7 @@ on:
   push:
     paths: [pedidos/imagenes.json]
   workflow_dispatch:
-concurrency: { group: traer-imagenes, cancel-in-progress: false }
+concurrency: { group: traer-imagenes, cancel-in-progress: false, queue: max }      # sin queue, un pedido nuevo descarta al que esperaba
 jobs:
   traer:
     runs-on: ubuntu-latest
@@ -26,6 +26,11 @@ jobs:
           LIBRES = re.compile(r"(public domain|^pd\b|cc0|cc[- ]by(-sa)?[- ]\d)", re.I)
           for it in P["imagenes"]:
               cands = [it["titulo"]] if it.get("titulo") else []
+              if it.get("wiki"):                          # la foto principal del artículo de Wikipedia (suele ser un buen retrato libre)
+                  for lang in ("en", "es"):
+                      q = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "prop": "pageimages", "piprop": "name", "redirects": 1, "titles": it["wiki"], "format": "json"})
+                      pg = next(iter(json.load(urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=60))["query"]["pages"].values()))
+                      if pg.get("pageimage"): cands.append("File:" + pg["pageimage"])
               if it.get("buscar"):
                   # con filtros de tamaño Commons a veces contesta vacío: se prueba otra vez sin ellos
                   for q in [it["buscar"]] + 3 * [re.sub(r" file(type|w):\S+", "", it["buscar"])]:
@@ -62,4 +67,7 @@ jobs:
             git clone -q --depth 1 "$R" privado && cd privado && git checkout -q --orphan imagenes-libres && git rm -rqf . && cd ..; fi
           cp -r out/* privado/
           cd privado && git config user.name lanzador && git config user.email lanzador@users.noreply.github.com
-          git add -A && git commit -qm "Imágenes libres" && for i in 1 2 3; do git push -q origin imagenes-libres && break; git pull -q --rebase origin imagenes-libres; done
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -qm "Imágenes libres"
+          for i in 1 2 3 4 5; do git push -q origin imagenes-libres && exit 0; git pull -q --rebase origin imagenes-libres || true; sleep $((i * 3)); done
+          exit 1

@@ -2,29 +2,14 @@
  "lote": "quizzario_lugares01",
  "imagenes": [
   {
-   "id": "q13",
-   "titulo": "File:Obelisco Buenos Aires Argentina.jpg",
-   "buscar": "ObeliscoBA2015"
-  },
-  {
-   "id": "q18",
-   "titulo": "File:Salto Angel Dry Season.jpg",
-   "buscar": "Salto del Angel Canaima Venezuela"
-  },
-  {
    "id": "q27",
-   "titulo": "File:Reflection on the Salar de Uyuni, bolivia.jpg",
-   "buscar": "Salar de Uyuni Bolivia 2016-02-04 HDR"
+   "titulo": "File:Salar de Uyuni, Bolivia, 2016-02-04, DD 10-12 HDR.JPG",
+   "buscar": "Salar de Uyuni Bolivia 2016-02-04 DD HDR"
   },
   {
    "id": "q33",
-   "titulo": "File:Dmitry Kolesnikov - Baikal.jpg",
-   "buscar": "Lake Baikal Olkhon"
-  },
-  {
-   "id": "q19",
-   "titulo": "File:Burj Khalifa.jpg",
-   "buscar": "Burj Khalifa Dubai daytime"
+   "wiki": "Olkhon Island",
+   "buscar": "Shaman Rock Olkhon Baikal"
   }
  ]
 }

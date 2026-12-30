@@ -620,6 +620,11 @@
    "cuota": true,
    "id": 52758752636,
    "cuando": "2026-12-31T08:05:00Z"
+  },
+  "52821824813.1": {
+   "visto": "2026-12-30T19:21:54Z",
+   "flujo": "publicar.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

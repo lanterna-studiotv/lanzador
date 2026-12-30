@@ -567,9 +567,22 @@
    "que": "reintentada",
    "id": 52758800511,
    "cuando": "2026-12-30T14:19:20Z"
+  },
+  "52758800511.3": {
+   "visto": "2026-12-30T14:21:52Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "cuota": true,
+   "id": 52758800511,
+   "cuando": "2026-12-30T15:21:36Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⏸️ «Producir trivia · quizzario-animales01-v3» (quizzario-animales01-v3) queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está guardado y sigue solo apenas haya más, a más tardar después de las 5:00; no hace falta hacer nada.",
+   "fecha": "2026-12-30T14:21:53Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

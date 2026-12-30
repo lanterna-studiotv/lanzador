@@ -481,9 +481,19 @@
    "visto": "2026-12-30T08:29:39Z",
    "flujo": "producir-trivia.yml",
    "que": "agotada"
+  },
+  "52710947852.1": {
+   "visto": "2026-12-30T08:39:23Z",
+   "flujo": "narrar-gemini.yml",
+   "que": "avisada"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Narrar video narrado (voz cómica, Gemini)» en el paso «Narrar». Este no lo reintento solo. Para relanzarlo, abrí la corrida y tocá «Re-run failed jobs».\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52710947852",
+   "fecha": "2026-12-30T08:39:23Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

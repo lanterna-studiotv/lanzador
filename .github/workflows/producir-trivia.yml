@@ -29,6 +29,7 @@ jobs:
       todas: ${{ steps.p.outputs.todas }}
       gemini: ${{ steps.p.outputs.gemini }}
       tomas_de: ${{ steps.p.outputs.tomas_de }}
+      modelo: ${{ steps.p.outputs.modelo }}
       ep: ${{ steps.p.outputs.ep }}
       slug: ${{ steps.p.outputs.slug }}
       rama: ${{ steps.p.outputs.rama }}
@@ -97,7 +98,9 @@ jobs:
           gemini = bool(partes) and (all(de.values()) if de else not poca_voz)
           tomas_de = ped.get("tomas_de", "")      # rama con tomas de Sadachbia ya pedidas, para volver a cortarlas sin gastar cuota
           assert re.fullmatch(r"(voces-[a-z0-9-]+)?", tomas_de), "tomas_de inválido"
-          print("tomas_de=" + tomas_de); print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
+          modelo = ped.get("modelo", "")      # opcional: narrar solo con ese modelo de Gemini, sin tocar la cuota del otro
+          assert re.fullmatch(r"(gemini-[a-z0-9.-]+)?", modelo), "modelo inválido"
+          print("modelo=" + modelo); print("tomas_de=" + tomas_de); print("gemini=" + str(gemini).lower()); print("todas=" + json.dumps(todas))
           print("partes=" + json.dumps(partes)); print("ep=" + ep); print("slug=" + ped["slug"])
           print("rama=" + rama); print("lote=" + m["lote_imagenes"]); print("prueba=" + str(bool(ped.get("prueba"))).lower())
           print("forzar=" + str(bool(ped.get("forzar"))).lower())
@@ -117,7 +120,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q faster-whisper num2words pyyaml numpy
+          python -m pip install -q faster-whisper num2words pyyaml numpy sherpa-onnx
       - name: Narrar el episodio entero
         id: narrar
         working-directory: privado
@@ -127,6 +130,7 @@ jobs:
           EP: ${{ needs.plan.outputs.ep }}
           RAMA: ${{ needs.plan.outputs.rama }}
           TOMAS_DE: ${{ needs.plan.outputs.tomas_de }}
+          GEMINI_TTS_MODELO: ${{ needs.plan.outputs.modelo }}
         run: |
           mkdir -p salida/voz; set -o pipefail
           [ -z "$TOMAS_DE" ] || { git fetch -q --depth 1 origin "$TOMAS_DE" && git archive FETCH_HEAD | tar x -C salida/voz --wildcards '_toma*'; }

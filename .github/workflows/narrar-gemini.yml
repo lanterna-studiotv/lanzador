@@ -10,7 +10,7 @@ on:
       rama: {description: "Rama de voces (voces-...)", required: true}
       voz: {description: "Voz de Gemini (Sadachbia es la elegida por el dueño)", required: false, default: "Sadachbia"}
       muestras: {description: "Voces a probar con la primera parte (opcional, separadas por coma)", required: false, default: ""}
-      modelo: {description: "Modelo de voz a usar primero (opcional; vacío = el principal)", required: false, default: ""}
+      modelo: {description: "Narrar solo con este modelo de voz (opcional; vacío = el principal y, si no alcanza, el de respaldo)", required: false, default: ""}
 permissions:
   contents: read
 jobs:
@@ -36,7 +36,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q faster-whisper
+          python -m pip install -q faster-whisper sherpa-onnx
       - name: Narrar
         working-directory: privado
         run: |

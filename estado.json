@@ -394,12 +394,7 @@
    "cuando": "2026-12-30T01:48:00Z"
   }
  },
- "avisos": [
-  {
-   "texto": "⚠️ Falló «Producir trivia» (quizzario-logica02-v2) en el paso «Narrar el episodio entero». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52652276637",
-   "fecha": "2026-12-30T01:33:12Z"
-  }
- ],
+ "avisos": [],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

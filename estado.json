@@ -471,6 +471,11 @@
    "que": "reintentada",
    "id": 52669377061,
    "cuando": "2026-12-30T08:19:39Z"
+  },
+  "52667731833.1": {
+   "visto": "2026-12-30T08:27:03Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

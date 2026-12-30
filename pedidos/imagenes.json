@@ -2,174 +2,29 @@
  "lote": "quizzario_lugares01",
  "imagenes": [
   {
-   "id": "q01",
-   "wiki": "Eiffel Tower",
-   "buscar": "Eiffel Tower"
-  },
-  {
-   "id": "q02",
-   "wiki": "Christ the Redeemer (statue)",
-   "buscar": "Christ the Redeemer"
-  },
-  {
-   "id": "q03",
-   "wiki": "Machu Picchu",
-   "buscar": "Machu Picchu"
-  },
-  {
-   "id": "q04",
-   "wiki": "Statue of Liberty",
-   "buscar": "Statue of Liberty"
-  },
-  {
-   "id": "q05",
-   "wiki": "Taj Mahal",
-   "buscar": "Taj Mahal"
-  },
-  {
-   "id": "q06",
-   "wiki": "Colosseum",
-   "buscar": "Colosseum"
-  },
-  {
-   "id": "q07",
-   "wiki": "Great Pyramid of Giza",
-   "buscar": "Great Pyramid of Giza"
-  },
-  {
-   "id": "q08",
-   "wiki": "Big Ben",
-   "buscar": "Big Ben"
-  },
-  {
-   "id": "q09",
-   "wiki": "Sydney Opera House",
-   "buscar": "Sydney Opera House"
-  },
-  {
-   "id": "q10",
-   "wiki": "Great Wall of China",
-   "buscar": "Great Wall of China"
-  },
-  {
-   "id": "q11",
-   "wiki": "Brandenburg Gate",
-   "buscar": "Brandenburg Gate"
-  },
-  {
-   "id": "q12",
-   "wiki": "Leaning Tower of Pisa",
-   "buscar": "Leaning Tower of Pisa"
-  },
-  {
    "id": "q13",
-   "wiki": "Obelisco de Buenos Aires",
-   "buscar": "Obelisco de Buenos Aires"
-  },
-  {
-   "id": "q14",
-   "wiki": "Petra",
-   "buscar": "Petra"
-  },
-  {
-   "id": "q15",
-   "wiki": "Mount Fuji",
-   "buscar": "Mount Fuji"
-  },
-  {
-   "id": "q16",
-   "wiki": "Iguazu Falls",
-   "buscar": "Iguazu Falls"
-  },
-  {
-   "id": "q17",
-   "wiki": "Moai",
-   "buscar": "Moai"
+   "titulo": "File:Obelisco Buenos Aires Argentina.jpg",
+   "buscar": "ObeliscoBA2015"
   },
   {
    "id": "q18",
-   "wiki": "Angel Falls",
-   "buscar": "Angel Falls"
-  },
-  {
-   "id": "q19",
-   "wiki": "Burj Khalifa",
-   "buscar": "Burj Khalifa"
-  },
-  {
-   "id": "q20",
-   "wiki": "Stonehenge",
-   "buscar": "Stonehenge"
-  },
-  {
-   "id": "q21",
-   "wiki": "Saint Basil's Cathedral",
-   "buscar": "Saint Basil's Cathedral"
-  },
-  {
-   "id": "q22",
-   "wiki": "Golden Gate Bridge",
-   "buscar": "Golden Gate Bridge"
-  },
-  {
-   "id": "q23",
-   "wiki": "Parthenon",
-   "buscar": "Parthenon"
-  },
-  {
-   "id": "q24",
-   "wiki": "Alhambra",
-   "buscar": "Alhambra"
-  },
-  {
-   "id": "q25",
-   "wiki": "Neuschwanstein Castle",
-   "buscar": "Neuschwanstein Castle"
-  },
-  {
-   "id": "q26",
-   "wiki": "Hagia Sophia",
-   "buscar": "Hagia Sophia"
+   "titulo": "File:Salto Angel Dry Season.jpg",
+   "buscar": "Salto del Angel Canaima Venezuela"
   },
   {
    "id": "q27",
-   "wiki": "Salar de Uyuni",
-   "buscar": "Salar de Uyuni"
-  },
-  {
-   "id": "q28",
-   "wiki": "Mount Everest",
-   "buscar": "Mount Everest"
-  },
-  {
-   "id": "q29",
-   "wiki": "Sagrada Família",
-   "buscar": "Sagrada Família"
-  },
-  {
-   "id": "q30",
-   "wiki": "Grand Canal (Venice)",
-   "buscar": "Grand Canal"
-  },
-  {
-   "id": "q31",
-   "wiki": "Uluru",
-   "buscar": "Uluru"
-  },
-  {
-   "id": "q32",
-   "wiki": "El Castillo, Chichen Itza",
-   "buscar": "El Castillo, Chichen Itza"
+   "titulo": "File:Reflection on the Salar de Uyuni, bolivia.jpg",
+   "buscar": "Salar de Uyuni Bolivia 2016-02-04 HDR"
   },
   {
    "id": "q33",
-   "wiki": "Lake Baikal",
-   "buscar": "Lake Baikal"
+   "titulo": "File:Dmitry Kolesnikov - Baikal.jpg",
+   "buscar": "Lake Baikal Olkhon"
   },
   {
-   "id": "q34",
-   "wiki": "Bagan",
-   "buscar": "Bagan"
+   "id": "q19",
+   "titulo": "File:Burj Khalifa.jpg",
+   "buscar": "Burj Khalifa Dubai daytime"
   }
  ]
 }

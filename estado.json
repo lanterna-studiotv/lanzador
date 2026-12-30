@@ -457,9 +457,21 @@
    "cuota": true,
    "id": 52669377061,
    "cuando": "2026-12-30T07:25:20Z"
+  },
+  "52669377061.3": {
+   "visto": "2026-12-30T07:47:50Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 52669377061,
+   "cuando": "2026-12-30T07:49:34Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia · quizzario-banderas02-v2» (quizzario-banderas02-v2) en el paso «Narrar el episodio entero». Lo reintento solo (intento 2 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/52669377061",
+   "fecha": "2026-12-30T07:47:51Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-30"

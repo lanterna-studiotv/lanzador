@@ -31,4 +31,5 @@ jobs:
           python -m pip install -q -r requirements.txt
           python -m estudio.estadisticas gestion/estadisticas
           git add gestion/estadisticas
-          git diff --cached --quiet || { git -c user.name=claude -c user.email=noreply@anthropic.com commit -qm "Estadísticas $(date -u +%F)"; for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase || true; sleep $((i * 3)); done; exit 1; }
+          git config user.name claude && git config user.email noreply@anthropic.com      # el rebase también las pide
+          git diff --cached --quiet || { git commit -qm "Estadísticas $(date -u +%F)"; for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase || git rebase --abort || true; sleep $((i * 3)); done; exit 1; }

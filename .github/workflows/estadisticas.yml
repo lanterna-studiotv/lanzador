@@ -1,5 +1,5 @@
 name: Estadísticas diarias de Quizzario
-# Lee las estadísticas del canal por la API y las guarda en el repo privado (gestion/estadisticas/).
+# Lee las estadísticas del canal por la API, y las de Instagram y TikTok por Buffer, y las guarda en el repo privado (gestion/estadisticas/).
 on:
   push:
     paths: [".github/workflows/estadisticas.yml"]
@@ -17,6 +17,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}      # sin la clave, solo YouTube
     steps:
       - uses: actions/checkout@v4
         with:

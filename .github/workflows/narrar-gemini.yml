@@ -38,7 +38,7 @@ jobs:
       - name: Instalar
         run: |
           for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg > /dev/null && break || { sleep 20; sudo apt-get update -qq; }; done
-          python -m pip install -q faster-whisper sherpa-onnx scipy
+          python -m pip install -q faster-whisper num2words sherpa-onnx scipy
       - name: Narrar
         working-directory: privado
         run: |

@@ -668,9 +668,22 @@
    "visto": "2026-12-31T09:10:01Z",
    "flujo": "aprobacion.yml",
    "que": "cancelada"
+  },
+  "52934637429.2": {
+   "visto": "2026-12-31T09:11:38Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "cuota": true,
+   "id": 52934637429,
+   "cuando": "2026-12-31T10:11:22Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⏸️ «Producir trivia · quizzario-banderas02-v2» (quizzario-banderas02-v2) queda en pausa: se usó toda la cuota gratis de la voz por hoy. No es una falla. Lo ya narrado está guardado y sigue solo apenas haya más, a más tardar después de las 5:00; no hace falta hacer nada.",
+   "fecha": "2026-12-31T09:11:39Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2026-12-31"

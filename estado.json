@@ -743,6 +743,11 @@
    "visto": "2027-01-01T08:52:07Z",
    "flujo": "producir-trivia.yml",
    "que": "bien"
+  },
+  "53104283581.1": {
+   "visto": "2027-01-01T12:25:49Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

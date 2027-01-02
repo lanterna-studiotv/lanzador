@@ -1,15 +1,165 @@
 {
- "lote": "quizzario_lugares01",
+ "lote": "quizzario_logos02",
  "imagenes": [
   {
-   "id": "q27",
-   "titulo": "File:Salar de Uyuni, Bolivia, 2016-02-04, DD 10-12 HDR.JPG",
-   "buscar": "Salar de Uyuni Bolivia 2016-02-04 DD HDR"
+   "id": "chevrolet",
+   "buscar": "Chevrolet logo filemime:image/svg+xml"
   },
   {
-   "id": "q33",
-   "wiki": "Olkhon Island",
-   "buscar": "Shaman Rock Olkhon Baikal"
+   "id": "mitsubishi",
+   "buscar": "Mitsubishi Motors logo filemime:image/svg+xml"
+  },
+  {
+   "id": "hyundai",
+   "buscar": "Hyundai Motor logo filemime:image/svg+xml"
+  },
+  {
+   "id": "renault",
+   "buscar": "Renault 2021 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "kia",
+   "buscar": "Kia 2021 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "nissan",
+   "buscar": "Nissan 2020 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "playstation",
+   "buscar": "PlayStation logo logo filemime:image/svg+xml"
+  },
+  {
+   "id": "sony",
+   "buscar": "Sony logo filemime:image/svg+xml"
+  },
+  {
+   "id": "paypal",
+   "buscar": "PayPal 2014 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "visa",
+   "buscar": "Visa 2021 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "linkedin",
+   "buscar": "LinkedIn logo filemime:image/svg+xml"
+  },
+  {
+   "id": "uber",
+   "buscar": "Uber 2018 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "intel",
+   "buscar": "Intel 2020 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "samsung",
+   "buscar": "Samsung wordmark logo filemime:image/svg+xml"
+  },
+  {
+   "id": "chanel",
+   "buscar": "Chanel logo filemime:image/svg+xml"
+  },
+  {
+   "id": "louisvuitton",
+   "buscar": "Louis Vuitton logo filemime:image/svg+xml"
+  },
+  {
+   "id": "underarmour",
+   "buscar": "Under Armour logo filemime:image/svg+xml"
+  },
+  {
+   "id": "nivea",
+   "buscar": "Nivea logo filemime:image/svg+xml"
+  },
+  {
+   "id": "shell",
+   "buscar": "Shell logo logo filemime:image/svg+xml"
+  },
+  {
+   "id": "starbucks",
+   "buscar": "Starbucks logo filemime:image/svg+xml"
+  },
+  {
+   "id": "pizzahut",
+   "buscar": "Pizza Hut logo filemime:image/svg+xml"
+  },
+  {
+   "id": "subway",
+   "buscar": "Subway 2016 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "redbull",
+   "buscar": "Red Bull logo filemime:image/svg+xml"
+  },
+  {
+   "id": "fanta",
+   "buscar": "Fanta logo filemime:image/svg+xml"
+  },
+  {
+   "id": "heinz",
+   "buscar": "Heinz logo filemime:image/svg+xml"
+  },
+  {
+   "id": "kelloggs",
+   "buscar": "Kellogg's logo filemime:image/svg+xml"
+  },
+  {
+   "id": "snapchat",
+   "buscar": "Snapchat logo filemime:image/svg+xml"
+  },
+  {
+   "id": "discord",
+   "buscar": "Discord logo filemime:image/svg+xml"
+  },
+  {
+   "id": "reddit",
+   "buscar": "Reddit logo filemime:image/svg+xml"
+  },
+  {
+   "id": "honda",
+   "buscar": "Honda logo filemime:image/svg+xml"
+  },
+  {
+   "id": "lacoste",
+   "buscar": "Lacoste logo filemime:image/svg+xml"
+  },
+  {
+   "id": "converse",
+   "buscar": "Converse logo filemime:image/svg+xml"
+  },
+  {
+   "id": "wikipedia",
+   "buscar": "Wikipedia logo logo filemime:image/svg+xml"
+  },
+  {
+   "id": "gmail",
+   "buscar": "Gmail 2020 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "burger",
+   "buscar": "Burger King 2020 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "mastercard",
+   "buscar": "Mastercard 2019 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "bmw",
+   "buscar": "BMW 2020 logo filemime:image/svg+xml"
+  },
+  {
+   "id": "huawei",
+   "buscar": "Huawei logo filemime:image/svg+xml"
+  },
+  {
+   "id": "ebay",
+   "buscar": "EBay logo logo filemime:image/svg+xml"
+  },
+  {
+   "id": "lays",
+   "buscar": "Lay's logo filemime:image/svg+xml"
   }
  ]
 }

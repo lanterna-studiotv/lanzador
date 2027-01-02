@@ -805,6 +805,11 @@
    "cuota": true,
    "id": 53270691777,
    "cuando": "2027-01-02T10:19:50Z"
+  },
+  "53267898626.1": {
+   "visto": "2027-01-02T09:29:49Z",
+   "flujo": "aprobacion.yml",
+   "que": "cancelada"
   }
  },
  "avisos": [],

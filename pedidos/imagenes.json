@@ -1,165 +1,178 @@
 {
- "lote": "quizzario_logos02",
+ "lote": "quizzario_logos02b",
  "imagenes": [
   {
-   "id": "chevrolet",
-   "buscar": "Chevrolet logo filemime:image/svg+xml"
-  },
-  {
-   "id": "mitsubishi",
-   "buscar": "Mitsubishi Motors logo filemime:image/svg+xml"
-  },
-  {
-   "id": "hyundai",
-   "buscar": "Hyundai Motor logo filemime:image/svg+xml"
-  },
-  {
-   "id": "renault",
-   "buscar": "Renault 2021 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "kia",
-   "buscar": "Kia 2021 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "nissan",
-   "buscar": "Nissan 2020 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "playstation",
-   "buscar": "PlayStation logo logo filemime:image/svg+xml"
-  },
-  {
-   "id": "sony",
-   "buscar": "Sony logo filemime:image/svg+xml"
-  },
-  {
-   "id": "paypal",
-   "buscar": "PayPal 2014 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "visa",
-   "buscar": "Visa 2021 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "linkedin",
-   "buscar": "LinkedIn logo filemime:image/svg+xml"
-  },
-  {
-   "id": "uber",
-   "buscar": "Uber 2018 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "intel",
-   "buscar": "Intel 2020 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "samsung",
-   "buscar": "Samsung wordmark logo filemime:image/svg+xml"
-  },
-  {
-   "id": "chanel",
-   "buscar": "Chanel logo filemime:image/svg+xml"
-  },
-  {
-   "id": "louisvuitton",
-   "buscar": "Louis Vuitton logo filemime:image/svg+xml"
-  },
-  {
-   "id": "underarmour",
-   "buscar": "Under Armour logo filemime:image/svg+xml"
-  },
-  {
-   "id": "nivea",
-   "buscar": "Nivea logo filemime:image/svg+xml"
-  },
-  {
-   "id": "shell",
-   "buscar": "Shell logo logo filemime:image/svg+xml"
-  },
-  {
-   "id": "starbucks",
-   "buscar": "Starbucks logo filemime:image/svg+xml"
-  },
-  {
-   "id": "pizzahut",
-   "buscar": "Pizza Hut logo filemime:image/svg+xml"
-  },
-  {
-   "id": "subway",
-   "buscar": "Subway 2016 logo filemime:image/svg+xml"
-  },
-  {
-   "id": "redbull",
-   "buscar": "Red Bull logo filemime:image/svg+xml"
-  },
-  {
-   "id": "fanta",
-   "buscar": "Fanta logo filemime:image/svg+xml"
-  },
-  {
-   "id": "heinz",
-   "buscar": "Heinz logo filemime:image/svg+xml"
-  },
-  {
-   "id": "kelloggs",
-   "buscar": "Kellogg's logo filemime:image/svg+xml"
-  },
-  {
-   "id": "snapchat",
-   "buscar": "Snapchat logo filemime:image/svg+xml"
-  },
-  {
-   "id": "discord",
-   "buscar": "Discord logo filemime:image/svg+xml"
-  },
-  {
-   "id": "reddit",
-   "buscar": "Reddit logo filemime:image/svg+xml"
-  },
-  {
-   "id": "honda",
-   "buscar": "Honda logo filemime:image/svg+xml"
-  },
-  {
-   "id": "lacoste",
-   "buscar": "Lacoste logo filemime:image/svg+xml"
-  },
-  {
-   "id": "converse",
-   "buscar": "Converse logo filemime:image/svg+xml"
-  },
-  {
-   "id": "wikipedia",
-   "buscar": "Wikipedia logo logo filemime:image/svg+xml"
-  },
-  {
-   "id": "gmail",
-   "buscar": "Gmail 2020 logo filemime:image/svg+xml"
-  },
-  {
    "id": "burger",
-   "buscar": "Burger King 2020 logo filemime:image/svg+xml"
+   "titulo": "File:Burger King 2020.svg",
+   "wiki": "Burger King",
+   "buscar": "Burger King logo 2020"
   },
   {
    "id": "mastercard",
-   "buscar": "Mastercard 2019 logo filemime:image/svg+xml"
+   "titulo": "File:Mastercard 2019 logo.svg",
+   "wiki": "Mastercard",
+   "buscar": "Mastercard 2019 logo"
   },
   {
-   "id": "bmw",
-   "buscar": "BMW 2020 logo filemime:image/svg+xml"
+   "id": "visa",
+   "titulo": "File:Visa 2021.svg",
+   "wiki": "Visa Inc.",
+   "buscar": "Visa 2014 svg"
   },
   {
-   "id": "huawei",
-   "buscar": "Huawei logo filemime:image/svg+xml"
+   "id": "chevrolet",
+   "titulo": "File:Chevrolet-logo.png",
+   "wiki": "Chevrolet",
+   "buscar": "Chevrolet bowtie logo"
+  },
+  {
+   "id": "renault",
+   "titulo": "File:Renault 2021 Text.svg",
+   "wiki": "Renault",
+   "buscar": "Renault 2021 logo"
+  },
+  {
+   "id": "kia",
+   "titulo": "File:KIA logo3.svg",
+   "wiki": "Kia",
+   "buscar": "Kia logo 2021"
+  },
+  {
+   "id": "nissan",
+   "titulo": "File:Nissan 2020 logo.svg",
+   "wiki": "Nissan",
+   "buscar": "Nissan 2020 logo"
+  },
+  {
+   "id": "playstation",
+   "titulo": "File:PlayStation logo.svg",
+   "wiki": "PlayStation",
+   "buscar": "PlayStation logo svg"
+  },
+  {
+   "id": "sony",
+   "titulo": "File:Sony logo.svg",
+   "wiki": "Sony",
+   "buscar": "Sony logo svg"
+  },
+  {
+   "id": "uber",
+   "titulo": "File:Uber logo 2018.svg",
+   "wiki": "Uber",
+   "buscar": "Uber logo 2018"
+  },
+  {
+   "id": "intel",
+   "titulo": "File:Intel logo (2020, dark blue).svg",
+   "wiki": "Intel",
+   "buscar": "Intel logo 2020"
+  },
+  {
+   "id": "samsung",
+   "titulo": "File:Samsung Logo.svg",
+   "wiki": "Samsung",
+   "buscar": "Samsung wordmark logo"
+  },
+  {
+   "id": "chanel",
+   "titulo": "File:Chanel logo interlocking cs.svg",
+   "wiki": "Chanel",
+   "buscar": "Chanel logo interlocking"
+  },
+  {
+   "id": "louisvuitton",
+   "titulo": "File:Louis Vuitton logo and wordmark.svg",
+   "wiki": "Louis Vuitton",
+   "buscar": "Louis Vuitton logo"
+  },
+  {
+   "id": "shell",
+   "titulo": "File:Shell logo.svg",
+   "wiki": "Shell plc",
+   "buscar": "Shell logo svg"
+  },
+  {
+   "id": "starbucks",
+   "titulo": "File:Starbucks Corporation Logo 2011.svg",
+   "wiki": "Starbucks",
+   "buscar": "Starbucks logo 2011"
+  },
+  {
+   "id": "pizzahut",
+   "titulo": "File:Pizza Hut logo.svg",
+   "wiki": "Pizza Hut",
+   "buscar": "Pizza Hut logo svg"
+  },
+  {
+   "id": "subway",
+   "titulo": "File:Subway 2016 logo.svg",
+   "wiki": "Subway (restaurant)",
+   "buscar": "Subway logo 2016"
+  },
+  {
+   "id": "fanta",
+   "titulo": "File:Fanta logo (2023).svg",
+   "wiki": "Fanta",
+   "buscar": "Fanta logo 2023"
+  },
+  {
+   "id": "reddit",
+   "titulo": "File:Reddit logo.svg",
+   "wiki": "Reddit",
+   "buscar": "Reddit logo svg"
+  },
+  {
+   "id": "lacoste",
+   "titulo": "File:Lacoste logo.svg",
+   "wiki": "Lacoste",
+   "buscar": "Lacoste logo svg"
+  },
+  {
+   "id": "converse",
+   "titulo": "File:Converse logo.svg",
+   "wiki": "Converse (company)",
+   "buscar": "Converse logo svg"
+  },
+  {
+   "id": "gmail",
+   "titulo": "File:Gmail icon (2020).svg",
+   "wiki": "Gmail",
+   "buscar": "Gmail icon 2020"
   },
   {
    "id": "ebay",
-   "buscar": "EBay logo logo filemime:image/svg+xml"
+   "titulo": "File:EBay logo.svg",
+   "wiki": "EBay",
+   "buscar": "eBay logo svg"
   },
   {
    "id": "lays",
-   "buscar": "Lay's logo filemime:image/svg+xml"
+   "titulo": "File:Lay's logo 2019.svg",
+   "wiki": "Lay's",
+   "buscar": "Lays logo svg"
+  },
+  {
+   "id": "honda",
+   "titulo": "File:Honda.svg",
+   "wiki": "Honda",
+   "buscar": "Honda logo svg"
+  },
+  {
+   "id": "linkedin",
+   "titulo": "File:LinkedIn logo initials.png",
+   "wiki": "LinkedIn",
+   "buscar": "LinkedIn logo svg"
+  },
+  {
+   "id": "redbull",
+   "titulo": "File:RedBullEnergyDrink.svg",
+   "wiki": "Red Bull",
+   "buscar": "Red Bull logo svg"
+  },
+  {
+   "id": "wikipedia",
+   "titulo": "File:Wikipedia-logo-v2.svg",
+   "buscar": "Wikipedia logo v2"
   }
  ]
 }

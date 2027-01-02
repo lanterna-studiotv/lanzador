@@ -780,9 +780,21 @@
    "que": "reintentada",
    "id": 53270691777,
    "cuando": "2027-01-02T08:17:10Z"
+  },
+  "53270691777.2": {
+   "visto": "2027-01-02T08:18:48Z",
+   "flujo": "producir-trivia.yml",
+   "que": "reintentar",
+   "id": 53270691777,
+   "cuando": "2027-01-02T08:33:38Z"
   }
  },
- "avisos": [],
+ "avisos": [
+  {
+   "texto": "⚠️ Falló «Producir trivia · quizzario-acertijos-anim01-v3» (quizzario-acertijos-anim01-v3) en el paso «Narrar el episodio entero». Lo reintento solo (intento 3 de 3).\nhttps://github.com/lanterna-studiotv/lanzador/actions/runs/53270691777",
+   "fecha": "2027-01-02T08:18:49Z"
+  }
+ ],
  "marcas": {
   "inicio": "2026-12-27T15:36:09Z",
   "privado": "2027-01-02"
